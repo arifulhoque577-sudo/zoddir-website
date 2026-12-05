@@ -1,84 +1,375 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy | Zoddir — E-ASIA GLOBAL LIMITED</title>
+  <title>Privacy Notice | Zoddir — E-ASIA GLOBAL LIMITED</title>
+  <meta name="description" content="Official Privacy Notice for Zoddir Rider, Zoddir Driver, and zoddir.com operated by E-ASIA GLOBAL LIMITED." />
   <link rel="icon" href="rider-logo.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zoddirBlack: '#050811',
+            zoddirDark: '#0B1222',
+            zoddirCard: '#121D35',
+            zoddirTeal: '#00D1B2',
+            zoddirGreen: '#A4EA28',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-3d {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 18px 38px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .card-3d:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 44px -12px rgba(0, 209, 178, 0.14);
+    }
+    .glass-panel {
+      background: rgba(11, 18, 34, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-zoddirBlack text-slate-200 font-sans antialiased">
 
-  <header class="bg-black text-white py-4 px-6 border-b border-neutral-800">
-    <div class="max-w-4xl mx-auto flex justify-between items-center">
-      <a href="index.html" class="flex items-center space-x-2">
-        <img src="rider-logo.png" alt="Zoddir" class="w-8 h-8 rounded" />
-        <span class="font-bold text-xl">Zoddir</span>
+  <!-- Navbar (Logo Only on Left) -->
+  <header class="glass-panel sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
+      <a href="index.html" title="Zoddir Home" class="flex items-center group">
+        <img src="rider-logo.png" alt="Zoddir" class="w-10 h-10 rounded-xl object-cover shadow-lg group-hover:scale-105 transition" />
       </a>
-      <div class="space-x-4 text-sm">
-        <a href="index.html" class="hover:text-[#00D1B2]">Home</a>
-        <a href="delete-account.html" class="text-[#A4EA28] hover:underline">Delete Account</a>
+      <div class="flex items-center space-x-2.5 text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full transition">
+          <i class="fa-solid fa-house mr-1.5 text-zoddirTeal"></i>Home
+        </a>
+        <a href="delete-account.html" class="bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black font-bold px-4 py-2 rounded-full hover:opacity-90 transition">
+          <i class="fa-solid fa-user-xmark mr-1.5"></i>Delete Account
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="bg-white p-8 sm:p-12 rounded-2xl shadow-sm border border-slate-200 space-y-6">
-      <div>
-        <h1 class="text-3xl font-extrabold text-black mb-2">Privacy Policy</h1>
-        <p class="text-sm text-slate-500">
-          Effective Date: December 5, 2026 | Operated by: <strong>E-ASIA GLOBAL LIMITED</strong> (Sister Concern: <strong>Zoddir</strong>)
-        </p>
+  <!-- Hero Banner -->
+  <section class="relative bg-gradient-to-b from-zoddirDark via-zoddirBlack to-zoddirBlack border-b border-white/10 py-14 sm:py-20 overflow-hidden">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-zoddirTeal/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-zoddirTeal/25 to-zoddirGreen/20 border border-zoddirTeal/40 flex items-center justify-center mb-5 shadow-xl">
+        <i class="fa-solid fa-shield-halved text-3xl text-zoddirTeal"></i>
       </div>
-
-      <p>
-        <strong>Zoddir</strong> (accessible at <a href="https://zoddir.com" class="text-teal-700 underline">https://zoddir.com</a>) is a ride-sharing platform and sister concern operated by <strong>E-ASIA GLOBAL LIMITED</strong>. This Privacy Policy explains how we collect, use, and protect your personal data across the <strong>Zoddir Rider</strong> and <strong>Zoddir Driver</strong> mobile applications and website.
+      <span class="inline-block bg-white/10 border border-white/15 text-zoddirGreen text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-4">
+        E-ASIA GLOBAL LIMITED • Legal & Trust Center
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+        Zoddir Privacy Notice
+      </h1>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+        When you use <strong>Zoddir Rider</strong>, <strong>Zoddir Driver</strong>, or <strong class="text-zoddirTeal">zoddir.com</strong>, you trust us with your personal data. We are committed to keeping that trust under the governance of <strong>E-ASIA GLOBAL LIMITED</strong>.
       </p>
-
-      <h2 class="text-xl font-bold text-black pt-2">1. Information We Collect</h2>
-      <ul class="list-disc pl-6 space-y-2 text-slate-700">
-        <li><strong>Account & Profile Information:</strong> Name, phone number, email address, profile photo, and Driver ID details.</li>
-        <li><strong>Driver KYC Documents (Zoddir Driver only):</strong> National ID (NID), driving license, vehicle registration, and fitness papers required for verification and safety.</li>
-        <li><strong>Location Data (Foreground & Background):</strong>
-          <ul class="list-disc pl-6 mt-1 space-y-1 text-sm text-slate-600">
-            <li><em>Zoddir Rider:</em> Collects precise location to auto-detect pickup address, match nearby drivers, and show live trip progress.</li>
-            <li><em>Zoddir Driver:</em> Collects precise location in both the foreground and background when the driver is Online or on an active ride, even when the app is closed or not in use, to dispatch nearby ride requests, calculate accurate fares, and provide live route tracking.</li>
-          </ul>
-        </li>
-        <li><strong>Ride & Transaction Details:</strong> Pickup/drop-off addresses, distance, fare amounts, and payment records.</li>
-        <li><strong>Device & App Logs:</strong> Device model, OS version, crash diagnostics, and Expo/FCM push notification tokens.</li>
-      </ul>
-
-      <h2 class="text-xl font-bold text-black pt-2">2. How We Use Your Information</h2>
-      <ul class="list-disc pl-6 space-y-2 text-slate-700">
-        <li>To connect riders and drivers and operate real-time ride-sharing services.</li>
-        <li>To verify driver identity and maintain platform security for <strong>E-ASIA GLOBAL LIMITED</strong> & <strong>Zoddir</strong> users.</li>
-        <li>To calculate trip fares, process payments, and resolve customer support requests.</li>
-      </ul>
-
-      <h2 class="text-xl font-bold text-black pt-2">3. Sharing of Information</h2>
-      <p>
-        We never sell your personal information. During an active trip, necessary details (such as first name, phone number, pickup/drop-off coordinates, and vehicle info) are shared between the Rider and Driver. Data may also be processed by trusted map, SMS/OTP, and cloud hosting partners or disclosed if required by Bangladesh law.
-      </p>
-
-      <h2 class="text-xl font-bold text-black pt-2">4. Account & Data Deletion</h2>
-      <p>
-        You may permanently delete your Zoddir Rider or Zoddir Driver account and associated data at any time through our web deletion portal:
-        <a href="https://zoddir.com/delete-account.html" class="text-teal-700 font-semibold underline">https://zoddir.com/delete-account.html</a>.
-      </p>
-
-      <h2 id="terms" class="text-xl font-bold text-black pt-2">5. Terms & Contact Information</h2>
-      <p>
-        By using Zoddir Rider, Zoddir Driver, or zoddir.com, you agree to abide by local traffic laws and platform safety guidelines set by <strong>E-ASIA GLOBAL LIMITED</strong>.
-      </p>
-      <div class="bg-slate-100 p-4 rounded-xl text-sm space-y-1">
-        <p><strong>Parent Company:</strong> E-ASIA GLOBAL LIMITED</p>
-        <p><strong>Platform / Sister Concern:</strong> Zoddir (zoddir.com)</p>
-        <p><strong>Support Email:</strong> <a href="mailto:info@zoddir.com" class="text-teal-700 underline">info@zoddir.com</a></p>
-        <p><strong>Admin & Data Officer:</strong> <a href="mailto:admin@zoddir.com" class="text-teal-700 underline">admin@zoddir.com</a></p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3 text-xs text-slate-400">
+        <span class="bg-zoddirCard border border-white/10 px-3.5 py-1.5 rounded-full"><i class="fa-regular fa-calendar text-zoddirTeal mr-1.5"></i>Effective: December 5, 2026</span>
+        <span class="bg-zoddirCard border border-white/10 px-3.5 py-1.5 rounded-full"><i class="fa-solid fa-earth-asia text-zoddirGreen mr-1.5"></i>Region: Bangladesh</span>
       </div>
     </div>
+  </section>
+
+  <!-- Quick Navigation Pills -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8">
+    <div class="bg-zoddirCard border border-white/10 rounded-2xl p-4 flex flex-wrap gap-2 text-xs font-semibold">
+      <a href="#overview" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">1. Overview & Scope</a>
+      <a href="#collection" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">2. Data We Collect</a>
+      <a href="#location" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">3. Location & Permissions</a>
+      <a href="#usage" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">4. How We Use Data</a>
+      <a href="#cookies" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">5. Cookies & Tech</a>
+      <a href="#sharing" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">6. Data Sharing</a>
+      <a href="#retention" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">7. Retention & Deletion</a>
+      <a href="#rights" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">8. Your Rights</a>
+      <a href="#security" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">9. Security</a>
+      <a href="#terms" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-zoddirTeal hover:text-black transition">10. Terms & Contact</a>
+    </div>
+  </div>
+
+  <!-- Main Policy Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+
+    <!-- 1. Overview & Scope -->
+    <section id="overview" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-zoddirTeal/15 border border-zoddirTeal/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-building-shield text-xl text-zoddirTeal"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zoddirTeal">Section 01</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Overview, Scope & Data Controller</h2>
+        </div>
+      </div>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+        This Privacy Notice describes how <strong>E-ASIA GLOBAL LIMITED</strong> and its sister concern mobility platform <strong>Zoddir</strong> (collectively, “Zoddir,” “we,” “our,” or “us”) collect, use, store, share, and protect personal information across:
+      </p>
+      <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
+          <i class="fa-solid fa-mobile-screen text-zoddirTeal text-lg mb-2"></i>
+          <h3 class="font-bold text-white">Zoddir Rider App</h3>
+          <p class="text-slate-400 text-xs mt-1">Android & iOS passenger app for booking bike, car, and parcel rides.</p>
+        </div>
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
+          <i class="fa-solid fa-steering-wheel text-zoddirGreen text-lg mb-2"></i>
+          <h3 class="font-bold text-white">Zoddir Driver App</h3>
+          <p class="text-slate-400 text-xs mt-1">Captain partner app for receiving trip requests, navigation, and wallet payouts.</p>
+        </div>
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
+          <i class="fa-solid fa-globe text-sky-400 text-lg mb-2"></i>
+          <h3 class="font-bold text-white">Zoddir Web Portal</h3>
+          <p class="text-slate-400 text-xs mt-1">Web services, fare estimates, and account portals hosted at zoddir.com.</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-400">
+        All practices in this Notice apply across Bangladesh in accordance with applicable data protection, digital commerce, and telecommunications regulations.
+      </p>
+    </section>
+
+    <!-- 2. Data We Collect -->
+    <section id="collection" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-zoddirGreen/15 border border-zoddirGreen/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-database text-xl text-zoddirGreen"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zoddirGreen">Section 02</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">The Data We Collect</h2>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-5 space-y-2.5">
+          <h3 class="font-bold text-white flex items-center"><i class="fa-solid fa-user-pen text-zoddirTeal mr-2"></i>A. Data Provided Directly by Users</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300 text-xs sm:text-sm">
+            <li><strong>Account Profile:</strong> Full name, mobile phone number (+880), email address, encrypted password, profile photo, and referral code.</li>
+            <li><strong>Driver Verification (KYC):</strong> National ID (NID front & back), driving license, vehicle registration / bluebook, tax token, insurance papers, vehicle type (Bike/Car), and license plate number.</li>
+            <li><strong>Demographic & Safety Info:</strong> Identity verification selfies and emergency contact details when submitted.</li>
+            <li><strong>Support & Feedback:</strong> Messages sent to customer support, trip ratings, reviews, and dispute descriptions.</li>
+          </ul>
+        </div>
+
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-5 space-y-2.5">
+          <h3 class="font-bold text-white flex items-center"><i class="fa-solid fa-microchip text-zoddirGreen mr-2"></i>B. Data Created During Service Use</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300 text-xs sm:text-sm">
+            <li><strong>Trip & Routing Data:</strong> Pickup and drop-off addresses, GPS coordinates, estimated & actual distance, trip duration, route polyline, and timestamps.</li>
+            <li><strong>Financial & Wallet Data:</strong> Trip fares, platform commissions, promo discounts, Driver wallet balance, daily earnings, withdrawal requests, and transaction IDs.</li>
+            <li><strong>Device & Technical Data:</strong> Device hardware model, OS version, IP address, mobile network info, crash diagnostics, and Expo/FCM push notification tokens.</li>
+            <li><strong>Real-Time Communications:</strong> Socket.io connection status, live ride updates, and in-app chat logs between riders, drivers, and support.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-black/40 border border-white/10 rounded-2xl p-5 space-y-2 text-xs sm:text-sm">
+        <h3 class="font-bold text-white flex items-center"><i class="fa-solid fa-people-arrows text-amber-400 mr-2"></i>C. Data from Other Sources</h3>
+        <p class="text-slate-300">
+          We may receive data from other users (such as rider/driver safety reports or referral bonuses), payment gateways, identity/document verification partners, and public or law enforcement authorities when legally required.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Location & Sensitive Permissions (Critical for Google Play) -->
+    <section id="location" class="bg-zoddirCard card-3d border border-zoddirTeal/30 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-zoddirTeal/20 border border-zoddirTeal/40 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-location-crosshairs text-xl text-zoddirTeal"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zoddirTeal">Section 03 • Google Play Disclosure</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Location Data & Sensitive App Permissions</h2>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+        <div class="bg-black/50 border-l-4 border-zoddirTeal p-4 rounded-r-2xl">
+          <p class="font-bold text-white mb-1"><i class="fa-solid fa-user mr-1.5 text-zoddirTeal"></i>Zoddir Rider (Foreground Location)</p>
+          <p>We collect precise or approximate location when the Zoddir Rider app is running in the foreground to auto-detect your pickup point, display nearby bikes/cars, calculate upfront fares, and track your live trip until arrival.</p>
+        </div>
+        <div class="bg-black/50 border-l-4 border-zoddirGreen p-4 rounded-r-2xl">
+          <p class="font-bold text-white mb-1"><i class="fa-solid fa-motorcycle mr-1.5 text-zoddirGreen"></i>Zoddir Driver (Foreground & Background Location)</p>
+          <p><strong>Important Notice:</strong> Zoddir Driver collects precise location data in the <strong>foreground and background—even when the app is closed or not in use</strong>—while the driver is toggled <strong>"Online"</strong> or on an active trip. This is strictly required to dispatch nearby ride requests, broadcast live ETA to the matched rider, calculate accurate distance-based fares, and ensure trip safety.</p>
+        </div>
+        <div class="bg-black/50 border-l-4 border-sky-400 p-4 rounded-r-2xl">
+          <p class="font-bold text-white mb-1"><i class="fa-solid fa-camera mr-1.5 text-sky-400"></i>Camera, Photo Library & Notifications</p>
+          <p>Camera and gallery permissions are used strictly when you choose to upload a profile photo or Driver KYC documents (NID, license, vehicle papers). Notification permissions alert you to ride arrivals, messages, and trip receipts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How We Use Data -->
+    <section id="usage" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-gears text-xl text-sky-400"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Section 04</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">How We Use Personal Data</h2>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-300">
+        <div class="bg-black/40 p-4 rounded-2xl border border-white/5"><strong class="text-white block mb-1">1. Providing Ride & Delivery Services</strong>Matching riders with nearest available drivers, routing, calculating dynamic or base fares, and generating digital receipts.</div>
+        <div class="bg-black/40 p-4 rounded-2xl border border-white/5"><strong class="text-white block mb-1">2. Safety, Security & Verification</strong>Screening driver licenses/NIDs, preventing duplicate or fraudulent accounts, detecting GPS spoofing, and protecting community safety.</div>
+        <div class="bg-black/40 p-4 rounded-2xl border border-white/5"><strong class="text-white block mb-1">3. Wallet, Earnings & Payouts</strong>Calculating driver net earnings, maintaining due-payment & withdrawal ledgers, and processing verified payout requests.</div>
+        <div class="bg-black/40 p-4 rounded-2xl border border-white/5"><strong class="text-white block mb-1">4. Customer Support & Legal Compliance</strong>Investigating trip issues, resolving fare disputes, and complying with lawful requests from regulatory or judicial authorities.</div>
+      </div>
+    </section>
+
+    <!-- 5. Cookies & Web Technologies -->
+    <section id="cookies" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-3">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-cookie-bite text-xl text-amber-400"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Section 05</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Cookies & Local Storage Technologies</h2>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        On <strong>zoddir.com</strong>, we use browser local storage and authentication tokens (JWT) to keep you signed in, remember your selected city (such as Dhaka or Chattogram), and maintain real-time Socket.io connectivity. Address autocomplete utilizes OpenStreetMap / Photon geocoding services without selling your search queries to advertisers.
+      </p>
+    </section>
+
+    <!-- 6. Data Sharing & Disclosure -->
+    <section id="sharing" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-share-nodes text-xl text-purple-400"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400">Section 06</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Data Sharing & Disclosure</h2>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-emerald-300 font-semibold bg-emerald-500/10 border border-emerald-500/20 px-4 py-2.5 rounded-xl">
+        <i class="fa-solid fa-circle-check mr-2"></i>Zoddir and E-ASIA GLOBAL LIMITED never sell or rent your personal data to third-party data brokers or advertisers.
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-xs sm:text-sm text-slate-300">
+        <li><strong>Between Riders & Drivers:</strong> Once a trip is matched, the Rider sees the Driver’s first name, phone number, vehicle type, plate number, and live location; the Driver sees the Rider’s first name, phone number, pickup/drop-off addresses, and fare.</li>
+        <li><strong>Parent & Affiliate Companies:</strong> Within <strong>E-ASIA GLOBAL LIMITED</strong> for internal administration, auditing, safety compliance, and technical operations.</li>
+        <li><strong>Cloud & Infrastructure Vendors:</strong> Secure cloud hosting, Neon PostgreSQL database infrastructure, mapping/geocoding providers, and SMS/OTP delivery gateways bound by confidentiality obligations.</li>
+        <li><strong>Legal & Emergency Authorities:</strong> When required by court order, law enforcement, or to prevent imminent physical harm or fraud.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Retention & Deletion -->
+    <section id="retention" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-trash-can-arrow-up text-xl text-red-400"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Section 07</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Data Retention & Account Deletion</h2>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        We retain personal data only as long as necessary to provide our services and meet regulatory obligations. You may permanently delete your account and personal data at any time without opening the mobile app via our dedicated portal:
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="delete-account.html" class="inline-flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl transition shadow-lg">
+          <i class="fa-solid fa-user-xmark"></i>
+          <span>Go to Account Deletion Portal</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <span class="text-xs text-slate-400">Processed within 7–14 business days; financial/legal logs purged/anonymized after up to 90 days.</span>
+      </div>
+    </section>
+
+    <!-- 8. Your Rights & Choices -->
+    <section id="rights" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-3">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-zoddirTeal/15 border border-zoddirTeal/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-scale-balanced text-xl text-zoddirTeal"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zoddirTeal">Section 08</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Your Privacy Rights & Choices</h2>
+        </div>
+      </div>
+      <ul class="list-disc pl-6 space-y-1.5 text-xs sm:text-sm text-slate-300">
+        <li><strong>Access & Correction:</strong> View and update your name, email, and vehicle details anytime via the Zoddir apps or web portal.</li>
+        <li><strong>Permission Control:</strong> Enable or revoke Location, Camera, or Notification permissions at any time from your Android/iOS device settings.</li>
+        <li><strong>Deletion & Portability:</strong> Request permanent deletion or a copy of your account history by contacting <a href="mailto:admin@zoddir.com" class="text-zoddirTeal underline">admin@zoddir.com</a>.</li>
+      </ul>
+    </section>
+
+    <!-- 9. Security & Children's Privacy -->
+    <section id="security" class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-lock text-xl text-emerald-400"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Section 09</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Security Measures & Age Policy</h2>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        All communications between Zoddir mobile apps, zoddir.com, and our backend servers are encrypted in transit using <strong>HTTPS/TLS</strong>. Passwords are cryptographically hashed, sessions are secured with signed JWT tokens, and database access is strictly restricted.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <strong>Children’s Privacy:</strong> Zoddir services are intended solely for individuals aged <strong>18 years and older</strong>. We do not knowingly collect personal information from minors. If you believe a minor has registered, contact us immediately for removal.
+      </p>
+    </section>
+
+    <!-- 10. Terms Summary & Contact -->
+    <section id="terms" class="bg-gradient-to-br from-zoddirCard to-zoddirDark card-3d border border-white/15 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-zoddirGreen/15 border border-zoddirGreen/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-envelope-open-text text-xl text-zoddirGreen"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zoddirGreen">Section 10 • Terms & Contact</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Updates, Terms & Contact Information</h2>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        By using Zoddir Rider, Zoddir Driver, or zoddir.com, you agree to comply with Bangladesh traffic laws, treat fellow riders and captains respectfully, and refrain from fraudulent or abusive behavior. We may update this Privacy Notice periodically; continued use after updates signifies acceptance.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm pt-2">
+        <div class="bg-black/50 border border-white/10 rounded-2xl p-4">
+          <p class="text-slate-400 text-xs">Parent Organization</p>
+          <p class="font-bold text-white mt-0.5">E-ASIA GLOBAL LIMITED</p>
+          <p class="text-xs text-zoddirTeal mt-0.5">Sister Concern: Zoddir</p>
+        </div>
+        <a href="mailto:info@zoddir.com" class="bg-black/50 hover:bg-black border border-white/10 hover:border-zoddirTeal rounded-2xl p-4 transition block">
+          <p class="text-slate-400 text-xs">General Support</p>
+          <p class="font-bold text-zoddirTeal mt-0.5">info@zoddir.com</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">24/7 Rider & Driver Help</p>
+        </a>
+        <a href="mailto:admin@zoddir.com" class="bg-black/50 hover:bg-black border border-white/10 hover:border-zoddirGreen rounded-2xl p-4 transition block">
+          <p class="text-slate-400 text-xs">Data Protection & Admin</p>
+          <p class="font-bold text-zoddirGreen mt-0.5">admin@zoddir.com</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Privacy & Legal Inquiries</p>
+        </a>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-white/10 bg-zoddirBlack py-8 text-center text-xs text-slate-400 space-y-1.5 px-4">
+    <p>&copy; 2026 Zoddir. All rights reserved.</p>
+    <p>A Sister Concern of <strong class="text-white whitespace-nowrap">E-ASIA GLOBAL LIMITED</strong></p>
+    <div class="pt-2 flex justify-center space-x-5">
+      <a href="index.html" class="hover:text-white">Home</a>
+      <a href="delete-account.html" class="hover:text-zoddirTeal">Delete Account</a>
+      <a href="mailto:info@zoddir.com" class="hover:text-white">Support</a>
+    </div>
+  </footer>
 
 </body>
 </html>
