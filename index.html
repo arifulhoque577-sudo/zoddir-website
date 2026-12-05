@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zoddir | Go Anywhere — Ride & Drive (E-ASIA GLOBAL LIMITED)</title>
+  <title>Zoddir | Go Anywhere — E-ASIA GLOBAL LIMITED</title>
   <meta name="description" content="Zoddir by E-ASIA GLOBAL LIMITED — Smart bike, car & parcel mobility platform across Bangladesh." />
   <link rel="icon" href="rider-logo.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,31 +19,29 @@
             zoddirCard: '#121D35',
             zoddirTeal: '#00D1B2',
             zoddirGreen: '#A4EA28',
-            pathaoRed: '#EF4444'
           }
         }
       }
     }
   </script>
   <style>
-    /* 3D Cards & Smooth Transitions */
     .card-3d {
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
       box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .card-3d:hover {
       transform: translateY(-6px) scale(1.01);
-      box-shadow: 0 28px 50px -12px rgba(0, 209, 178, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      box-shadow: 0 28px 50px -12px rgba(0, 209, 178, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
     .glass-panel {
-      background: rgba(11, 18, 34, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(11, 18, 34, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .glass-white {
       background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.3);
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.65);
     }
     .suggestions-scroll::-webkit-scrollbar { width: 5px; }
     .suggestions-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
@@ -61,13 +59,12 @@
 </head>
 <body class="bg-zoddirBlack text-white font-sans antialiased overflow-x-hidden">
 
-  <!-- Top Navbar -->
+  <!-- Top Navbar (শুধু লোগো থাকবে, পাশে কোনো Zoddir লেখা নেই) -->
   <header class="glass-panel sticky top-0 z-50 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center gap-2">
-      <div class="flex items-center space-x-6 shrink-0">
-        <a href="index.html" class="flex items-center space-x-2.5 group">
-          <img src="rider-logo.png" alt="Zoddir" class="w-9 h-9 rounded-xl object-cover shadow-lg group-hover:scale-105 transition" />
-          <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-zoddirTeal to-zoddirGreen bg-clip-text text-transparent">Zoddir</span>
+      <div class="flex items-center space-x-8 shrink-0">
+        <a href="index.html" class="flex items-center group" title="Zoddir Home">
+          <img src="rider-logo.png" alt="Zoddir" class="w-10 h-10 rounded-xl object-cover shadow-lg group-hover:scale-105 transition" />
         </a>
         <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-300">
           <a href="#ride" class="hover:text-zoddirTeal transition">Ride</a>
@@ -85,7 +82,6 @@
           Sign up
         </button>
 
-        <!-- Fixed Single-Line User Pill -->
         <button id="userBadgeBtn" onclick="openDashboardModal()" class="hidden items-center space-x-2 text-xs sm:text-sm font-semibold bg-zoddirCard border border-zoddirTeal/50 hover:border-zoddirGreen text-white px-3 py-1.5 rounded-full max-w-[165px] sm:max-w-[240px] transition shadow-lg">
           <span class="w-2 h-2 rounded-full bg-zoddirGreen shrink-0 animate-pulse"></span>
           <span id="userBadgeName" class="truncate">Account</span>
@@ -98,7 +94,6 @@
       </div>
     </div>
 
-    <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden bg-zoddirDark/95 backdrop-blur-xl border-t border-white/10 px-6 py-5 space-y-4 text-sm font-medium">
       <a href="#ride" onclick="toggleMenu()" class="block hover:text-zoddirTeal"><i class="fa-solid fa-route w-5 text-zoddirTeal"></i> Book a Ride</a>
       <a href="#drive" onclick="toggleMenu()" class="block hover:text-zoddirGreen"><i class="fa-solid fa-steering-wheel w-5 text-zoddirGreen"></i> Drive & Earn</a>
@@ -115,7 +110,7 @@
   <div id="appBanner" class="bg-gradient-to-r from-zoddirDark via-zoddirCard to-zoddirDark text-white px-4 py-2.5 border-b border-white/10 relative z-40">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
       <a href="#apps" class="flex items-center space-x-2 text-xs sm:text-sm font-semibold mx-auto sm:mx-0 hover:text-zoddirTeal transition">
-        <span class="bg-zoddirTeal/20 text-zoddirTeal px-2 py-0.5 rounded-full text-[10px] uppercase font-bold">New</span>
+        <span class="bg-zoddirTeal/20 text-zoddirTeal px-2 py-0.5 rounded-full text-[10px] uppercase font-bold">Live</span>
         <span>Open the Zoddir Rider & Driver App</span>
         <i class="fa-solid fa-arrow-right text-zoddirGreen"></i>
       </a>
@@ -125,17 +120,16 @@
     </div>
   </div>
 
-  <!-- ================= HERO SECTION WITH LIVE 3D ANIMATED ROAD SCENARIO ================= -->
-  <section id="ride" class="relative min-h-[640px] lg:min-h-[700px] flex items-center overflow-hidden bg-zoddirBlack">
-    <!-- Live 3D City Road Canvas (Running Cars, Bikes & Walking Humans) -->
+  <!-- ================= HERO SECTION WITH BRIGHT LIVE 3D CITY ROAD ================= -->
+  <section id="ride" class="relative min-h-[670px] lg:min-h-[720px] flex items-center overflow-hidden bg-zoddirBlack">
+    <!-- Bright 3D City Road Canvas -->
     <canvas id="liveRoadCanvas" class="absolute inset-0 w-full h-full z-0"></canvas>
-    <!-- Soft cinematic gradient overlay so UI stays crisp -->
-    <div class="absolute inset-0 bg-gradient-to-b from-zoddirBlack/75 via-zoddirBlack/45 to-zoddirBlack z-10 pointer-events-none"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-zoddirBlack/85 via-zoddirBlack/40 to-transparent z-10 pointer-events-none"></div>
+    <!-- Lighter gradient so cars, bikes & humans are clearly visible -->
+    <div class="absolute inset-0 bg-gradient-to-b from-zoddirBlack/40 via-transparent to-zoddirBlack/90 z-10 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-zoddirBlack/65 via-zoddirBlack/20 to-transparent z-10 pointer-events-none"></div>
 
-    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 w-full grid lg:grid-cols-12 gap-10 items-center">
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-16 w-full grid lg:grid-cols-12 gap-10 items-center">
 
-      <!-- Left: Uber + Pathao Hybrid Booking Card -->
       <div class="lg:col-span-6 max-w-lg w-full">
         <div class="inline-flex items-center space-x-2 glass-panel px-3.5 py-1.5 rounded-full text-xs mb-4">
           <i class="fa-solid fa-location-dot text-zoddirTeal"></i>
@@ -144,14 +138,14 @@
           <button onclick="openCityModal()" class="underline text-zoddirGreen hover:text-white transition">Change city</button>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 leading-[1.1]">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 leading-[1.1] drop-shadow-lg">
           Go anywhere with <span class="bg-gradient-to-r from-zoddirTeal to-zoddirGreen bg-clip-text text-transparent">Zoddir</span>
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base mb-6">
-          Fast bike rides like Pathao, premium comfort like Uber — all in one Bangladesh mobility app.
+        <p class="text-slate-200 text-sm sm:text-base mb-6 drop-shadow">
+          Fast bike rides, comfortable cars, and reliable parcel delivery across Bangladesh.
         </p>
 
-        <!-- Mode Selector Pills (Pathao + Uber Mix) -->
+        <!-- Mode Selector Pills -->
         <div class="flex space-x-2 mb-3">
           <button onclick="setRideTab('bike')" id="pill-bike" class="flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg transition">
             <i class="fa-solid fa-motorcycle"></i><span>Bike</span>
@@ -164,7 +158,7 @@
           </button>
         </div>
 
-        <!-- Live Address Input Container -->
+        <!-- Live Address Inputs -->
         <div class="relative space-y-3">
           <div class="hidden sm:block absolute left-[22px] top-[28px] bottom-[88px] w-[1.5px] bg-slate-400 z-20 pointer-events-none"></div>
 
@@ -233,13 +227,13 @@
             <button onclick="calculatePrices()" class="bg-gradient-to-r from-zoddirTeal to-zoddirGreen hover:opacity-95 text-black font-bold px-8 py-3.5 rounded-2xl transition text-sm sm:text-base shadow-xl">
               See prices <i class="fa-solid fa-arrow-right ml-1.5"></i>
             </button>
-            <button onclick="handleActivityClick()" class="text-xs sm:text-sm text-slate-200 underline hover:text-zoddirTeal transition">
+            <button onclick="handleActivityClick()" class="text-xs sm:text-sm text-white font-medium underline hover:text-zoddirTeal transition">
               View profile & ride activity
             </button>
           </div>
         </div>
 
-        <!-- Live Price Estimate Result -->
+        <!-- Price Result -->
         <div id="priceResultBox" class="hidden mt-5 glass-panel rounded-2xl p-5 space-y-3 modal-anim">
           <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
             <div>
@@ -292,7 +286,7 @@
             </span>
           </div>
           <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-            Access your Rider profile, check trip history, or log in as a Driver to manage your vehicle & upload KYC documents online.
+            Access your Rider profile, check real-time trip history, or log in as a Driver to view earnings & upload KYC documents online.
           </p>
           <div class="grid grid-cols-2 gap-3">
             <button onclick="openAuthModal('login', 'RIDER')" class="bg-black/60 hover:bg-black border border-white/10 hover:border-zoddirTeal p-3.5 rounded-2xl text-left transition">
@@ -303,7 +297,7 @@
             <button onclick="openAuthModal('login', 'DRIVER')" class="bg-black/60 hover:bg-black border border-white/10 hover:border-zoddirGreen p-3.5 rounded-2xl text-left transition">
               <i class="fa-solid fa-id-card-clip text-zoddirGreen text-lg mb-2"></i>
               <p class="font-bold text-xs">Driver Portal</p>
-              <p class="text-[11px] text-slate-400">Profile & Documents →</p>
+              <p class="text-[11px] text-slate-400">Wallet & Documents →</p>
             </button>
           </div>
         </div>
@@ -312,7 +306,7 @@
     </div>
   </section>
 
-  <!-- ================= EXPLORE 3D SERVICES GRID (Pathao + Uber Mix) ================= -->
+  <!-- ================= EXPLORE 3D SERVICES GRID ================= -->
   <section id="explore" class="bg-zoddirDark py-16 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
@@ -359,7 +353,7 @@
     </div>
   </section>
 
-  <!-- ================= DRIVE & DOCUMENT PORTAL SECTION ================= -->
+  <!-- ================= DRIVE & DOCUMENT PORTAL ================= -->
   <section id="drive" class="bg-white text-black py-16 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
       <div>
@@ -370,7 +364,7 @@
           Drive when you want, upload documents online
         </h2>
         <p class="text-slate-600 text-base sm:text-lg mb-7">
-          Join Bangladesh’s fastest-growing ride-sharing network under <strong>E-ASIA GLOBAL LIMITED</strong>. Log in with your Driver account to view your profile and upload NID, Driving License, or Vehicle Registration papers directly.
+          Join Bangladesh’s fastest-growing ride-sharing network under <strong>E-ASIA GLOBAL LIMITED</strong>. Log in with your Driver account to check your live wallet earnings, ride history, and upload verification documents.
         </p>
         <div class="flex flex-wrap gap-3">
           <button onclick="openAuthModal('signup', 'DRIVER')" class="bg-black hover:bg-neutral-800 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-lg transition">
@@ -397,7 +391,7 @@
           </div>
           <div class="bg-black/40 p-3.5 rounded-2xl border border-white/5 flex items-center space-x-3">
             <i class="fa-solid fa-wallet text-zoddirGreen text-lg"></i>
-            <span>Transparent Wallet & Payouts</span>
+            <span>Live Wallet & Daily Earnings</span>
           </div>
           <div class="bg-black/40 p-3.5 rounded-2xl border border-white/5 flex items-center space-x-3">
             <i class="fa-solid fa-location-crosshairs text-zoddirTeal text-lg"></i>
@@ -456,16 +450,15 @@
     </div>
   </section>
 
-  <!-- ================= FOOTER WITH LIVE SOCIAL MEDIA LINKS ================= -->
+  <!-- ================= FOOTER (NO ORPHAN "LIMITED." LINE BREAK) ================= -->
   <footer class="bg-zoddirBlack text-white pt-14 pb-24 sm:pb-14 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span class="text-2xl font-extrabold bg-gradient-to-r from-zoddirTeal to-zoddirGreen bg-clip-text text-transparent">Zoddir</span>
-          <p class="text-xs text-slate-400 mt-1">A Sister Concern of <strong class="text-white">E-ASIA GLOBAL LIMITED</strong></p>
+          <p class="text-xs text-slate-400 mt-1">A Sister Concern of <strong class="text-white whitespace-nowrap">E-ASIA GLOBAL LIMITED</strong></p>
         </div>
 
-        <!-- Social Media Icons (Configured via ZODDIR_CONFIG.social) -->
         <div class="flex flex-wrap gap-2.5">
           <a data-social="facebook" href="#" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-10 h-10 bg-white/10 hover:bg-blue-600 rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
           <a data-social="linkedin" href="#" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-10 h-10 bg-white/10 hover:bg-sky-600 rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -480,7 +473,7 @@
         <div class="space-y-2.5">
           <h4 class="font-semibold text-white">Company</h4>
           <ul class="space-y-2 text-slate-400">
-            <li><a href="#about" class="hover:text-white">E-ASIA GLOBAL LIMITED</a></li>
+            <li><a href="#about" class="hover:text-white">About Parent Co.</a></li>
             <li><a href="#ride" class="hover:text-white">Book a Ride</a></li>
             <li><a href="#drive" class="hover:text-white">Drive with Zoddir</a></li>
           </ul>
@@ -511,8 +504,12 @@
         </div>
       </div>
 
-      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-500">
-        <p>&copy; 2026 Zoddir — A Sister Concern of <strong class="text-slate-300">E-ASIA GLOBAL LIMITED</strong>.</p>
+      <!-- Fixed Clean Copyright Row -->
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-400">
+        <div class="space-y-0.5">
+          <p>&copy; 2026 Zoddir. All rights reserved.</p>
+          <p class="text-slate-500">A Sister Concern of <strong class="text-slate-300 whitespace-nowrap">E-ASIA GLOBAL LIMITED</strong></p>
+        </div>
         <div class="flex space-x-6">
           <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
           <a href="delete-account.html" class="hover:text-white">Account Deletion</a>
@@ -629,12 +626,11 @@
     </div>
   </div>
 
-  <!-- 3. FULL PROFILE + ACTIVITY + DRIVER DOCUMENT UPLOAD PORTAL MODAL -->
+  <!-- 3. REAL DATA PROFILE + RIDE HISTORY + DRIVER WALLET & DOCUMENT UPLOAD PORTAL -->
   <div id="dashboardModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white text-black rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl relative my-6 modal-anim">
       <button onclick="closeDashboardModal()" class="absolute right-5 top-5 text-slate-500 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
 
-      <!-- Header -->
       <div class="flex items-center space-x-3.5 mb-4 pr-8">
         <img id="dashLogo" src="rider-logo.png" class="w-14 h-14 rounded-2xl shadow" />
         <div class="min-w-0">
@@ -643,7 +639,6 @@
         </div>
       </div>
 
-      <!-- Live Socket Status -->
       <div class="mb-4 px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-semibold flex items-center justify-between">
         <div class="flex items-center space-x-2">
           <span id="socketDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
@@ -652,25 +647,41 @@
         <span class="text-[10px] text-slate-500 uppercase">E-ASIA GLOBAL</span>
       </div>
 
-      <!-- Portal Tabs -->
+      <!-- Tabs -->
       <div class="flex space-x-2 border-b border-slate-200 mb-5 text-xs sm:text-sm font-bold overflow-x-auto">
         <button onclick="switchDashTab('profile')" id="dtab-profile" class="px-4 py-2.5 border-b-2 border-black text-black shrink-0">
-          <i class="fa-solid fa-user mr-1.5"></i>Profile Details
+          <i class="fa-solid fa-user mr-1.5"></i>Profile
         </button>
         <button onclick="switchDashTab('activity')" id="dtab-activity" class="px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0">
-          <i class="fa-solid fa-clock-rotate-left mr-1.5"></i><span id="activityTabLabel">Activity</span>
+          <i class="fa-solid fa-clock-rotate-left mr-1.5"></i><span id="activityTabLabel">Ride History</span>
         </button>
         <button onclick="switchDashTab('docs')" id="dtab-docs" class="hidden px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0">
           <i class="fa-solid fa-file-arrow-up mr-1.5 text-teal-700"></i>Upload Documents
         </button>
       </div>
 
-      <!-- TAB 1: PROFILE DETAILS & EDIT -->
+      <!-- TAB 1: PROFILE -->
       <div id="dpanel-profile" class="space-y-4">
         <div id="dashBody" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm grid sm:grid-cols-2 gap-3"></div>
 
+        <!-- Driver Real Wallet Card (Auto-loaded for Drivers) -->
+        <div id="driverWalletCard" class="hidden bg-zoddirDark text-white rounded-2xl p-4 grid grid-cols-3 gap-3 text-center">
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase">Wallet Balance</p>
+            <p id="walletBalance" class="text-base font-extrabold text-zoddirTeal">৳0</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase">Today Earned</p>
+            <p id="walletToday" class="text-base font-extrabold text-zoddirGreen">৳0</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase">Total Earned</p>
+            <p id="walletTotal" class="text-base font-extrabold text-white">৳0</p>
+          </div>
+        </div>
+
         <form onsubmit="saveProfileUpdate(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Update Profile Information</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Edit Profile Information</p>
           <div class="grid sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1">Full Name</label>
@@ -683,61 +694,59 @@
           </div>
           <div id="profileMsg" class="hidden text-xs font-semibold p-2.5 rounded-xl"></div>
           <button type="submit" id="saveProfileBtn" class="bg-black hover:bg-neutral-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
-            Save Profile Changes
+            Save Profile to Server
           </button>
         </form>
       </div>
 
-      <!-- TAB 2: ACTIVITY / VEHICLE -->
-      <div id="dpanel-activity" class="hidden space-y-4">
-        <div id="activityContent" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm space-y-2.5"></div>
+      <!-- TAB 2: REAL RIDE HISTORY -->
+      <div id="dpanel-activity" class="hidden space-y-3 max-h-80 overflow-y-auto suggestions-scroll">
+        <div id="activityContent" class="space-y-2.5 text-sm">
+          <p class="text-xs text-slate-500">Loading ride history...</p>
+        </div>
       </div>
 
-      <!-- TAB 3: DRIVER DOCUMENT UPLOAD CENTER -->
+      <!-- TAB 3: DRIVER DOCUMENT UPLOAD (Connected to PUT /api/driver/profile) -->
       <div id="dpanel-docs" class="hidden space-y-4">
         <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-900">
-          <strong>Driver Verification (KYC):</strong> Upload clear photos of your NID, Driving License, and Vehicle papers for verification by <strong>E-ASIA GLOBAL LIMITED</strong>.
+          <strong>Driver Verification (KYC):</strong> Select clear photos of your NID, Driving License, and Vehicle papers to submit to <strong>E-ASIA GLOBAL LIMITED</strong>.
         </div>
 
         <form onsubmit="uploadDriverDocuments(event)" class="space-y-3">
           <div class="grid sm:grid-cols-2 gap-3">
-            <!-- NID Front -->
             <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
               <div class="flex justify-between items-center mb-1">
                 <span class="text-xs font-bold"><i class="fa-solid fa-id-card mr-1.5 text-teal-700"></i>NID (Front Side)</span>
-                <span id="status-nidFront" class="text-[10px] font-bold text-slate-400">Select file</span>
+                <span id="status-nidFront" class="text-[10px] font-bold text-slate-400">Select photo</span>
               </div>
-              <input type="file" accept="image/*,.pdf" onchange="previewDoc(this, 'nidFront')" class="hidden" />
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'nidFront')" class="hidden" />
               <img id="prev-nidFront" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
             </label>
 
-            <!-- NID Back -->
             <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
               <div class="flex justify-between items-center mb-1">
                 <span class="text-xs font-bold"><i class="fa-solid fa-id-card-clip mr-1.5 text-teal-700"></i>NID (Back Side)</span>
-                <span id="status-nidBack" class="text-[10px] font-bold text-slate-400">Select file</span>
+                <span id="status-nidBack" class="text-[10px] font-bold text-slate-400">Select photo</span>
               </div>
-              <input type="file" accept="image/*,.pdf" onchange="previewDoc(this, 'nidBack')" class="hidden" />
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'nidBack')" class="hidden" />
               <img id="prev-nidBack" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
             </label>
 
-            <!-- Driving License -->
             <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
               <div class="flex justify-between items-center mb-1">
                 <span class="text-xs font-bold"><i class="fa-solid fa-address-card mr-1.5 text-teal-700"></i>Driving License</span>
-                <span id="status-license" class="text-[10px] font-bold text-slate-400">Select file</span>
+                <span id="status-license" class="text-[10px] font-bold text-slate-400">Select photo</span>
               </div>
-              <input type="file" accept="image/*,.pdf" onchange="previewDoc(this, 'license')" class="hidden" />
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'license')" class="hidden" />
               <img id="prev-license" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
             </label>
 
-            <!-- Vehicle Registration -->
             <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
               <div class="flex justify-between items-center mb-1">
                 <span class="text-xs font-bold"><i class="fa-solid fa-car-side mr-1.5 text-teal-700"></i>Vehicle Paper / Bluebook</span>
-                <span id="status-vehicleDoc" class="text-[10px] font-bold text-slate-400">Select file</span>
+                <span id="status-vehicleDoc" class="text-[10px] font-bold text-slate-400">Select photo</span>
               </div>
-              <input type="file" accept="image/*,.pdf" onchange="previewDoc(this, 'vehicleDoc')" class="hidden" />
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'vehicleDoc')" class="hidden" />
               <img id="prev-vehicleDoc" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
             </label>
           </div>
@@ -745,12 +754,11 @@
           <div id="docUploadMsg" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
 
           <button type="submit" id="docUploadBtn" class="w-full bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black font-bold py-3 rounded-xl text-sm shadow hover:opacity-90 transition">
-            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload Documents to Zoddir Server
+            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Submit Driver Documents
           </button>
         </form>
       </div>
 
-      <!-- Modal Footer -->
       <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
         <a href="delete-account.html" class="flex-1 text-center border border-slate-300 text-xs font-semibold py-2.5 rounded-xl hover:bg-slate-100">Delete Account</a>
         <button onclick="logoutUser()" class="flex-1 bg-black text-white text-xs font-semibold py-2.5 rounded-xl hover:bg-neutral-800">Log out</button>
@@ -760,29 +768,19 @@
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
-    // =========================================================================
-    // 1. সহজ সেটিংস: এখানে আপনার আসল Social Media লিংক ও API রুট বসান
-    // =========================================================================
+    // এখানে আপনার আসল Social Media লিংক বসাতে পারেন
     const ZODDIR_CONFIG = {
       API: 'https://uber-bd-platform.onrender.com',
-      endpoints: {
-        login: '/api/auth/login',
-        register: '/api/auth/register',
-        profileUpdate: '/api/auth/profile',    // আপনার server.js অনুযায়ী চাইলে বদলাবেন
-        driverDocs: '/api/driver/documents',   // আপনার server.js অনুযায়ী চাইলে বদলাবেন
-        myRides: '/api/rides/history'          // আপনার server.js অনুযায়ী চাইলে বদলাবেন
-      },
       social: {
-        facebook: 'https://www.facebook.com/zoddir',      // আপনার Facebook পেজের লিংক বসান
-        linkedin: 'https://www.linkedin.com/company/zoddir', // আপনার LinkedIn লিংক বসান
-        instagram: 'https://www.instagram.com/zoddir',    // আপনার Instagram লিংক বসান
-        youtube: 'https://www.youtube.com/@zoddir',       // আপনার YouTube লিংক বসান
-        x: 'https://x.com/zoddir',                        // আপনার X (Twitter) লিংক বসান
-        email: 'mailto:info@zoddir.com'                   // আপনার মেইল
+        facebook: 'https://www.facebook.com/zoddir',
+        linkedin: 'https://www.linkedin.com/company/zoddir',
+        instagram: 'https://www.instagram.com/zoddir',
+        youtube: 'https://www.youtube.com/@zoddir',
+        x: 'https://x.com/zoddir',
+        email: 'mailto:info@zoddir.com'
       }
     };
 
-    // Social Media Links Auto-Bind
     document.querySelectorAll('[data-social]').forEach(el => {
       const key = el.getAttribute('data-social');
       if (ZODDIR_CONFIG.social[key]) el.href = ZODDIR_CONFIG.social[key];
@@ -790,10 +788,10 @@
 
     const API = ZODDIR_CONFIG.API;
     let socket = null;
-    fetch(API).catch(() => {}); // Render Wake-up ping
+    fetch(API).catch(() => {});
 
     // =========================================================================
-    // 2. LIVE 3D CITY ROAD CANVAS (Cars, Zoddir Bikes & Walking Humans)
+    // BRIGHT, HIGH-VISIBILITY 3D LIVE ROAD CANVAS (Cars, Bikes & Humans)
     // =========================================================================
     (function initLiveRoadCanvas() {
       const canvas = document.getElementById('liveRoadCanvas');
@@ -804,110 +802,116 @@
       function resize() {
         w = canvas.width = canvas.offsetWidth;
         h = canvas.height = canvas.offsetHeight;
-        horizonY = h * 0.42;
+        horizonY = w < 768 ? h * 0.24 : h * 0.34;
       }
       window.addEventListener('resize', resize);
       resize();
 
-      // City buildings silhouette
-      const buildings = Array.from({ length: 24 }, (_, i) => ({
-        x: (i / 24) * 1.1 - 0.05,
-        w: 0.04 + (i % 3) * 0.015,
-        h: 45 + ((i * 37) % 110),
+      const buildings = Array.from({ length: 22 }, (_, i) => ({
+        x: (i / 22) * 1.05,
+        w: 0.045 + (i % 3) * 0.015,
+        h: 50 + ((i * 41) % 100),
         lit: i % 2 === 0
       }));
 
-      // Vehicles moving in 3D road lanes
       const vehicles = [
-        { type: 'car', lane: 0.35, z: 0.15, speed: 0.0032, color: '#00D1B2' },
-        { type: 'bike', lane: 0.65, z: 0.45, speed: 0.0048, color: '#A4EA28' },
-        { type: 'car', lane: -0.35, z: 0.70, speed: -0.0036, color: '#e2e8f0' },
-        { type: 'car', lane: 0.25, z: 0.85, speed: 0.0029, color: '#38bdf8' },
-        { type: 'bike', lane: -0.65, z: 0.30, speed: -0.0044, color: '#00D1B2' }
+        { type: 'car', lane: 0.36, z: 0.12, speed: 0.0036, color: '#00D1B2' },
+        { type: 'bike', lane: 0.70, z: 0.42, speed: 0.0052, color: '#A4EA28' },
+        { type: 'car', lane: -0.36, z: 0.68, speed: -0.0040, color: '#f8fafc' },
+        { type: 'car', lane: 0.28, z: 0.86, speed: 0.0032, color: '#38bdf8' },
+        { type: 'bike', lane: -0.68, z: 0.28, speed: -0.0048, color: '#00D1B2' }
       ];
 
-      // Walking humans on the sidewalk
       const humans = [
-        { side: -1, z: 0.25, speed: 0.0012, phase: 0, color: '#00D1B2' },
-        { side: 1, z: 0.60, speed: -0.0011, phase: 2, color: '#A4EA28' },
-        { side: 1, z: 0.88, speed: 0.0010, phase: 4, color: '#f8fafc' }
+        { side: -1, z: 0.22, speed: 0.0014, phase: 0, color: '#00D1B2' },
+        { side: 1, z: 0.55, speed: -0.0013, phase: 2, color: '#A4EA28' },
+        { side: 1, z: 0.85, speed: 0.0011, phase: 4, color: '#ffffff' }
       ];
 
       let dashOffset = 0;
 
       function project(laneOffset, z) {
-        const scale = 0.15 + z * 1.45;
+        const minScale = w < 768 ? 0.35 : 0.25;
+        const scale = minScale + z * 1.65;
         const y = horizonY + z * (h - horizonY);
-        const roadHalfWidth = (w * 0.48) * scale;
-        const x = w * 0.55 + laneOffset * roadHalfWidth;
-        return { x, y, scale };
+        const roadCenter = w < 768 ? w * 0.50 : w * 0.56;
+        const roadHalf = (w < 768 ? w * 0.62 : w * 0.48) * scale;
+        return { x: roadCenter + laneOffset * roadHalf, y, scale };
       }
 
       function draw() {
-        // Sky gradient
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-        skyGrad.addColorStop(0, '#040814');
-        skyGrad.addColorStop(1, '#0F1E36');
-        ctx.fillStyle = skyGrad;
+        const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+        sky.addColorStop(0, '#071124');
+        sky.addColorStop(1, '#12294A');
+        ctx.fillStyle = sky;
         ctx.fillRect(0, 0, w, horizonY);
 
-        // City Skyline
+        // Glowing skyline
         buildings.forEach((b, idx) => {
-          const bx = b.x * w;
-          const bw = b.w * w;
-          const by = horizonY - b.h;
-          ctx.fillStyle = '#091122';
+          const bx = b.x * w, bw = b.w * w, by = horizonY - b.h;
+          ctx.fillStyle = '#0B172E';
           ctx.fillRect(bx, by, bw, b.h);
           if (b.lit) {
-            ctx.fillStyle = idx % 4 === 0 ? 'rgba(0, 209, 178, 0.28)' : 'rgba(164, 234, 40, 0.20)';
-            for (let wy = by + 8; wy < horizonY - 10; wy += 14) {
-              ctx.fillRect(bx + 5, wy, bw * 0.28, 5);
-              ctx.fillRect(bx + bw * 0.55, wy, bw * 0.28, 5);
+            ctx.fillStyle = idx % 3 === 0 ? 'rgba(0, 209, 178, 0.48)' : 'rgba(164, 234, 40, 0.38)';
+            for (let wy = by + 8; wy < horizonY - 8; wy += 12) {
+              ctx.fillRect(bx + 4, wy, bw * 0.3, 5);
+              ctx.fillRect(bx + bw * 0.55, wy, bw * 0.3, 5);
             }
           }
         });
 
-        // Horizon Glow
-        const glow = ctx.createRadialGradient(w * 0.55, horizonY, 10, w * 0.55, horizonY, w * 0.5);
-        glow.addColorStop(0, 'rgba(0, 209, 178, 0.22)');
+        // Horizon neon mist
+        const glow = ctx.createRadialGradient(w * 0.5, horizonY, 10, w * 0.5, horizonY, w * 0.6);
+        glow.addColorStop(0, 'rgba(0, 209, 178, 0.32)');
         glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = glow;
-        ctx.fillRect(0, horizonY - 120, w, 200);
+        ctx.fillRect(0, horizonY - 90, w, 160);
 
-        // Ground & 3D Perspective Road
-        ctx.fillStyle = '#070B14';
+        // Sidewalk & Road Surface
+        ctx.fillStyle = '#090F1D';
         ctx.fillRect(0, horizonY, w, h - horizonY);
 
+        const rc = w < 768 ? w * 0.50 : w * 0.56;
         ctx.beginPath();
-        ctx.moveTo(w * 0.55 - w * 0.08, horizonY);
-        ctx.lineTo(w * 0.55 + w * 0.08, horizonY);
-        ctx.lineTo(w * 0.55 + w * 0.85, h);
-        ctx.lineTo(w * 0.55 - w * 0.85, h);
+        ctx.moveTo(rc - w * 0.14, horizonY);
+        ctx.lineTo(rc + w * 0.14, horizonY);
+        ctx.lineTo(rc + w * 0.95, h);
+        ctx.lineTo(rc - w * 0.95, h);
         ctx.closePath();
         const roadGrad = ctx.createLinearGradient(0, horizonY, 0, h);
-        roadGrad.addColorStop(0, '#111827');
-        roadGrad.addColorStop(1, '#090D16');
+        roadGrad.addColorStop(0, '#1B2840');
+        roadGrad.addColorStop(1, '#0F172A');
         ctx.fillStyle = roadGrad;
         ctx.fill();
 
-        // Animated Center Dashed Lane Line
-        dashOffset = (dashOffset + 0.012) % 0.14;
+        // Bright Road Side Neon Lines
+        ctx.strokeStyle = 'rgba(0, 209, 178, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(rc - w * 0.14, horizonY);
+        ctx.lineTo(rc - w * 0.95, h);
+        ctx.moveTo(rc + w * 0.14, horizonY);
+        ctx.lineTo(rc + w * 0.95, h);
+        ctx.stroke();
+
+        // Animated Center Dashes
+        dashOffset = (dashOffset + 0.014) % 0.14;
         for (let z = dashOffset; z < 1; z += 0.14) {
           const p1 = project(0, z);
           const p2 = project(0, Math.min(1, z + 0.07));
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-          ctx.lineWidth = Math.max(1.5, p1.scale * 3.5);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.lineWidth = Math.max(2, p1.scale * 4);
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.stroke();
         }
 
-        // Draw Moving Vehicles (Sorted back-to-front by z)
+        // Moving Cars & Bikes
         vehicles.sort((a, b) => a.z - b.z).forEach(v => {
           v.z += v.speed;
-          if (v.z > 1.05) v.z = 0.05;
-          if (v.z < 0.04) v.z = 1.02;
+          if (v.z > 1.05) v.z = 0.04;
+          if (v.z < 0.03) v.z = 1.02;
 
           const p = project(v.lane, v.z);
           const s = p.scale;
@@ -916,86 +920,94 @@
           ctx.translate(p.x, p.y);
 
           if (v.type === 'car') {
-            const cw = 46 * s;
-            const ch = 22 * s;
-            // Ground shadow
-            ctx.fillStyle = 'rgba(0,0,0,0.6)';
+            const cw = 54 * s, ch = 26 * s;
+            // Headlight beam
+            if (v.speed < 0) {
+              const beam = ctx.createLinearGradient(0, 0, 0, 45 * s);
+              beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+              beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+              ctx.fillStyle = beam;
+              ctx.beginPath();
+              ctx.moveTo(-cw * 0.45, 0);
+              ctx.lineTo(cw * 0.45, 0);
+              ctx.lineTo(cw * 0.9, 45 * s);
+              ctx.lineTo(-cw * 0.9, 45 * s);
+              ctx.fill();
+            }
+
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
             ctx.beginPath();
             ctx.ellipse(0, 2 * s, cw * 0.6, 5 * s, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Car Body (3D shaded)
             ctx.fillStyle = v.color;
             ctx.beginPath();
-            ctx.roundRect(-cw / 2, -ch, cw, ch * 0.72, 5 * s);
+            ctx.roundRect(-cw / 2, -ch, cw, ch * 0.75, 6 * s);
             ctx.fill();
-            // Cabin
+
             ctx.fillStyle = '#1e293b';
             ctx.beginPath();
-            ctx.roundRect(-cw * 0.34, -ch * 1.42, cw * 0.68, ch * 0.52, 4 * s);
+            ctx.roundRect(-cw * 0.35, -ch * 1.48, cw * 0.70, ch * 0.55, 5 * s);
             ctx.fill();
-            // Headlights / Taillights
-            ctx.fillStyle = v.speed > 0 ? '#ef4444' : '#fef08a';
-            ctx.fillRect(-cw * 0.42, -ch * 0.65, cw * 0.16, 3.5 * s);
-            ctx.fillRect(cw * 0.26, -ch * 0.65, cw * 0.16, 3.5 * s);
+
+            ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
+            ctx.fillRect(-cw * 0.42, -ch * 0.65, cw * 0.18, 4.5 * s);
+            ctx.fillRect(cw * 0.24, -ch * 0.65, cw * 0.18, 4.5 * s);
           } else {
-            // Zoddir Bike with Helmeted Rider
-            const bw = 18 * s;
-            const bh = 28 * s;
-            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            const bw = 22 * s, bh = 32 * s;
+            ctx.fillStyle = 'rgba(0,0,0,0.6)';
             ctx.beginPath();
             ctx.ellipse(0, 2 * s, bw * 0.55, 4 * s, 0, 0, Math.PI * 2);
             ctx.fill();
-            // Bike rear wheel & body
+
             ctx.fillStyle = '#0f172a';
-            ctx.fillRect(-3 * s, -12 * s, 6 * s, 12 * s);
+            ctx.fillRect(-3.5 * s, -14 * s, 7 * s, 14 * s);
             ctx.fillStyle = v.color;
             ctx.beginPath();
-            ctx.roundRect(-bw * 0.42, -bh * 0.72, bw * 0.84, bh * 0.42, 3 * s);
+            ctx.roundRect(-bw * 0.45, -bh * 0.75, bw * 0.9, bh * 0.45, 4 * s);
             ctx.fill();
-            // Rider helmet
+
+            // Helmeted rider
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.arc(0, -bh * 0.88, 5 * s, 0, Math.PI * 2);
+            ctx.arc(0, -bh * 0.92, 6 * s, 0, Math.PI * 2);
             ctx.fill();
-            // Bike light
-            ctx.fillStyle = v.speed > 0 ? '#ef4444' : '#00D1B2';
+
+            ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
             ctx.beginPath();
-            ctx.arc(0, -8 * s, 2.5 * s, 0, Math.PI * 2);
+            ctx.arc(0, -9 * s, 3 * s, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
         });
 
-        // Draw Walking Humans on Sidewalk
+        // Walking Humans on Sidewalk
         humans.forEach(hm => {
           hm.z += hm.speed;
-          hm.phase += 0.14;
+          hm.phase += 0.15;
           if (hm.z > 1.02) hm.z = 0.08;
           if (hm.z < 0.06) hm.z = 1.0;
 
-          const p = project(hm.side * 0.96, hm.z);
-          const s = p.scale * 0.9;
-          const stride = Math.sin(hm.phase) * 4 * s;
+          const p = project(hm.side * 0.94, hm.z);
+          const s = p.scale * 1.1;
+          const stride = Math.sin(hm.phase) * 5 * s;
 
           ctx.save();
           ctx.translate(p.x, p.y);
-          // Legs
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.lineWidth = Math.max(1.5, 2.5 * s);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = Math.max(2, 3 * s);
           ctx.beginPath();
-          ctx.moveTo(-1.5 * s, -10 * s);
-          ctx.lineTo(-1.5 * s + stride, 0);
-          ctx.moveTo(1.5 * s, -10 * s);
-          ctx.lineTo(1.5 * s - stride, 0);
+          ctx.moveTo(-2 * s, -12 * s);
+          ctx.lineTo(-2 * s + stride, 0);
+          ctx.moveTo(2 * s, -12 * s);
+          ctx.lineTo(2 * s - stride, 0);
           ctx.stroke();
-          // Torso
+
           ctx.fillStyle = hm.color;
-          ctx.fillRect(-3.5 * s, -20 * s, 7 * s, 11 * s);
-          // Head
+          ctx.fillRect(-4.5 * s, -24 * s, 9 * s, 13 * s);
           ctx.fillStyle = '#fde68a';
           ctx.beginPath();
-          ctx.arc(0, -24 * s, 3.2 * s, 0, Math.PI * 2);
+          ctx.arc(0, -28 * s, 4 * s, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         });
@@ -1006,7 +1018,7 @@
     })();
 
     // =========================================================================
-    // 3. SOCKET.IO & UI CONTROLS
+    // 2. SOCKET.IO & UI CONTROLS
     // =========================================================================
     function initSocket(user) {
       if (!user || typeof io === 'undefined') return;
@@ -1033,27 +1045,22 @@
       });
     }
 
-    // Mobile Menu
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     function toggleMenu() { mobileMenu.classList.toggle('hidden'); }
     menuBtn.addEventListener('click', toggleMenu);
 
-    // Ride Mode Pills
     let activeRideTab = 'bike';
     function setRideTab(tab) {
       activeRideTab = tab;
       ['bike', 'car', 'parcel'].forEach(t => {
         const el = document.getElementById('pill-' + t);
-        if (t === tab) {
-          el.className = 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg transition';
-        } else {
-          el.className = 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold glass-panel text-slate-200 hover:text-white transition';
-        }
+        el.className = t === tab
+          ? 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg transition'
+          : 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold glass-panel text-slate-200 hover:text-white transition';
       });
     }
 
-    // City Modal
     let activeCity = { label: 'Dhaka, BD', short: 'Dhaka', lat: 23.8103, lon: 90.4125 };
     function openCityModal() {
       document.getElementById('pickupDropdown').classList.add('hidden');
@@ -1083,7 +1090,6 @@
       pickupDropdown.classList.add('hidden');
       if (dropoffInput.value.trim().length >= 2) dropoffDropdown.classList.remove('hidden');
     });
-
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#pickupInput') && !e.target.closest('#pickupDropdown')) pickupDropdown.classList.add('hidden');
       if (!e.target.closest('#dropoffInput') && !e.target.closest('#dropoffDropdown')) dropoffDropdown.classList.add('hidden');
@@ -1106,7 +1112,6 @@
         if (type === 'pickup') navBtn.classList.remove('hidden');
         selectedCoords[type] = null;
       }
-
       if (type === 'pickup') document.getElementById('pickupQuickOptions').style.display = query.length > 0 ? 'none' : 'block';
       clearTimeout(searchTimers[type]);
       if (query.length < 2) {
@@ -1132,7 +1137,6 @@
           resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500">No places found in ${activeCity.short}.</div>`;
           return;
         }
-
         resultsEl.innerHTML = '';
         data.features.forEach(item => {
           const props = item.properties;
@@ -1140,19 +1144,10 @@
           const title = props.name || props.street || query;
           const subParts = [props.street, props.district || props.suburb, props.city || activeCity.short, 'Bangladesh'].filter(Boolean);
           const subtitle = [...new Set(subParts)].join(', ');
-
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'w-full flex items-center space-x-3.5 px-4 py-3 hover:bg-slate-100 text-left border-b border-slate-100 transition';
-          btn.innerHTML = `
-            <div class="w-9 h-9 rounded-full bg-slate-100 text-black flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-location-dot text-sm"></i>
-            </div>
-            <div class="min-w-0">
-              <p class="font-semibold text-sm truncate">${title}</p>
-              <p class="text-xs text-slate-500 truncate">${subtitle}</p>
-            </div>
-          `;
+          btn.innerHTML = `<div class="w-9 h-9 rounded-full bg-slate-100 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot text-sm"></i></div><div class="min-w-0"><p class="font-semibold text-sm truncate">${title}</p><p class="text-xs text-slate-500 truncate">${subtitle}</p></div>`;
           btn.onclick = () => selectAddress(type, title, lat, lon);
           resultsEl.appendChild(btn);
         });
@@ -1223,7 +1218,6 @@
       if (selectedCoords.pickup && selectedCoords.dropoff) {
         km = Math.max(1.2, getDistanceKm(selectedCoords.pickup.lat, selectedCoords.pickup.lon, selectedCoords.dropoff.lat, selectedCoords.dropoff.lon));
       }
-
       document.getElementById('routeSummary').innerText = `${pVal} → ${dVal}`;
       document.getElementById('distanceBadge').innerText = `${km.toFixed(1)} km`;
       document.getElementById('bikePrice').innerText = `৳${Math.round(30 + km * 14)}`;
@@ -1238,12 +1232,12 @@
     }
 
     // =========================================================================
-    // 4. REAL AUTH, PROFILE UPDATE & DRIVER DOCUMENT UPLOAD
+    // 3. REAL RENDER API AUTH, PROFILE, HISTORY, WALLET & DRIVER DOCS
     // =========================================================================
     let authMode = 'login';
     let authRole = 'RIDER';
     let chosenVehicle = null;
-    const docFiles = {};
+    const docBase64 = {};
 
     function openAuthModal(mode = 'login', role = 'RIDER') {
       authMode = mode;
@@ -1256,15 +1250,13 @@
     }
     function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
     function switchAuthRole(role) {
-      authRole = role;
-      chosenVehicle = null;
+      authRole = role; chosenVehicle = null;
       document.getElementById('multiVehicleBox').classList.add('hidden');
       document.getElementById('authErrorBox').classList.add('hidden');
       updateAuthUI();
     }
     function toggleAuthMode() {
-      authMode = authMode === 'login' ? 'signup' : 'login';
-      chosenVehicle = null;
+      authMode = authMode === 'login' ? 'signup' : 'login'; chosenVehicle = null;
       document.getElementById('multiVehicleBox').classList.add('hidden');
       document.getElementById('authErrorBox').classList.add('hidden');
       updateAuthUI();
@@ -1274,9 +1266,7 @@
       const isDriver = authRole === 'DRIVER';
       const isSignup = authMode === 'signup';
       document.getElementById('authModalLogo').src = isDriver ? 'driver-logo.png' : 'rider-logo.png';
-      document.getElementById('authTitle').innerText = isSignup
-        ? (isDriver ? 'Register Zoddir Driver' : 'Sign up as Rider')
-        : (isDriver ? 'Driver Log in' : 'Rider Log in');
+      document.getElementById('authTitle').innerText = isSignup ? (isDriver ? 'Register Zoddir Driver' : 'Sign up as Rider') : (isDriver ? 'Driver Log in' : 'Rider Log in');
       document.getElementById('roleRiderBtn').className = !isDriver ? 'py-2.5 rounded-xl bg-black text-white transition' : 'py-2.5 rounded-xl text-slate-600 hover:text-black transition';
       document.getElementById('roleDriverBtn').className = isDriver ? 'py-2.5 rounded-xl bg-black text-zoddirGreen transition' : 'py-2.5 rounded-xl text-slate-600 hover:text-black transition';
       document.getElementById('nameFieldWrap').classList.toggle('hidden', !isSignup);
@@ -1298,7 +1288,6 @@
       const password = document.getElementById('authPassword').value;
       const name = document.getElementById('authName').value.trim();
       const email = document.getElementById('authEmail').value.trim();
-
       if (!rawPhone || !password) {
         errBox.innerText = 'Please enter phone number and password.';
         errBox.classList.remove('hidden');
@@ -1306,10 +1295,9 @@
       }
 
       const isRegister = authMode === 'signup';
-      const ep = isRegister ? ZODDIR_CONFIG.endpoints.register : ZODDIR_CONFIG.endpoints.login;
+      const ep = isRegister ? '/api/auth/register' : '/api/auth/login';
       const formattedPhone = rawPhone.startsWith('+') ? rawPhone : `+880${rawPhone.replace(/^0+/, '')}`;
-
-      let payload = isRegister
+      const payload = isRegister
         ? (authRole === 'DRIVER'
             ? { name: name || 'Driver', email, phone: formattedPhone, password, role: 'DRIVER', vehicle_type: document.getElementById('regVehicle').value, plate_number: document.getElementById('regPlate').value.trim(), referral_phone: document.getElementById('regReferral').value.trim() }
             : { name: name || 'Rider', email, phone: formattedPhone, password, role: 'RIDER' })
@@ -1373,14 +1361,15 @@
     function switchDashTab(tab) {
       ['profile', 'activity', 'docs'].forEach(t => {
         document.getElementById('dpanel-' + t).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById('dtab-' + t);
-        if (t === tab) btn.className = 'px-4 py-2.5 border-b-2 border-black text-black shrink-0';
-        else btn.className = 'px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0';
+        document.getElementById('dtab-' + t).className = t === tab
+          ? 'px-4 py-2.5 border-b-2 border-black text-black shrink-0'
+          : 'px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0';
       });
     }
 
-    function openDashboardModal() {
+    async function openDashboardModal() {
       const user = JSON.parse(localStorage.getItem('zoddir_user'));
+      const token = localStorage.getItem('zoddir_token');
       if (!user) return;
       const isDriver = user.role === 'DRIVER';
 
@@ -1388,7 +1377,7 @@
       document.getElementById('dashTitle').innerText = user.name || 'Zoddir Account';
       document.getElementById('dashSubtitle').innerText = `${isDriver ? 'Driver' : 'Rider'} ID #${user.id} • E-ASIA GLOBAL LIMITED`;
       document.getElementById('dtab-docs').classList.toggle('hidden', !isDriver);
-      document.getElementById('activityTabLabel').innerText = isDriver ? 'Vehicle & Earnings' : 'Ride Activity';
+      document.getElementById('driverWalletCard').classList.toggle('hidden', !isDriver);
 
       document.getElementById('dashBody').innerHTML = `
         <div><span class="text-xs text-slate-500 block">Account Role</span><strong>${user.role}</strong></div>
@@ -1396,24 +1385,68 @@
         <div><span class="text-xs text-slate-500 block">Email Address</span><strong>${user.email || 'Not set'}</strong></div>
         <div><span class="text-xs text-slate-500 block">Account ID</span><strong>#${user.id}</strong></div>
       `;
-
       document.getElementById('editName').value = user.name || '';
       document.getElementById('editEmail').value = user.email || '';
 
-      document.getElementById('activityContent').innerHTML = isDriver
-        ? `
-          <p><strong>Vehicle Type:</strong> ${user.vehicle_type || 'Check Zoddir Driver App'}</p>
-          <p><strong>Plate Number:</strong> ${user.plate_number || 'N/A'}</p>
-          <p><strong>Verification Status:</strong> <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">${user.status || 'Active'}</span></p>
-          <p class="text-xs text-slate-500 pt-2">To accept live trips and view real-time earnings, open the <strong>Zoddir Driver</strong> mobile app.</p>
-        `
-        : `
-          <p><strong>Rider Status:</strong> <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Verified Rider</span></p>
-          <p class="text-xs text-slate-600">You can estimate bike/car fares directly on zoddir.com or request instant pickup from the <strong>Zoddir Rider</strong> mobile app.</p>
-        `;
-
       switchDashTab('profile');
       document.getElementById('dashboardModal').classList.remove('hidden');
+
+      // Load Real Data from server.js (Ride History + Driver Profile & Wallet)
+      loadRealRideHistory(token);
+      if (isDriver) loadRealDriverWalletAndProfile(token);
+    }
+
+    async function loadRealDriverWalletAndProfile(token) {
+      try {
+        const [wRes, pRes] = await Promise.all([
+          fetch(`${API}/api/driver/wallet`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API}/api/driver/profile`, { headers: { Authorization: `Bearer ${token}` } })
+        ]);
+        if (wRes.ok) {
+          const wData = await wRes.json();
+          const w = wData.wallet || {};
+          document.getElementById('walletBalance').innerText = `৳${w.balance || 0}`;
+          document.getElementById('walletToday').innerText = `৳${w.today_earned || 0}`;
+          document.getElementById('walletTotal').innerText = `৳${w.total_earned || 0}`;
+        }
+        if (pRes.ok) {
+          const pData = await pRes.json();
+          const dp = pData.profile || pData;
+          if (dp && (dp.vehicle_type || dp.verification_status)) {
+            document.getElementById('dashBody').innerHTML += `
+              <div><span class="text-xs text-slate-500 block">Vehicle & Plate</span><strong>${dp.vehicle_type || ''} ${dp.plate_number ? '• ' + dp.plate_number : ''}</strong></div>
+              <div><span class="text-xs text-slate-500 block">KYC Status</span><strong class="text-teal-700">${dp.verification_status || (dp.is_approved ? 'APPROVED' : 'PENDING')}</strong></div>
+            `;
+          }
+        }
+      } catch {}
+    }
+
+    async function loadRealRideHistory(token) {
+      const box = document.getElementById('activityContent');
+      box.innerHTML = '<p class="text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading trips from server...</p>';
+      try {
+        const res = await fetch(`${API}/api/rides/history`, { headers: { Authorization: `Bearer ${token}` } });
+        const data = await res.json();
+        const rides = data.rides || [];
+        if (rides.length === 0) {
+          box.innerHTML = '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600">No completed or cancelled rides yet.</div>';
+          return;
+        }
+        box.innerHTML = rides.map(r => `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs space-y-1">
+            <div class="flex justify-between font-bold">
+              <span>${r.ride_type || 'RIDE'} • #${r.id}</span>
+              <span class="${r.status === 'COMPLETED' ? 'text-emerald-600' : 'text-red-600'}">${r.status} • ৳${r.final_fare || 0}</span>
+            </div>
+            <p class="text-slate-700 truncate"><i class="fa-solid fa-circle-dot text-teal-600 mr-1"></i>${r.pickup_address || 'Pickup'}</p>
+            <p class="text-slate-700 truncate"><i class="fa-solid fa-location-dot text-red-500 mr-1"></i>${r.drop_address || 'Dropoff'}</p>
+            ${r.driver_name ? `<p class="text-[11px] text-slate-500">Captain: ${r.driver_name} ${r.plate_number ? '(' + r.plate_number + ')' : ''}</p>` : ''}
+          </div>
+        `).join('');
+      } catch {
+        box.innerHTML = '<p class="text-xs text-red-600">Could not load ride history right now.</p>';
+      }
     }
 
     function closeDashboardModal() { document.getElementById('dashboardModal').classList.add('hidden'); }
@@ -1427,53 +1460,43 @@
       const msgEl = document.getElementById('profileMsg');
 
       msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-slate-100 text-slate-700';
-      msgEl.innerText = 'Saving changes...';
+      msgEl.innerText = 'Saving changes to server...';
       msgEl.classList.remove('hidden');
 
       try {
-        const res = await fetch(`${API}${ZODDIR_CONFIG.endpoints.profileUpdate}`, {
+        const res = await fetch(`${API}/api/auth/profile`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ name: newName, email: newEmail })
         });
-        if (res.ok) {
-          const data = await res.json();
-          const updated = { ...user, ...(data.user || {}), name: newName, email: newEmail };
-          localStorage.setItem('zoddir_user', JSON.stringify(updated));
-          renderUserHeader(updated);
-          openDashboardModal();
-          msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800';
-          msgEl.innerText = 'Profile updated on server!';
-        } else {
-          throw new Error('Server route mismatch');
-        }
-      } catch {
-        // Fallback local update + helpful note
-        user.name = newName;
-        user.email = newEmail;
-        localStorage.setItem('zoddir_user', JSON.stringify(user));
-        renderUserHeader(user);
-        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-amber-50 text-amber-800';
-        msgEl.innerText = 'Saved locally. (To sync edit with Render DB, verify /api/auth/profile route in server.js)';
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to update profile');
+
+        const updated = { ...user, ...(data.user || {}), name: newName, email: newEmail };
+        localStorage.setItem('zoddir_user', JSON.stringify(updated));
+        renderUserHeader(updated);
+        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800';
+        msgEl.innerText = 'Profile updated successfully on Zoddir server!';
+      } catch (err) {
+        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700';
+        msgEl.innerText = err.message;
       }
     }
 
     function previewDoc(input, key) {
       const file = input.files[0];
       if (!file) return;
-      docFiles[key] = file;
       document.getElementById('status-' + key).innerText = 'Ready ✓';
       document.getElementById('status-' + key).className = 'text-[10px] font-bold text-emerald-600';
 
-      if (file.type.startsWith('image/')) {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = document.getElementById('prev-' + key);
-          img.src = ev.target.result;
-          img.classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
-      }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        docBase64[key] = ev.target.result;
+        const img = document.getElementById('prev-' + key);
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
     }
 
     async function uploadDriverDocuments(e) {
@@ -1482,35 +1505,38 @@
       const btn = document.getElementById('docUploadBtn');
       const token = localStorage.getItem('zoddir_token');
 
-      if (Object.keys(docFiles).length === 0) {
+      if (Object.keys(docBase64).length === 0) {
         msg.className = 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-700';
-        msg.innerText = 'Please select at least one document image first.';
+        msg.innerText = 'Please select at least one document photo first.';
         msg.classList.remove('hidden');
         return;
       }
 
-      const formData = new FormData();
-      Object.entries(docFiles).forEach(([k, file]) => formData.append(k, file));
-
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Uploading Documents...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Submitting to Driver Profile...';
 
       try {
-        const res = await fetch(`${API}${ZODDIR_CONFIG.endpoints.driverDocs}`, {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${token}` },
-          body: formData
+        const res = await fetch(`${API}/api/driver/profile`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({
+            nid_front: docBase64.nidFront,
+            nid_back: docBase64.nidBack,
+            license_photo: docBase64.license,
+            vehicle_doc: docBase64.vehicleDoc
+          })
         });
-        if (!res.ok) throw new Error('Upload endpoint not matched');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Could not save documents.');
         msg.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800';
-        msg.innerText = 'Documents uploaded successfully! Admin will verify shortly.';
-      } catch {
+        msg.innerText = 'Documents submitted to server! Admin will verify soon.';
+      } catch (err) {
         msg.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-50 text-amber-800';
-        msg.innerText = 'Files selected! Please verify the exact document upload route in backend/server.js so it saves to Render/Neon.';
+        msg.innerText = err.message;
       } finally {
         msg.classList.remove('hidden');
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Upload Documents to Zoddir Server';
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Submit Driver Documents';
       }
     }
 
@@ -1521,7 +1547,6 @@
       location.reload();
     }
 
-    // Restore session
     const savedUser = JSON.parse(localStorage.getItem('zoddir_user'));
     if (savedUser) {
       renderUserHeader(savedUser);
