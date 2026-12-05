@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zoddir.com/sitemap.xml
