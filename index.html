@@ -59,7 +59,7 @@
 </head>
 <body class="bg-zoddirBlack text-white font-sans antialiased overflow-x-hidden">
 
-  <!-- Top Navbar (শুধু লোগো থাকবে, পাশে কোনো Zoddir লেখা নেই) -->
+  <!-- Top Navbar (Logo Only) -->
   <header class="glass-panel sticky top-0 z-50 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center gap-2">
       <div class="flex items-center space-x-8 shrink-0">
@@ -70,6 +70,7 @@
           <a href="#ride" class="hover:text-zoddirTeal transition">Ride</a>
           <a href="#drive" class="hover:text-zoddirGreen transition">Drive</a>
           <a href="#explore" class="hover:text-white transition">Services</a>
+          <a href="#faq" class="hover:text-zoddirTeal transition">FAQ</a>
           <a href="#about" class="hover:text-white transition">About</a>
         </nav>
       </div>
@@ -98,6 +99,7 @@
       <a href="#ride" onclick="toggleMenu()" class="block hover:text-zoddirTeal"><i class="fa-solid fa-route w-5 text-zoddirTeal"></i> Book a Ride</a>
       <a href="#drive" onclick="toggleMenu()" class="block hover:text-zoddirGreen"><i class="fa-solid fa-steering-wheel w-5 text-zoddirGreen"></i> Drive & Earn</a>
       <button onclick="toggleMenu(); openAuthModal('login', 'DRIVER')" class="block text-left w-full text-zoddirGreen"><i class="fa-solid fa-id-card w-5"></i> Driver Portal & Upload Docs</button>
+      <a href="#faq" onclick="toggleMenu()" class="block hover:text-white"><i class="fa-solid fa-circle-question w-5 text-sky-400"></i> FAQ & Help</a>
       <a href="#about" onclick="toggleMenu()" class="block hover:text-white"><i class="fa-solid fa-building w-5 text-slate-400"></i> E-ASIA GLOBAL LIMITED</a>
       <div class="pt-2 border-t border-white/10 flex space-x-4 text-xs text-slate-400">
         <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a>
@@ -122,9 +124,7 @@
 
   <!-- ================= HERO SECTION WITH BRIGHT LIVE 3D CITY ROAD ================= -->
   <section id="ride" class="relative min-h-[670px] lg:min-h-[720px] flex items-center overflow-hidden bg-zoddirBlack">
-    <!-- Bright 3D City Road Canvas -->
     <canvas id="liveRoadCanvas" class="absolute inset-0 w-full h-full z-0"></canvas>
-    <!-- Lighter gradient so cars, bikes & humans are clearly visible -->
     <div class="absolute inset-0 bg-gradient-to-b from-zoddirBlack/40 via-transparent to-zoddirBlack/90 z-10 pointer-events-none"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-zoddirBlack/65 via-zoddirBlack/20 to-transparent z-10 pointer-events-none"></div>
 
@@ -145,7 +145,6 @@
           Fast bike rides, comfortable cars, and reliable parcel delivery across Bangladesh.
         </p>
 
-        <!-- Mode Selector Pills -->
         <div class="flex space-x-2 mb-3">
           <button onclick="setRideTab('bike')" id="pill-bike" class="flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg transition">
             <i class="fa-solid fa-motorcycle"></i><span>Bike</span>
@@ -158,11 +157,9 @@
           </button>
         </div>
 
-        <!-- Live Address Inputs -->
         <div class="relative space-y-3">
           <div class="hidden sm:block absolute left-[22px] top-[28px] bottom-[88px] w-[1.5px] bg-slate-400 z-20 pointer-events-none"></div>
 
-          <!-- Pickup -->
           <div class="relative">
             <div class="glass-white text-black rounded-2xl flex items-center px-3.5 py-2.5 relative z-20">
               <div class="w-6 flex justify-center shrink-0">
@@ -204,7 +201,6 @@
             </div>
           </div>
 
-          <!-- Dropoff -->
           <div class="relative">
             <div class="glass-white text-black rounded-2xl flex items-center px-3.5 py-2.5 relative z-20">
               <div class="w-6 flex justify-center shrink-0">
@@ -233,7 +229,6 @@
           </div>
         </div>
 
-        <!-- Price Result -->
         <div id="priceResultBox" class="hidden mt-5 glass-panel rounded-2xl p-5 space-y-3 modal-anim">
           <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
             <div>
@@ -269,7 +264,6 @@
         </div>
       </div>
 
-      <!-- Right: 3D Floating Account Cards -->
       <div class="lg:col-span-6 hidden lg:flex flex-col space-y-5 items-end">
         <div class="glass-panel card-3d float-3d rounded-3xl p-6 max-w-md w-full">
           <div class="flex items-center justify-between mb-4">
@@ -406,31 +400,35 @@
     </div>
   </section>
 
-  <!-- ================= APPS & PARENT COMPANY ================= -->
+  <!-- ================= PLAY STORE APPS & PARENT COMPANY ================= -->
   <section id="apps" class="bg-slate-100 text-black py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <h2 class="text-3xl font-extrabold mb-8">Download the Zoddir Apps</h2>
       <div class="grid md:grid-cols-2 gap-6 mb-12">
-        <a href="#" class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition flex items-center justify-between border border-slate-200 group">
+        <a id="riderPlayLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition flex items-center justify-between border border-slate-200 group">
           <div class="flex items-center space-x-4">
             <img src="rider-logo.png" alt="Zoddir Rider" class="w-16 h-16 rounded-2xl shadow" />
             <div>
               <h3 class="font-bold text-lg">Zoddir Rider App</h3>
-              <p class="text-sm text-slate-500">Book rides & track live on map</p>
+              <p class="text-sm text-slate-500">Get it on Google Play Store</p>
             </div>
           </div>
-          <i class="fa-solid fa-arrow-right text-xl group-hover:translate-x-1 transition"></i>
+          <span class="w-11 h-11 rounded-2xl bg-slate-100 group-hover:bg-black group-hover:text-zoddirTeal flex items-center justify-center transition">
+            <i class="fa-brands fa-google-play text-lg"></i>
+          </span>
         </a>
 
-        <a href="#" class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition flex items-center justify-between border border-slate-200 group">
+        <a id="driverPlayLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition flex items-center justify-between border border-slate-200 group">
           <div class="flex items-center space-x-4">
             <img src="driver-logo.png" alt="Zoddir Driver" class="w-16 h-16 rounded-2xl shadow" />
             <div>
               <h3 class="font-bold text-lg">Zoddir Driver App</h3>
-              <p class="text-sm text-slate-500">Drive & earn on your schedule</p>
+              <p class="text-sm text-slate-500">Get it on Google Play Store</p>
             </div>
           </div>
-          <i class="fa-solid fa-arrow-right text-xl group-hover:translate-x-1 transition"></i>
+          <span class="w-11 h-11 rounded-2xl bg-slate-100 group-hover:bg-black group-hover:text-zoddirGreen flex items-center justify-center transition">
+            <i class="fa-brands fa-google-play text-lg"></i>
+          </span>
         </a>
       </div>
 
@@ -450,7 +448,77 @@
     </div>
   </section>
 
-  <!-- ================= FOOTER (NO ORPHAN "LIMITED." LINE BREAK) ================= -->
+  <!-- ================= FAQ SECTION (FREQUENTLY ASKED QUESTIONS) ================= -->
+  <section id="faq" class="bg-zoddirDark text-white py-16 lg:py-20 border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="inline-block bg-zoddirTeal/15 border border-zoddirTeal/30 text-zoddirTeal text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+          Help Center
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Frequently Asked Questions</h2>
+        <p class="text-slate-400 text-sm mt-2">Quick answers for Zoddir Riders and Driver Partners</p>
+      </div>
+
+      <div class="space-y-3.5">
+        <!-- FAQ 1 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirTeal transition">
+            <span><i class="fa-solid fa-motorcycle text-zoddirTeal mr-2.5"></i>How do I book a ride on Zoddir?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Check estimated Bike or Car fares right on <strong>zoddir.com</strong> using our live address search, or download the <strong>Zoddir Rider</strong> app on Google Play to request instant pickup with live driver GPS tracking.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirGreen transition">
+            <span><i class="fa-solid fa-id-card text-zoddirGreen mr-2.5"></i>How can I join as a Zoddir Driver & upload documents?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Click <strong>Sign up → Driver</strong> on our website or download the <strong>Zoddir Driver</strong> app. After registering with your vehicle type & plate number, open your Driver Portal on zoddir.com or the app to upload your NID, Driving License, and Vehicle Bluebook for quick verification.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirTeal transition">
+            <span><i class="fa-solid fa-wallet text-zoddirTeal mr-2.5"></i>What payment methods are accepted?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Riders can pay comfortably via Cash or supported digital wallets at trip completion. Drivers can track daily trip earnings and request wallet withdrawals directly inside the Zoddir Driver ecosystem.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirGreen transition">
+            <span><i class="fa-solid fa-shield-halved text-zoddirGreen mr-2.5"></i>Who operates Zoddir and how safe is it?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Zoddir is a sister concern operated by <strong>E-ASIA GLOBAL LIMITED</strong>. Every Driver Captain undergoes NID and license verification before going online, and all rides feature live GPS tracking and 24/7 support at <strong>info@zoddir.com</strong>.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-red-400 transition">
+            <span><i class="fa-solid fa-user-slash text-red-400 mr-2.5"></i>How do I delete my Zoddir account or data?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            You can submit a permanent deletion request anytime without opening the mobile app by visiting <a href="delete-account.html" class="text-zoddirTeal underline font-semibold">zoddir.com/delete-account.html</a> or emailing <a href="mailto:admin@zoddir.com" class="text-zoddirGreen underline font-semibold">admin@zoddir.com</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
   <footer class="bg-zoddirBlack text-white pt-14 pb-24 sm:pb-14 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -483,7 +551,7 @@
           <ul class="space-y-2 text-slate-400">
             <li><button onclick="openAuthModal('login', 'RIDER')" class="hover:text-zoddirTeal">Rider Login</button></li>
             <li><button onclick="openAuthModal('login', 'DRIVER')" class="hover:text-zoddirGreen">Driver Login & Docs</button></li>
-            <li><button onclick="openCityModal()" class="hover:text-white">Service Cities</button></li>
+            <li><a href="#faq" class="hover:text-white">FAQ & Help</a></li>
           </ul>
         </div>
         <div class="space-y-2.5">
@@ -504,7 +572,6 @@
         </div>
       </div>
 
-      <!-- Fixed Clean Copyright Row -->
       <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-400">
         <div class="space-y-0.5">
           <p>&copy; 2026 Zoddir. All rights reserved.</p>
@@ -519,6 +586,12 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Support Button -->
+  <a id="whatsappFloatBtn" href="#" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+    <span class="hidden sm:inline text-xs">WhatsApp Support</span>
+  </a>
+
   <!-- Sticky Mobile Bottom Bar -->
   <div class="sm:hidden fixed bottom-0 left-0 right-0 bg-zoddirBlack/95 backdrop-blur border-t border-white/10 px-4 py-3 z-40">
     <a href="#ride" class="block w-full bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black text-center font-bold py-3 rounded-xl text-sm shadow-lg">
@@ -527,8 +600,6 @@
   </div>
 
   <!-- ================= MODALS ================= -->
-
-  <!-- 1. City Modal -->
   <div id="cityModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white text-black rounded-3xl max-w-md w-full p-6 shadow-2xl modal-anim">
       <div class="flex justify-between items-center mb-4">
@@ -545,7 +616,7 @@
     </div>
   </div>
 
-  <!-- 2. Auth Modal -->
+  <!-- Auth Modal -->
   <div id="authModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white text-black rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-8 modal-anim">
       <button onclick="closeAuthModal()" class="absolute right-5 top-5 text-slate-500 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -626,7 +697,7 @@
     </div>
   </div>
 
-  <!-- 3. REAL DATA PROFILE + RIDE HISTORY + DRIVER WALLET & DOCUMENT UPLOAD PORTAL -->
+  <!-- Dashboard Modal -->
   <div id="dashboardModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white text-black rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl relative my-6 modal-anim">
       <button onclick="closeDashboardModal()" class="absolute right-5 top-5 text-slate-500 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -647,7 +718,6 @@
         <span class="text-[10px] text-slate-500 uppercase">E-ASIA GLOBAL</span>
       </div>
 
-      <!-- Tabs -->
       <div class="flex space-x-2 border-b border-slate-200 mb-5 text-xs sm:text-sm font-bold overflow-x-auto">
         <button onclick="switchDashTab('profile')" id="dtab-profile" class="px-4 py-2.5 border-b-2 border-black text-black shrink-0">
           <i class="fa-solid fa-user mr-1.5"></i>Profile
@@ -660,11 +730,9 @@
         </button>
       </div>
 
-      <!-- TAB 1: PROFILE -->
       <div id="dpanel-profile" class="space-y-4">
         <div id="dashBody" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm grid sm:grid-cols-2 gap-3"></div>
 
-        <!-- Driver Real Wallet Card (Auto-loaded for Drivers) -->
         <div id="driverWalletCard" class="hidden bg-zoddirDark text-white rounded-2xl p-4 grid grid-cols-3 gap-3 text-center">
           <div>
             <p class="text-[10px] text-slate-400 uppercase">Wallet Balance</p>
@@ -699,14 +767,12 @@
         </form>
       </div>
 
-      <!-- TAB 2: REAL RIDE HISTORY -->
       <div id="dpanel-activity" class="hidden space-y-3 max-h-80 overflow-y-auto suggestions-scroll">
         <div id="activityContent" class="space-y-2.5 text-sm">
           <p class="text-xs text-slate-500">Loading ride history...</p>
         </div>
       </div>
 
-      <!-- TAB 3: DRIVER DOCUMENT UPLOAD (Connected to PUT /api/driver/profile) -->
       <div id="dpanel-docs" class="hidden space-y-4">
         <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-900">
           <strong>Driver Verification (KYC):</strong> Select clear photos of your NID, Driving License, and Vehicle papers to submit to <strong>E-ASIA GLOBAL LIMITED</strong>.
@@ -768,9 +834,16 @@
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
-    // এখানে আপনার আসল Social Media লিংক বসাতে পারেন
+    // =========================================================================
+    // ১. এখানে এক জায়গায় Play Store, WhatsApp ও Social Media লিংক বসাবেন:
+    // =========================================================================
     const ZODDIR_CONFIG = {
       API: 'https://uber-bd-platform.onrender.com',
+      whatsappNumber: '8801XXXXXXXXX', // আপনার আসল WhatsApp নম্বর (+ ছাড়া, যেমন: 8801712345678)
+      apps: {
+        riderPlayStore: 'https://play.google.com/store/apps/details?id=com.zoddir.rider',   // Rider Play Store লিংক
+        driverPlayStore: 'https://play.google.com/store/apps/details?id=com.zoddir.driver'  // Driver Play Store লিংক
+      },
       social: {
         facebook: 'https://www.facebook.com/zoddir',
         linkedin: 'https://www.linkedin.com/company/zoddir',
@@ -781,18 +854,28 @@
       }
     };
 
+    // Auto-bind Play Store, WhatsApp & Social Links
+    document.getElementById('riderPlayLink').href = ZODDIR_CONFIG.apps.riderPlayStore;
+    document.getElementById('driverPlayLink').href = ZODDIR_CONFIG.apps.driverPlayStore;
+    document.getElementById('whatsappFloatBtn').href = `https://wa.me/${ZODDIR_CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello Zoddir Support, I need assistance.')}`;
     document.querySelectorAll('[data-social]').forEach(el => {
       const key = el.getAttribute('data-social');
       if (ZODDIR_CONFIG.social[key]) el.href = ZODDIR_CONFIG.social[key];
     });
 
+    // FAQ Accordion Toggle
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.fa-chevron-down');
+      content.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
     const API = ZODDIR_CONFIG.API;
     let socket = null;
     fetch(API).catch(() => {});
 
-    // =========================================================================
-    // BRIGHT, HIGH-VISIBILITY 3D LIVE ROAD CANVAS (Cars, Bikes & Humans)
-    // =========================================================================
+    // BRIGHT 3D LIVE ROAD CANVAS
     (function initLiveRoadCanvas() {
       const canvas = document.getElementById('liveRoadCanvas');
       if (!canvas) return;
@@ -808,10 +891,7 @@
       resize();
 
       const buildings = Array.from({ length: 22 }, (_, i) => ({
-        x: (i / 22) * 1.05,
-        w: 0.045 + (i % 3) * 0.015,
-        h: 50 + ((i * 41) % 100),
-        lit: i % 2 === 0
+        x: (i / 22) * 1.05, w: 0.045 + (i % 3) * 0.015, h: 50 + ((i * 41) % 100), lit: i % 2 === 0
       }));
 
       const vehicles = [
@@ -846,7 +926,6 @@
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, w, horizonY);
 
-        // Glowing skyline
         buildings.forEach((b, idx) => {
           const bx = b.x * w, bw = b.w * w, by = horizonY - b.h;
           ctx.fillStyle = '#0B172E';
@@ -860,14 +939,12 @@
           }
         });
 
-        // Horizon neon mist
         const glow = ctx.createRadialGradient(w * 0.5, horizonY, 10, w * 0.5, horizonY, w * 0.6);
         glow.addColorStop(0, 'rgba(0, 209, 178, 0.32)');
         glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(0, horizonY - 90, w, 160);
 
-        // Sidewalk & Road Surface
         ctx.fillStyle = '#090F1D';
         ctx.fillRect(0, horizonY, w, h - horizonY);
 
@@ -884,7 +961,6 @@
         ctx.fillStyle = roadGrad;
         ctx.fill();
 
-        // Bright Road Side Neon Lines
         ctx.strokeStyle = 'rgba(0, 209, 178, 0.55)';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -894,7 +970,6 @@
         ctx.lineTo(rc + w * 0.95, h);
         ctx.stroke();
 
-        // Animated Center Dashes
         dashOffset = (dashOffset + 0.014) % 0.14;
         for (let z = dashOffset; z < 1; z += 0.14) {
           const p1 = project(0, z);
@@ -907,21 +982,17 @@
           ctx.stroke();
         }
 
-        // Moving Cars & Bikes
         vehicles.sort((a, b) => a.z - b.z).forEach(v => {
           v.z += v.speed;
           if (v.z > 1.05) v.z = 0.04;
           if (v.z < 0.03) v.z = 1.02;
-
           const p = project(v.lane, v.z);
           const s = p.scale;
 
           ctx.save();
           ctx.translate(p.x, p.y);
-
           if (v.type === 'car') {
             const cw = 54 * s, ch = 26 * s;
-            // Headlight beam
             if (v.speed < 0) {
               const beam = ctx.createLinearGradient(0, 0, 0, 45 * s);
               beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
@@ -934,22 +1005,18 @@
               ctx.lineTo(-cw * 0.9, 45 * s);
               ctx.fill();
             }
-
             ctx.fillStyle = 'rgba(0,0,0,0.65)';
             ctx.beginPath();
             ctx.ellipse(0, 2 * s, cw * 0.6, 5 * s, 0, 0, Math.PI * 2);
             ctx.fill();
-
             ctx.fillStyle = v.color;
             ctx.beginPath();
             ctx.roundRect(-cw / 2, -ch, cw, ch * 0.75, 6 * s);
             ctx.fill();
-
             ctx.fillStyle = '#1e293b';
             ctx.beginPath();
             ctx.roundRect(-cw * 0.35, -ch * 1.48, cw * 0.70, ch * 0.55, 5 * s);
             ctx.fill();
-
             ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
             ctx.fillRect(-cw * 0.42, -ch * 0.65, cw * 0.18, 4.5 * s);
             ctx.fillRect(cw * 0.24, -ch * 0.65, cw * 0.18, 4.5 * s);
@@ -959,20 +1026,16 @@
             ctx.beginPath();
             ctx.ellipse(0, 2 * s, bw * 0.55, 4 * s, 0, 0, Math.PI * 2);
             ctx.fill();
-
             ctx.fillStyle = '#0f172a';
             ctx.fillRect(-3.5 * s, -14 * s, 7 * s, 14 * s);
             ctx.fillStyle = v.color;
             ctx.beginPath();
             ctx.roundRect(-bw * 0.45, -bh * 0.75, bw * 0.9, bh * 0.45, 4 * s);
             ctx.fill();
-
-            // Helmeted rider
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(0, -bh * 0.92, 6 * s, 0, Math.PI * 2);
             ctx.fill();
-
             ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
             ctx.beginPath();
             ctx.arc(0, -9 * s, 3 * s, 0, Math.PI * 2);
@@ -981,13 +1044,11 @@
           ctx.restore();
         });
 
-        // Walking Humans on Sidewalk
         humans.forEach(hm => {
           hm.z += hm.speed;
           hm.phase += 0.15;
           if (hm.z > 1.02) hm.z = 0.08;
           if (hm.z < 0.06) hm.z = 1.0;
-
           const p = project(hm.side * 0.94, hm.z);
           const s = p.scale * 1.1;
           const stride = Math.sin(hm.phase) * 5 * s;
@@ -1002,7 +1063,6 @@
           ctx.moveTo(2 * s, -12 * s);
           ctx.lineTo(2 * s - stride, 0);
           ctx.stroke();
-
           ctx.fillStyle = hm.color;
           ctx.fillRect(-4.5 * s, -24 * s, 9 * s, 13 * s);
           ctx.fillStyle = '#fde68a';
@@ -1017,14 +1077,11 @@
       draw();
     })();
 
-    // =========================================================================
-    // 2. SOCKET.IO & UI CONTROLS
-    // =========================================================================
+    // SOCKET & UI CONTROLS
     function initSocket(user) {
       if (!user || typeof io === 'undefined') return;
       if (socket) socket.disconnect();
       socket = io(API, { transports: ['websocket', 'polling'] });
-
       socket.on('connect', () => {
         socket.emit('join_room', { role: user.role, userId: user.id });
         const dot = document.getElementById('socketDot');
@@ -1034,7 +1091,6 @@
           txt.innerText = `Live Connected (${user.role} #${user.id})`;
         }
       });
-
       socket.on('disconnect', () => {
         const dot = document.getElementById('socketDot');
         const txt = document.getElementById('socketStatusText');
@@ -1074,7 +1130,6 @@
       closeCityModal();
     }
 
-    // Live Address Search
     let selectedCoords = { pickup: null, dropoff: null };
     let searchTimers = { pickup: null, dropoff: null };
     const pickupInput = document.getElementById('pickupInput');
@@ -1082,14 +1137,8 @@
     const pickupDropdown = document.getElementById('pickupDropdown');
     const dropoffDropdown = document.getElementById('dropoffDropdown');
 
-    pickupInput.addEventListener('focus', () => {
-      pickupDropdown.classList.remove('hidden');
-      dropoffDropdown.classList.add('hidden');
-    });
-    dropoffInput.addEventListener('focus', () => {
-      pickupDropdown.classList.add('hidden');
-      if (dropoffInput.value.trim().length >= 2) dropoffDropdown.classList.remove('hidden');
-    });
+    pickupInput.addEventListener('focus', () => { pickupDropdown.classList.remove('hidden'); dropoffDropdown.classList.add('hidden'); });
+    dropoffInput.addEventListener('focus', () => { pickupDropdown.classList.add('hidden'); if (dropoffInput.value.trim().length >= 2) dropoffDropdown.classList.remove('hidden'); });
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#pickupInput') && !e.target.closest('#pickupDropdown')) pickupDropdown.classList.add('hidden');
       if (!e.target.closest('#dropoffInput') && !e.target.closest('#dropoffDropdown')) dropoffDropdown.classList.add('hidden');
@@ -1104,21 +1153,12 @@
       const navBtn = document.getElementById('pickupNavBtn');
       const query = input.value.trim();
 
-      if (query.length > 0) {
-        clearBtn.classList.remove('hidden');
-        if (type === 'pickup') navBtn.classList.add('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-        if (type === 'pickup') navBtn.classList.remove('hidden');
-        selectedCoords[type] = null;
-      }
+      if (query.length > 0) { clearBtn.classList.remove('hidden'); if (type === 'pickup') navBtn.classList.add('hidden'); }
+      else { clearBtn.classList.add('hidden'); if (type === 'pickup') navBtn.classList.remove('hidden'); selectedCoords[type] = null; }
+
       if (type === 'pickup') document.getElementById('pickupQuickOptions').style.display = query.length > 0 ? 'none' : 'block';
       clearTimeout(searchTimers[type]);
-      if (query.length < 2) {
-        document.getElementById(type + 'Results').innerHTML = '';
-        if (type === 'dropoff') dropoffDropdown.classList.add('hidden');
-        return;
-      }
+      if (query.length < 2) { document.getElementById(type + 'Results').innerHTML = ''; if (type === 'dropoff') dropoffDropdown.classList.add('hidden'); return; }
       searchTimers[type] = setTimeout(() => fetchLiveAddresses(type, query), 300);
     }
 
@@ -1132,7 +1172,6 @@
         const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query + ', ' + activeCity.short)}&limit=6&lat=${activeCity.lat}&lon=${activeCity.lon}`;
         const res = await fetch(url);
         const data = await res.json();
-
         if (!data.features || data.features.length === 0) {
           resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500">No places found in ${activeCity.short}.</div>`;
           return;
@@ -1171,10 +1210,7 @@
       selectedCoords[type] = null;
       document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn').classList.add('hidden');
       document.getElementById(type + 'Results').innerHTML = '';
-      if (type === 'pickup') {
-        document.getElementById('pickupNavBtn').classList.remove('hidden');
-        document.getElementById('pickupQuickOptions').style.display = 'block';
-      }
+      if (type === 'pickup') { document.getElementById('pickupNavBtn').classList.remove('hidden'); document.getElementById('pickupQuickOptions').style.display = 'block'; }
       input.focus();
     }
 
@@ -1190,30 +1226,21 @@
             const data = await res.json();
             const shortName = data.address?.suburb || data.address?.road || data.address?.neighbourhood || data.display_name.split(',')[0];
             selectAddress('pickup', shortName, latitude, longitude);
-          } catch {
-            selectAddress('pickup', 'Current GPS Location', latitude, longitude);
-          }
+          } catch { selectAddress('pickup', 'Current GPS Location', latitude, longitude); }
         },
-        () => {
-          pickupInput.value = '';
-          alert('Location permission denied. Please type your pickup address.');
-        }
+        () => { pickupInput.value = ''; alert('Location permission denied. Please type your pickup address.'); }
       );
     }
 
     function getDistanceKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
       return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))) * 1.25;
     }
 
     function calculatePrices() {
-      const pVal = pickupInput.value.trim();
-      const dVal = dropoffInput.value.trim();
+      const pVal = pickupInput.value.trim(), dVal = dropoffInput.value.trim();
       if (!pVal || !dVal) return alert('Please enter both Pickup and Dropoff locations.');
-
       let km = 5.5;
       if (selectedCoords.pickup && selectedCoords.dropoff) {
         km = Math.max(1.2, getDistanceKm(selectedCoords.pickup.lat, selectedCoords.pickup.lon, selectedCoords.dropoff.lat, selectedCoords.dropoff.lon));
@@ -1227,44 +1254,26 @@
 
     function handleActivityClick() {
       const user = JSON.parse(localStorage.getItem('zoddir_user'));
-      if (user) openDashboardModal();
-      else openAuthModal('login', 'RIDER');
+      if (user) openDashboardModal(); else openAuthModal('login', 'RIDER');
     }
 
-    // =========================================================================
-    // 3. REAL RENDER API AUTH, PROFILE, HISTORY, WALLET & DRIVER DOCS
-    // =========================================================================
-    let authMode = 'login';
-    let authRole = 'RIDER';
-    let chosenVehicle = null;
+    // AUTH & DASHBOARD
+    let authMode = 'login', authRole = 'RIDER', chosenVehicle = null;
     const docBase64 = {};
 
     function openAuthModal(mode = 'login', role = 'RIDER') {
-      authMode = mode;
-      authRole = role.toUpperCase();
-      chosenVehicle = null;
+      authMode = mode; authRole = role.toUpperCase(); chosenVehicle = null;
       document.getElementById('multiVehicleBox').classList.add('hidden');
       document.getElementById('authErrorBox').classList.add('hidden');
       updateAuthUI();
       document.getElementById('authModal').classList.remove('hidden');
     }
     function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
-    function switchAuthRole(role) {
-      authRole = role; chosenVehicle = null;
-      document.getElementById('multiVehicleBox').classList.add('hidden');
-      document.getElementById('authErrorBox').classList.add('hidden');
-      updateAuthUI();
-    }
-    function toggleAuthMode() {
-      authMode = authMode === 'login' ? 'signup' : 'login'; chosenVehicle = null;
-      document.getElementById('multiVehicleBox').classList.add('hidden');
-      document.getElementById('authErrorBox').classList.add('hidden');
-      updateAuthUI();
-    }
+    function switchAuthRole(role) { authRole = role; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
+    function toggleAuthMode() { authMode = authMode === 'login' ? 'signup' : 'login'; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
 
     function updateAuthUI() {
-      const isDriver = authRole === 'DRIVER';
-      const isSignup = authMode === 'signup';
+      const isDriver = authRole === 'DRIVER', isSignup = authMode === 'signup';
       document.getElementById('authModalLogo').src = isDriver ? 'driver-logo.png' : 'rider-logo.png';
       document.getElementById('authTitle').innerText = isSignup ? (isDriver ? 'Register Zoddir Driver' : 'Sign up as Rider') : (isDriver ? 'Driver Log in' : 'Rider Log in');
       document.getElementById('roleRiderBtn').className = !isDriver ? 'py-2.5 rounded-xl bg-black text-white transition' : 'py-2.5 rounded-xl text-slate-600 hover:text-black transition';
@@ -1279,20 +1288,12 @@
 
     async function handleAuthSubmit(e) {
       if (e) e.preventDefault();
-      const errBox = document.getElementById('authErrorBox');
-      const btnText = document.getElementById('authBtnText');
-      const submitBtn = document.getElementById('authSubmitBtn');
+      const errBox = document.getElementById('authErrorBox'), btnText = document.getElementById('authBtnText'), submitBtn = document.getElementById('authSubmitBtn');
       errBox.classList.add('hidden');
 
-      const rawPhone = document.getElementById('authPhone').value.trim();
-      const password = document.getElementById('authPassword').value;
-      const name = document.getElementById('authName').value.trim();
-      const email = document.getElementById('authEmail').value.trim();
-      if (!rawPhone || !password) {
-        errBox.innerText = 'Please enter phone number and password.';
-        errBox.classList.remove('hidden');
-        return;
-      }
+      const rawPhone = document.getElementById('authPhone').value.trim(), password = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim();
+      if (!rawPhone || !password) { errBox.innerText = 'Please enter phone number and password.'; errBox.classList.remove('hidden'); return; }
 
       const isRegister = authMode === 'signup';
       const ep = isRegister ? '/api/auth/register' : '/api/auth/login';
@@ -1307,17 +1308,12 @@
       btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Connecting...';
 
       try {
-        const res = await fetch(`${API}${ep}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(`${API}${ep}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || data.message || 'Invalid phone or password.');
 
         if (data.choose_vehicle && Array.isArray(data.vehicles)) {
-          const mvBox = document.getElementById('multiVehicleBox');
-          const mvList = document.getElementById('multiVehicleList');
+          const mvBox = document.getElementById('multiVehicleBox'), mvList = document.getElementById('multiVehicleList');
           mvList.innerHTML = '';
           data.vehicles.forEach(v => {
             const vBtn = document.createElement('button');
@@ -1327,25 +1323,16 @@
             vBtn.onclick = () => { chosenVehicle = v.vehicle_type || v; handleAuthSubmit(null); };
             mvList.appendChild(vBtn);
           });
-          mvBox.classList.remove('hidden');
-          submitBtn.disabled = false;
-          updateAuthUI();
-          return;
+          mvBox.classList.remove('hidden'); submitBtn.disabled = false; updateAuthUI(); return;
         }
 
         localStorage.setItem('zoddir_user', JSON.stringify(data.user));
         localStorage.setItem('zoddir_token', data.token || '');
-        closeAuthModal();
-        renderUserHeader(data.user);
-        initSocket(data.user);
-        openDashboardModal();
+        closeAuthModal(); renderUserHeader(data.user); initSocket(data.user); openDashboardModal();
       } catch (err) {
         errBox.innerText = err.message === 'Failed to fetch' ? 'Server waking up or network issue. Please try again.' : err.message;
         errBox.classList.remove('hidden');
-      } finally {
-        submitBtn.disabled = false;
-        updateAuthUI();
-      }
+      } finally { submitBtn.disabled = false; updateAuthUI(); }
     }
 
     function renderUserHeader(user) {
@@ -1353,23 +1340,19 @@
       document.getElementById('headerLoginBtn').classList.add('hidden');
       document.getElementById('headerSignupBtn').classList.add('hidden');
       const badge = document.getElementById('userBadgeBtn');
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
+      badge.classList.remove('hidden'); badge.classList.add('flex');
       document.getElementById('userBadgeName').innerText = `${user.name || user.phone} (${user.role})`;
     }
 
     function switchDashTab(tab) {
       ['profile', 'activity', 'docs'].forEach(t => {
         document.getElementById('dpanel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('dtab-' + t).className = t === tab
-          ? 'px-4 py-2.5 border-b-2 border-black text-black shrink-0'
-          : 'px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0';
+        document.getElementById('dtab-' + t).className = t === tab ? 'px-4 py-2.5 border-b-2 border-black text-black shrink-0' : 'px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0';
       });
     }
 
     async function openDashboardModal() {
-      const user = JSON.parse(localStorage.getItem('zoddir_user'));
-      const token = localStorage.getItem('zoddir_token');
+      const user = JSON.parse(localStorage.getItem('zoddir_user')), token = localStorage.getItem('zoddir_token');
       if (!user) return;
       const isDriver = user.role === 'DRIVER';
 
@@ -1391,7 +1374,6 @@
       switchDashTab('profile');
       document.getElementById('dashboardModal').classList.remove('hidden');
 
-      // Load Real Data from server.js (Ride History + Driver Profile & Wallet)
       loadRealRideHistory(token);
       if (isDriver) loadRealDriverWalletAndProfile(token);
     }
@@ -1403,15 +1385,13 @@
           fetch(`${API}/api/driver/profile`, { headers: { Authorization: `Bearer ${token}` } })
         ]);
         if (wRes.ok) {
-          const wData = await wRes.json();
-          const w = wData.wallet || {};
+          const wData = await wRes.json(); const w = wData.wallet || {};
           document.getElementById('walletBalance').innerText = `৳${w.balance || 0}`;
           document.getElementById('walletToday').innerText = `৳${w.today_earned || 0}`;
           document.getElementById('walletTotal').innerText = `৳${w.total_earned || 0}`;
         }
         if (pRes.ok) {
-          const pData = await pRes.json();
-          const dp = pData.profile || pData;
+          const pData = await pRes.json(); const dp = pData.profile || pData;
           if (dp && (dp.vehicle_type || dp.verification_status)) {
             document.getElementById('dashBody').innerHTML += `
               <div><span class="text-xs text-slate-500 block">Vehicle & Plate</span><strong>${dp.vehicle_type || ''} ${dp.plate_number ? '• ' + dp.plate_number : ''}</strong></div>
@@ -1427,131 +1407,72 @@
       box.innerHTML = '<p class="text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading trips from server...</p>';
       try {
         const res = await fetch(`${API}/api/rides/history`, { headers: { Authorization: `Bearer ${token}` } });
-        const data = await res.json();
-        const rides = data.rides || [];
-        if (rides.length === 0) {
-          box.innerHTML = '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600">No completed or cancelled rides yet.</div>';
-          return;
-        }
+        const data = await res.json(); const rides = data.rides || [];
+        if (rides.length === 0) { box.innerHTML = '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600">No completed or cancelled rides yet.</div>'; return; }
         box.innerHTML = rides.map(r => `
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs space-y-1">
-            <div class="flex justify-between font-bold">
-              <span>${r.ride_type || 'RIDE'} • #${r.id}</span>
-              <span class="${r.status === 'COMPLETED' ? 'text-emerald-600' : 'text-red-600'}">${r.status} • ৳${r.final_fare || 0}</span>
-            </div>
+            <div class="flex justify-between font-bold"><span>${r.ride_type || 'RIDE'} • #${r.id}</span><span class="${r.status === 'COMPLETED' ? 'text-emerald-600' : 'text-red-600'}">${r.status} • ৳${r.final_fare || 0}</span></div>
             <p class="text-slate-700 truncate"><i class="fa-solid fa-circle-dot text-teal-600 mr-1"></i>${r.pickup_address || 'Pickup'}</p>
             <p class="text-slate-700 truncate"><i class="fa-solid fa-location-dot text-red-500 mr-1"></i>${r.drop_address || 'Dropoff'}</p>
             ${r.driver_name ? `<p class="text-[11px] text-slate-500">Captain: ${r.driver_name} ${r.plate_number ? '(' + r.plate_number + ')' : ''}</p>` : ''}
           </div>
         `).join('');
-      } catch {
-        box.innerHTML = '<p class="text-xs text-red-600">Could not load ride history right now.</p>';
-      }
+      } catch { box.innerHTML = '<p class="text-xs text-red-600">Could not load ride history right now.</p>'; }
     }
 
     function closeDashboardModal() { document.getElementById('dashboardModal').classList.add('hidden'); }
 
     async function saveProfileUpdate(e) {
       e.preventDefault();
-      const user = JSON.parse(localStorage.getItem('zoddir_user'));
-      const token = localStorage.getItem('zoddir_token');
-      const newName = document.getElementById('editName').value.trim();
-      const newEmail = document.getElementById('editEmail').value.trim();
-      const msgEl = document.getElementById('profileMsg');
-
-      msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-slate-100 text-slate-700';
-      msgEl.innerText = 'Saving changes to server...';
-      msgEl.classList.remove('hidden');
+      const user = JSON.parse(localStorage.getItem('zoddir_user')), token = localStorage.getItem('zoddir_token');
+      const newName = document.getElementById('editName').value.trim(), newEmail = document.getElementById('editEmail').value.trim(), msgEl = document.getElementById('profileMsg');
+      msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-slate-100 text-slate-700'; msgEl.innerText = 'Saving changes to server...'; msgEl.classList.remove('hidden');
 
       try {
         const res = await fetch(`${API}/api/auth/profile`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ name: newName, email: newEmail })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Failed to update profile');
-
         const updated = { ...user, ...(data.user || {}), name: newName, email: newEmail };
-        localStorage.setItem('zoddir_user', JSON.stringify(updated));
-        renderUserHeader(updated);
-        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800';
-        msgEl.innerText = 'Profile updated successfully on Zoddir server!';
+        localStorage.setItem('zoddir_user', JSON.stringify(updated)); renderUserHeader(updated);
+        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800'; msgEl.innerText = 'Profile updated successfully on Zoddir server!';
       } catch (err) {
-        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700';
-        msgEl.innerText = err.message;
+        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700'; msgEl.innerText = err.message;
       }
     }
 
     function previewDoc(input, key) {
-      const file = input.files[0];
-      if (!file) return;
+      const file = input.files[0]; if (!file) return;
       document.getElementById('status-' + key).innerText = 'Ready ✓';
       document.getElementById('status-' + key).className = 'text-[10px] font-bold text-emerald-600';
-
       const reader = new FileReader();
-      reader.onload = ev => {
-        docBase64[key] = ev.target.result;
-        const img = document.getElementById('prev-' + key);
-        img.src = ev.target.result;
-        img.classList.remove('hidden');
-      };
+      reader.onload = ev => { docBase64[key] = ev.target.result; const img = document.getElementById('prev-' + key); img.src = ev.target.result; img.classList.remove('hidden'); };
       reader.readAsDataURL(file);
     }
 
     async function uploadDriverDocuments(e) {
       e.preventDefault();
-      const msg = document.getElementById('docUploadMsg');
-      const btn = document.getElementById('docUploadBtn');
-      const token = localStorage.getItem('zoddir_token');
-
-      if (Object.keys(docBase64).length === 0) {
-        msg.className = 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-700';
-        msg.innerText = 'Please select at least one document photo first.';
-        msg.classList.remove('hidden');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Submitting to Driver Profile...';
-
+      const msg = document.getElementById('docUploadMsg'), btn = document.getElementById('docUploadBtn'), token = localStorage.getItem('zoddir_token');
+      if (Object.keys(docBase64).length === 0) { msg.className = 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-700'; msg.innerText = 'Please select at least one document photo first.'; msg.classList.remove('hidden'); return; }
+      btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Submitting...';
       try {
         const res = await fetch(`${API}/api/driver/profile`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-          body: JSON.stringify({
-            nid_front: docBase64.nidFront,
-            nid_back: docBase64.nidBack,
-            license_photo: docBase64.license,
-            vehicle_doc: docBase64.vehicleDoc
-          })
+          method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({ nid_front: docBase64.nidFront, nid_back: docBase64.nidBack, license_photo: docBase64.license, vehicle_doc: docBase64.vehicleDoc })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Could not save documents.');
-        msg.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800';
-        msg.innerText = 'Documents submitted to server! Admin will verify soon.';
+        msg.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800'; msg.innerText = 'Documents submitted to server! Admin will verify soon.';
       } catch (err) {
-        msg.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-50 text-amber-800';
-        msg.innerText = err.message;
-      } finally {
-        msg.classList.remove('hidden');
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Submit Driver Documents';
-      }
+        msg.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-50 text-amber-800'; msg.innerText = err.message;
+      } finally { msg.classList.remove('hidden'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Submit Driver Documents'; }
     }
 
-    function logoutUser() {
-      localStorage.removeItem('zoddir_user');
-      localStorage.removeItem('zoddir_token');
-      if (socket) socket.disconnect();
-      location.reload();
-    }
-
+    function logoutUser() { localStorage.removeItem('zoddir_user'); localStorage.removeItem('zoddir_token'); if (socket) socket.disconnect(); location.reload(); }
     const savedUser = JSON.parse(localStorage.getItem('zoddir_user'));
-    if (savedUser) {
-      renderUserHeader(savedUser);
-      initSocket(savedUser);
-    }
+    if (savedUser) { renderUserHeader(savedUser); initSocket(savedUser); }
   </script>
 </body>
 </html>
