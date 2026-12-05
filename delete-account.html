@@ -1,103 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Delete Account & Data | Zoddir — E-ASIA GLOBAL LIMITED</title>
+  <meta name="description" content="Permanent account and data deletion portal for Zoddir Rider and Zoddir Driver operated by E-ASIA GLOBAL LIMITED." />
   <link rel="icon" href="rider-logo.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zoddirBlack: '#050811',
+            zoddirDark: '#0B1222',
+            zoddirCard: '#121D35',
+            zoddirTeal: '#00D1B2',
+            zoddirGreen: '#A4EA28',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .card-3d {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 18px 38px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .card-3d:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 44px -12px rgba(0, 209, 178, 0.14);
+    }
+    .glass-panel {
+      background: rgba(11, 18, 34, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-zoddirBlack text-slate-200 font-sans antialiased">
 
-  <header class="bg-black text-white py-4 px-6 border-b border-neutral-800">
-    <div class="max-w-3xl mx-auto flex justify-between items-center">
-      <a href="index.html" class="flex items-center space-x-2">
-        <img src="rider-logo.png" alt="Zoddir" class="w-8 h-8 rounded" />
-        <span class="font-bold text-xl">Zoddir</span>
+  <!-- Navbar (Logo Only on Left) -->
+  <header class="glass-panel sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
+      <a href="index.html" title="Zoddir Home" class="flex items-center group">
+        <img src="rider-logo.png" alt="Zoddir" class="w-10 h-10 rounded-xl object-cover shadow-lg group-hover:scale-105 transition" />
       </a>
-      <div class="space-x-4 text-sm">
-        <a href="index.html" class="hover:text-[#00D1B2]">Home</a>
-        <a href="privacy-policy.html" class="hover:text-[#A4EA28]">Privacy Policy</a>
+      <div class="flex items-center space-x-2.5 text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full transition">
+          <i class="fa-solid fa-house mr-1.5 text-zoddirTeal"></i>Home
+        </a>
+        <a href="privacy-policy.html" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full transition">
+          <i class="fa-solid fa-shield-halved mr-1.5 text-zoddirGreen"></i>Privacy Policy
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-    <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-200">
-      <span class="text-xs font-bold uppercase tracking-wider text-teal-700">E-ASIA GLOBAL LIMITED</span>
-      <h1 class="text-3xl font-extrabold text-black mt-1 mb-2">Account & Data Deletion Request</h1>
-      <p class="text-slate-600 text-sm mb-6">
-        Request permanent deletion of your <strong>Zoddir Rider</strong> or <strong>Zoddir Driver</strong> account and personal data operated by <strong>E-ASIA GLOBAL LIMITED</strong>.
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-b from-zoddirDark via-zoddirBlack to-zoddirBlack border-b border-white/10 py-12 sm:py-16 overflow-hidden">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[450px] h-[220px] bg-red-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-red-500/25 to-amber-500/15 border border-red-500/40 flex items-center justify-center mb-4 shadow-xl">
+        <i class="fa-solid fa-user-slash text-2xl text-red-400"></i>
+      </div>
+      <span class="inline-block bg-white/10 border border-white/15 text-zoddirTeal text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+        E-ASIA GLOBAL LIMITED • Data Control Center
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+        Account & Data Deletion Request
+      </h1>
+      <p class="text-slate-300 max-w-2xl mx-auto text-sm">
+        Submit a verified request to permanently delete your <strong>Zoddir Rider</strong> or <strong>Zoddir Driver</strong> account and associated personal data without needing to open the mobile app.
       </p>
+    </div>
+  </section>
 
-      <div class="bg-slate-100 border-l-4 border-[#00D1B2] p-4 rounded-r-xl mb-8 text-sm space-y-2">
-        <p class="font-bold text-black">What data is deleted vs. retained?</p>
-        <ul class="list-disc pl-5 text-slate-700 space-y-1">
-          <li><strong>Deleted permanently:</strong> Profile details (name, phone number, email, profile photo, Driver ID credentials) and saved locations are deleted within <strong>7–14 business days</strong>.</li>
-          <li><strong>Retained temporarily:</strong> Trip invoices or fraud/legal compliance records may be kept up to <strong>90 days</strong> as required by law, then permanently purged.</li>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+    <!-- 3-Step Visual Process Boxes -->
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-zoddirTeal/15 border border-zoddirTeal/30 flex items-center justify-center mb-3">
+          <i class="fa-solid fa-file-signature text-xl text-zoddirTeal"></i>
+        </div>
+        <span class="text-[10px] font-bold uppercase text-zoddirTeal">Step 01</span>
+        <h3 class="font-bold text-white text-sm mt-0.5">Submit Request</h3>
+        <p class="text-xs text-slate-400 mt-1">Select your app and enter your registered phone number below.</p>
+      </div>
+
+      <div class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mb-3">
+          <i class="fa-solid fa-user-shield text-xl text-amber-400"></i>
+        </div>
+        <span class="text-[10px] font-bold uppercase text-amber-400">Step 02</span>
+        <h3 class="font-bold text-white text-sm mt-0.5">Ownership Verification</h3>
+        <p class="text-xs text-slate-400 mt-1">Our privacy team verifies ownership to protect against unauthorized deletion.</p>
+      </div>
+
+      <div class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-zoddirGreen/15 border border-zoddirGreen/30 flex items-center justify-center mb-3">
+          <i class="fa-solid fa-check-double text-xl text-zoddirGreen"></i>
+        </div>
+        <span class="text-[10px] font-bold uppercase text-zoddirGreen">Step 03</span>
+        <h3 class="font-bold text-white text-sm mt-0.5">Permanent Deletion</h3>
+        <p class="text-xs text-slate-400 mt-1">Account & personal data are erased within 7–14 business days.</p>
+      </div>
+    </div>
+
+    <!-- Deleted vs Retained Icon Cards (Required by Google Play) -->
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="bg-zoddirCard card-3d border border-red-500/30 rounded-3xl p-6 space-y-3">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-trash-can text-lg text-red-400"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-white text-base">Permanently Deleted Data</h2>
+            <p class="text-[11px] text-red-300">Removed within 7–14 business days</p>
+          </div>
+        </div>
+        <ul class="space-y-2 text-xs text-slate-300 pt-1">
+          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Profile name, mobile number, email & profile photo</span></li>
+          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Saved home/work addresses & device push tokens</span></li>
+          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Driver KYC documents (NID, Driving License, Vehicle papers)</span></li>
+          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Login credentials & active authentication sessions</span></li>
         </ul>
       </div>
 
+      <div class="bg-zoddirCard card-3d border border-amber-500/30 rounded-3xl p-6 space-y-3">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-clock-rotate-left text-lg text-amber-400"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-white text-base">Temporarily Retained Records</h2>
+            <p class="text-[11px] text-amber-300">Retained up to 90 days, then purged</p>
+          </div>
+        </div>
+        <ul class="space-y-2 text-xs text-slate-300 pt-1">
+          <li class="flex items-start space-x-2"><i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i><span>Completed ride invoices & payment transaction IDs for tax/audit</span></li>
+          <li class="flex items-start space-x-2"><i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i><span>Driver wallet withdrawal & unpaid due settlement records</span></li>
+          <li class="flex items-start space-x-2"><i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i><span>Fraud prevention, dispute & legal compliance logs required by law</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Premium Deletion Form Card -->
+    <div class="bg-white text-black rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200">
+      <div class="flex items-center space-x-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-black text-zoddirTeal flex items-center justify-center shrink-0 shadow">
+          <i class="fa-solid fa-paper-plane text-lg"></i>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Submit Deletion Request Form</h2>
+          <p class="text-xs text-slate-500">Applies to Zoddir Rider & Zoddir Driver accounts</p>
+        </div>
+      </div>
+
       <form id="deleteForm" class="space-y-5">
+        <!-- Visual App Selection Cards -->
         <div>
-          <label class="block text-sm font-semibold text-black mb-1">Select App / Account Type</label>
-          <select id="appName" required class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black">
-            <option value="Zoddir Rider">Zoddir Rider</option>
-            <option value="Zoddir Driver">Zoddir Driver (Driver ID)</option>
-            <option value="Both Zoddir Rider & Driver">Both Apps</option>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">1. Select App Account *</label>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="appChoice" value="Zoddir Rider" checked class="peer hidden" />
+              <div class="border-2 border-slate-200 peer-checked:border-black peer-checked:bg-slate-50 rounded-2xl p-3.5 flex items-center space-x-3 transition">
+                <img src="rider-logo.png" class="w-9 h-9 rounded-xl" alt="Rider" />
+                <div>
+                  <p class="font-bold text-sm">Zoddir Rider</p>
+                  <p class="text-[11px] text-slate-500">Passenger App</p>
+                </div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="appChoice" value="Zoddir Driver" class="peer hidden" />
+              <div class="border-2 border-slate-200 peer-checked:border-black peer-checked:bg-slate-50 rounded-2xl p-3.5 flex items-center space-x-3 transition">
+                <img src="driver-logo.png" class="w-9 h-9 rounded-xl" alt="Driver" />
+                <div>
+                  <p class="font-bold text-sm">Zoddir Driver</p>
+                  <p class="text-[11px] text-slate-500">Captain App</p>
+                </div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="appChoice" value="Both Zoddir Rider & Driver" class="peer hidden" />
+              <div class="border-2 border-slate-200 peer-checked:border-black peer-checked:bg-slate-50 rounded-2xl p-3.5 flex items-center space-x-3 transition">
+                <div class="w-9 h-9 rounded-xl bg-black text-zoddirGreen flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div>
+                <div>
+                  <p class="font-bold text-sm">Both Apps</p>
+                  <p class="text-[11px] text-slate-500">Rider + Driver</p>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">2. Registered Phone Number *</label>
+            <div class="relative">
+              <i class="fa-solid fa-phone absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+              <input id="phone" type="tel" required placeholder="+8801XXXXXXXXX" class="w-full border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">3. Registered Email (Optional)</label>
+            <div class="relative">
+              <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+              <input id="email" type="email" placeholder="you@example.com" class="w-full border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">4. Reason for Leaving (Optional)</label>
+          <select id="reasonSelect" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm mb-2.5 focus:outline-none focus:ring-2 focus:ring-black">
+            <option value="No longer using the service">No longer using the service</option>
+            <option value="Created a duplicate account">Created a duplicate account</option>
+            <option value="Privacy or data concerns">Privacy or data concerns</option>
+            <option value="Switching phone number">Switching phone number</option>
+            <option value="Other">Other</option>
           </select>
+          <textarea id="reasonNote" rows="2" placeholder="Additional details (optional)..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black"></textarea>
         </div>
 
-        <div>
-          <label class="block text-sm font-semibold text-black mb-1">Registered Phone Number or Driver ID *</label>
-          <input id="phone" type="text" required placeholder="+8801XXXXXXXXX or Driver ID" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
-        </div>
+        <label class="flex items-start space-x-3 bg-red-50 border border-red-200 rounded-2xl p-3.5 cursor-pointer">
+          <input id="confirmCheck" type="checkbox" required class="mt-0.5 w-4 h-4 accent-red-600" />
+          <span class="text-xs text-red-900 font-medium">
+            I confirm that I am the rightful owner of this account and understand that permanent deletion cannot be reversed once processed by <strong>E-ASIA GLOBAL LIMITED</strong>.
+          </span>
+        </label>
 
-        <div>
-          <label class="block text-sm font-semibold text-black mb-1">Registered Email (Optional)</label>
-          <input id="email" type="email" placeholder="you@example.com" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold text-black mb-1">Reason (Optional)</label>
-          <textarea id="reason" rows="3" placeholder="Tell us why you are leaving..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black"></textarea>
-        </div>
-
-        <div class="flex items-start space-x-2">
-          <input id="confirmCheck" type="checkbox" required class="mt-1 accent-black" />
-          <label for="confirmCheck" class="text-xs text-slate-600">
-            I understand that deleting my Zoddir account is permanent and cannot be undone.
-          </label>
-        </div>
-
-        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition">
-          Submit Account Deletion Request
+        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>Submit Permanent Deletion Request</span>
         </button>
       </form>
 
-      <div id="successBox" class="hidden mt-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm">
-        <p class="font-bold mb-1">Request Prepared!</p>
-        <p>Please complete sending the email to <strong>admin@zoddir.com</strong> (or email <a href="mailto:info@zoddir.com" class="underline font-semibold">info@zoddir.com</a> with your registered phone/Driver ID).</p>
+      <!-- Success Ticket Box with Copy Fallback -->
+      <div id="successBox" class="hidden mt-6 p-5 bg-emerald-50 border border-emerald-300 rounded-2xl space-y-3">
+        <div class="flex items-center space-x-2.5 text-emerald-900">
+          <i class="fa-solid fa-circle-check text-xl text-emerald-600"></i>
+          <div>
+            <p class="font-extrabold text-sm">Deletion Ticket Prepared: <span id="ticketId" class="font-mono"></span></p>
+            <p class="text-xs text-emerald-800">Your email app should open to send this request to <strong>admin@zoddir.com</strong>.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a id="openMailLink" href="#" class="bg-black text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-neutral-800 transition">
+            <i class="fa-solid fa-envelope mr-1.5"></i>Open Email App
+          </a>
+          <button type="button" onclick="copyTicketText()" class="bg-white border border-emerald-400 text-emerald-900 text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-emerald-100 transition">
+            <i class="fa-regular fa-copy mr-1.5"></i>Copy Request Message
+          </button>
+        </div>
+        <p id="copyNotice" class="hidden text-[11px] font-bold text-emerald-700">Copied! Paste & email to admin@zoddir.com or info@zoddir.com</p>
       </div>
     </div>
+
+    <!-- Direct Support Contact Boxes -->
+    <div class="grid sm:grid-cols-2 gap-4">
+      <a href="mailto:admin@zoddir.com" class="bg-zoddirCard card-3d border border-white/10 hover:border-zoddirTeal rounded-3xl p-5 flex items-center space-x-4 transition">
+        <div class="w-12 h-12 rounded-2xl bg-zoddirTeal/15 border border-zoddirTeal/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-user-lock text-xl text-zoddirTeal"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">Data Protection Team</p>
+          <p class="font-bold text-white">admin@zoddir.com</p>
+        </div>
+      </a>
+
+      <a href="mailto:info@zoddir.com" class="bg-zoddirCard card-3d border border-white/10 hover:border-zoddirGreen rounded-3xl p-5 flex items-center space-x-4 transition">
+        <div class="w-12 h-12 rounded-2xl bg-zoddirGreen/15 border border-zoddirGreen/30 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-headset text-xl text-zoddirGreen"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">24/7 Rider & Driver Support</p>
+          <p class="font-bold text-white">info@zoddir.com</p>
+        </div>
+      </a>
+    </div>
+
   </main>
 
+  <!-- Clean Footer -->
+  <footer class="border-t border-white/10 bg-zoddirBlack py-8 text-center text-xs text-slate-400 space-y-1.5 px-4">
+    <p>&copy; 2026 Zoddir. All rights reserved.</p>
+    <p>A Sister Concern of <strong class="text-white whitespace-nowrap">E-ASIA GLOBAL LIMITED</strong></p>
+    <div class="pt-2 flex justify-center space-x-5">
+      <a href="index.html" class="hover:text-white">Home</a>
+      <a href="privacy-policy.html" class="hover:text-zoddirTeal">Privacy Policy</a>
+      <a href="mailto:info@zoddir.com" class="hover:text-white">Support</a>
+    </div>
+  </footer>
+
   <script>
+    let generatedBodyText = '';
+
     document.getElementById('deleteForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      const app = document.getElementById('appName').value;
-      const phone = document.getElementById('phone').value;
-      const email = document.getElementById('email').value || 'Not provided';
-      const reason = document.getElementById('reason').value || 'No reason provided';
+      const app = document.querySelector('input[name="appChoice"]:checked').value;
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim() || 'Not provided';
+      const reasonMain = document.getElementById('reasonSelect').value;
+      const reasonExtra = document.getElementById('reasonNote').value.trim();
+      const ticket = 'ZD-DEL-' + Math.floor(100000 + Math.random() * 900000);
 
-      const subject = encodeURIComponent(`Account Deletion Request - ${app} (${phone})`);
-      const body = encodeURIComponent(
-        `Hello E-ASIA GLOBAL LIMITED / Zoddir Admin Team,\n\nI request permanent deletion of my account and data.\n\n` +
-        `App: ${app}\nPhone / Driver ID: ${phone}\nEmail: ${email}\nReason: ${reason}\n`
-      );
+      generatedBodyText =
+        `Ticket ID: ${ticket}\n` +
+        `Company: E-ASIA GLOBAL LIMITED / Zoddir\n` +
+        `App Account: ${app}\n` +
+        `Registered Phone: ${phone}\n` +
+        `Registered Email: ${email}\n` +
+        `Reason: ${reasonMain}${reasonExtra ? ' - ' + reasonExtra : ''}\n\n` +
+        `Please permanently delete my account and associated personal data.`;
+
+      const subject = encodeURIComponent(`[${ticket}] Account Deletion Request - ${app} (${phone})`);
+      const mailtoUrl = `mailto:admin@zoddir.com?cc=info@zoddir.com&subject=${subject}&body=${encodeURIComponent(generatedBodyText)}`;
+
+      document.getElementById('ticketId').innerText = ticket;
+      document.getElementById('openMailLink').href = mailtoUrl;
       document.getElementById('successBox').classList.remove('hidden');
-      window.location.href = `mailto:admin@zoddir.com?cc=info@zoddir.com&subject=${subject}&body=${body}`;
+      document.getElementById('copyNotice').classList.add('hidden');
+      window.location.href = mailtoUrl;
     });
+
+    function copyTicketText() {
+      navigator.clipboard.writeText(generatedBodyText).then(() => {
+        document.getElementById('copyNotice').classList.remove('hidden');
+      });
+    }
   </script>
 </body>
 </html>
