@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Delete Account & Data | Zoddir — E-ASIA GLOBAL LIMITED</title>
-  <meta name="description" content="Permanent account and data deletion portal for Zoddir Rider and Zoddir Driver operated by E-ASIA GLOBAL LIMITED." />
+  <title>Zoddir | Go Anywhere — E-ASIA GLOBAL LIMITED</title>
+  <meta name="description" content="Zoddir by E-ASIA GLOBAL LIMITED — Smart bike, car & parcel mobility platform across Bangladesh." />
   <link rel="icon" href="rider-logo.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -25,317 +26,1453 @@
   </script>
   <style>
     .card-3d {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 18px 38px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .card-3d:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 24px 44px -12px rgba(0, 209, 178, 0.14);
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 28px 50px -12px rgba(0, 209, 178, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
     .glass-panel {
-      background: rgba(11, 18, 34, 0.80);
+      background: rgba(11, 18, 34, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .glass-white {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.65);
+    }
+    .suggestions-scroll::-webkit-scrollbar { width: 5px; }
+    .suggestions-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-3d { animation: floatSlow 4s ease-in-out infinite; }
+    .modal-anim { animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
-<body class="bg-zoddirBlack text-slate-200 font-sans antialiased">
+<body class="bg-zoddirBlack text-white font-sans antialiased overflow-x-hidden">
 
-  <!-- Navbar (Logo Only on Left) -->
+  <!-- Top Navbar (Logo Only) -->
   <header class="glass-panel sticky top-0 z-50 border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
-      <a href="index.html" title="Zoddir Home" class="flex items-center group">
-        <img src="rider-logo.png" alt="Zoddir" class="w-10 h-10 rounded-xl object-cover shadow-lg group-hover:scale-105 transition" />
-      </a>
-      <div class="flex items-center space-x-2.5 text-xs sm:text-sm font-semibold">
-        <a href="index.html" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full transition">
-          <i class="fa-solid fa-house mr-1.5 text-zoddirTeal"></i>Home
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center gap-2">
+      <div class="flex items-center space-x-8 shrink-0">
+        <a href="index.html" class="flex items-center group" title="Zoddir Home">
+          <img src="rider-logo.png" alt="Zoddir" class="w-10 h-10 rounded-xl object-cover shadow-lg group-hover:scale-105 transition" />
         </a>
-        <a href="privacy-policy.html" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full transition">
-          <i class="fa-solid fa-shield-halved mr-1.5 text-zoddirGreen"></i>Privacy Policy
-        </a>
+        <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-300">
+          <a href="#ride" class="hover:text-zoddirTeal transition">Ride</a>
+          <a href="#drive" class="hover:text-zoddirGreen transition">Drive</a>
+          <a href="#explore" class="hover:text-white transition">Services</a>
+          <a href="#faq" class="hover:text-zoddirTeal transition">FAQ</a>
+          <a href="#about" class="hover:text-white transition">About</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center space-x-2 min-w-0">
+        <button id="headerLoginBtn" onclick="openAuthModal('login')" class="text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white px-3.5 sm:px-4 py-2 rounded-full transition">
+          Log in
+        </button>
+        <button id="headerSignupBtn" onclick="openAuthModal('signup')" class="text-xs sm:text-sm font-bold bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-zoddirBlack px-3.5 sm:px-4 py-2 rounded-full hover:opacity-90 transition shadow-md">
+          Sign up
+        </button>
+
+        <button id="userBadgeBtn" onclick="openDashboardModal()" class="hidden items-center space-x-2 text-xs sm:text-sm font-semibold bg-zoddirCard border border-zoddirTeal/50 hover:border-zoddirGreen text-white px-3 py-1.5 rounded-full max-w-[165px] sm:max-w-[240px] transition shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-zoddirGreen shrink-0 animate-pulse"></span>
+          <span id="userBadgeName" class="truncate">Account</span>
+          <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 shrink-0"></i>
+        </button>
+
+        <button id="menuBtn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0 transition">
+          <i class="fa-solid fa-bars-staggered text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden bg-zoddirDark/95 backdrop-blur-xl border-t border-white/10 px-6 py-5 space-y-4 text-sm font-medium">
+      <a href="#ride" onclick="toggleMenu()" class="block hover:text-zoddirTeal"><i class="fa-solid fa-route w-5 text-zoddirTeal"></i> Book a Ride</a>
+      <a href="#drive" onclick="toggleMenu()" class="block hover:text-zoddirGreen"><i class="fa-solid fa-steering-wheel w-5 text-zoddirGreen"></i> Drive & Earn</a>
+      <button onclick="toggleMenu(); openAuthModal('login', 'DRIVER')" class="block text-left w-full text-zoddirGreen"><i class="fa-solid fa-id-card w-5"></i> Driver Portal & Upload Docs</button>
+      <a href="#faq" onclick="toggleMenu()" class="block hover:text-white"><i class="fa-solid fa-circle-question w-5 text-sky-400"></i> FAQ & Help</a>
+      <a href="#about" onclick="toggleMenu()" class="block hover:text-white"><i class="fa-solid fa-building w-5 text-slate-400"></i> E-ASIA GLOBAL LIMITED</a>
+      <div class="pt-2 border-t border-white/10 flex space-x-4 text-xs text-slate-400">
+        <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+        <a href="delete-account.html" class="hover:text-red-400">Delete Account</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative bg-gradient-to-b from-zoddirDark via-zoddirBlack to-zoddirBlack border-b border-white/10 py-12 sm:py-16 overflow-hidden">
-    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[450px] h-[220px] bg-red-500/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-red-500/25 to-amber-500/15 border border-red-500/40 flex items-center justify-center mb-4 shadow-xl">
-        <i class="fa-solid fa-user-slash text-2xl text-red-400"></i>
+  <!-- App Promo Banner -->
+  <div id="appBanner" class="bg-gradient-to-r from-zoddirDark via-zoddirCard to-zoddirDark text-white px-4 py-2.5 border-b border-white/10 relative z-40">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="#apps" class="flex items-center space-x-2 text-xs sm:text-sm font-semibold mx-auto sm:mx-0 hover:text-zoddirTeal transition">
+        <span class="bg-zoddirTeal/20 text-zoddirTeal px-2 py-0.5 rounded-full text-[10px] uppercase font-bold">Live</span>
+        <span>Open the Zoddir Rider & Driver App</span>
+        <i class="fa-solid fa-arrow-right text-zoddirGreen"></i>
+      </a>
+      <button onclick="document.getElementById('appBanner').remove()" class="text-slate-400 hover:text-white p-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION WITH BRIGHT LIVE 3D CITY ROAD ================= -->
+  <section id="ride" class="relative min-h-[670px] lg:min-h-[720px] flex items-center overflow-hidden bg-zoddirBlack">
+    <canvas id="liveRoadCanvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-zoddirBlack/40 via-transparent to-zoddirBlack/90 z-10 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-zoddirBlack/65 via-zoddirBlack/20 to-transparent z-10 pointer-events-none"></div>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-16 w-full grid lg:grid-cols-12 gap-10 items-center">
+
+      <div class="lg:col-span-6 max-w-lg w-full">
+        <div class="inline-flex items-center space-x-2 glass-panel px-3.5 py-1.5 rounded-full text-xs mb-4">
+          <i class="fa-solid fa-location-dot text-zoddirTeal"></i>
+          <span id="currentCityLabel" class="font-semibold">Dhaka, BD</span>
+          <span class="text-slate-500">|</span>
+          <button onclick="openCityModal()" class="underline text-zoddirGreen hover:text-white transition">Change city</button>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 leading-[1.1] drop-shadow-lg">
+          Go anywhere with <span class="bg-gradient-to-r from-zoddirTeal to-zoddirGreen bg-clip-text text-transparent">Zoddir</span>
+        </h1>
+        <p class="text-slate-200 text-sm sm:text-base mb-6 drop-shadow">
+          Fast bike rides, comfortable cars, and reliable parcel delivery across Bangladesh.
+        </p>
+
+        <div class="flex space-x-2 mb-3">
+          <button onclick="setRideTab('bike')" id="pill-bike" class="flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg transition">
+            <i class="fa-solid fa-motorcycle"></i><span>Bike</span>
+          </button>
+          <button onclick="setRideTab('car')" id="pill-car" class="flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold glass-panel text-slate-200 hover:text-white transition">
+            <i class="fa-solid fa-car-side"></i><span>Car</span>
+          </button>
+          <button onclick="setRideTab('parcel')" id="pill-parcel" class="flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold glass-panel text-slate-200 hover:text-white transition">
+            <i class="fa-solid fa-box-open"></i><span>Parcel</span>
+          </button>
+        </div>
+
+        <div class="relative space-y-3">
+          <div class="hidden sm:block absolute left-[22px] top-[28px] bottom-[88px] w-[1.5px] bg-slate-400 z-20 pointer-events-none"></div>
+
+          <div class="relative">
+            <div class="glass-white text-black rounded-2xl flex items-center px-3.5 py-2.5 relative z-20">
+              <div class="w-6 flex justify-center shrink-0">
+                <span class="w-3 h-3 rounded-full border-[3.5px] border-black bg-zoddirTeal inline-block"></span>
+              </div>
+              <div class="flex-1 ml-2.5">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Pickup location</label>
+                <input id="pickupInput" type="text" autocomplete="off" placeholder="Enter pickup location" class="w-full text-sm sm:text-base font-semibold text-black bg-transparent focus:outline-none placeholder-slate-400" />
+              </div>
+              <button id="pickupClearBtn" onclick="clearLocation('pickup')" class="hidden text-black p-1.5 hover:bg-slate-100 rounded-full">
+                <i class="fa-solid fa-circle-xmark text-lg"></i>
+              </button>
+              <button id="pickupNavBtn" onclick="useCurrentLocation()" title="Use my current location" class="text-black p-1.5 hover:bg-slate-100 rounded-full">
+                <i class="fa-solid fa-location-arrow text-lg text-teal-600"></i>
+              </button>
+            </div>
+
+            <div id="pickupDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white text-black rounded-2xl shadow-2xl border border-slate-200 z-40 overflow-hidden max-h-80 overflow-y-auto suggestions-scroll">
+              <div id="pickupQuickOptions">
+                <button onclick="useCurrentLocation()" class="w-full flex items-center space-x-3.5 px-4 py-3.5 hover:bg-slate-100 text-left border-b border-slate-100 transition">
+                  <div class="w-9 h-9 rounded-full bg-black text-zoddirTeal flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-crosshairs text-sm"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-sm">Your location</p>
+                    <p class="text-xs text-slate-500">Use your current GPS location</p>
+                  </div>
+                </button>
+                <button onclick="openCityModal()" class="w-full flex items-center space-x-3.5 px-4 py-3.5 hover:bg-slate-100 text-left border-b border-slate-100 transition">
+                  <div class="w-9 h-9 rounded-full bg-black text-zoddirGreen flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-sm">Search in a different city</p>
+                  </div>
+                </button>
+              </div>
+              <div id="pickupResults"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="glass-white text-black rounded-2xl flex items-center px-3.5 py-2.5 relative z-20">
+              <div class="w-6 flex justify-center shrink-0">
+                <span class="w-3 h-3 border-[3.5px] border-black bg-zoddirGreen inline-block"></span>
+              </div>
+              <div class="flex-1 ml-2.5">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 leading-none mb-0.5">Dropoff location</label>
+                <input id="dropoffInput" type="text" autocomplete="off" placeholder="Where to?" class="w-full text-sm sm:text-base font-semibold text-black bg-transparent focus:outline-none placeholder-slate-400" />
+              </div>
+              <button id="dropoffClearBtn" onclick="clearLocation('dropoff')" class="hidden text-black p-1.5 hover:bg-slate-100 rounded-full">
+                <i class="fa-solid fa-circle-xmark text-lg"></i>
+              </button>
+            </div>
+            <div id="dropoffDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white text-black rounded-2xl shadow-2xl border border-slate-200 z-40 overflow-hidden max-h-80 overflow-y-auto suggestions-scroll">
+              <div id="dropoffResults"></div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button onclick="calculatePrices()" class="bg-gradient-to-r from-zoddirTeal to-zoddirGreen hover:opacity-95 text-black font-bold px-8 py-3.5 rounded-2xl transition text-sm sm:text-base shadow-xl">
+              See prices <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+            <button onclick="handleActivityClick()" class="text-xs sm:text-sm text-white font-medium underline hover:text-zoddirTeal transition">
+              View profile & ride activity
+            </button>
+          </div>
+        </div>
+
+        <div id="priceResultBox" class="hidden mt-5 glass-panel rounded-2xl p-5 space-y-3 modal-anim">
+          <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
+            <div>
+              <p class="text-[10px] text-zoddirTeal font-bold uppercase tracking-wider">Estimated Route</p>
+              <p id="routeSummary" class="text-xs sm:text-sm font-semibold text-white mt-0.5"></p>
+            </div>
+            <span id="distanceBadge" class="bg-black/80 border border-zoddirGreen/40 text-zoddirGreen text-xs font-bold px-3 py-1 rounded-full"></span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div onclick="handleActivityClick()" class="cursor-pointer bg-black/50 hover:bg-black/80 border border-white/10 hover:border-zoddirTeal p-3 rounded-xl flex justify-between items-center transition">
+              <div class="flex items-center space-x-2.5">
+                <i class="fa-solid fa-motorcycle text-xl text-zoddirTeal"></i>
+                <div>
+                  <p class="font-bold text-xs">Zoddir Bike</p>
+                  <p class="text-[11px] text-slate-400">3 min away</p>
+                </div>
+              </div>
+              <span id="bikePrice" class="font-extrabold text-sm text-zoddirTeal"></span>
+            </div>
+
+            <div onclick="handleActivityClick()" class="cursor-pointer bg-black/50 hover:bg-black/80 border border-white/10 hover:border-zoddirGreen p-3 rounded-xl flex justify-between items-center transition">
+              <div class="flex items-center space-x-2.5">
+                <i class="fa-solid fa-car text-xl text-zoddirGreen"></i>
+                <div>
+                  <p class="font-bold text-xs">Zoddir Car</p>
+                  <p class="text-[11px] text-slate-400">5 min away</p>
+                </div>
+              </div>
+              <span id="carPrice" class="font-extrabold text-sm text-zoddirGreen"></span>
+            </div>
+          </div>
+        </div>
       </div>
-      <span class="inline-block bg-white/10 border border-white/15 text-zoddirTeal text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
-        E-ASIA GLOBAL LIMITED • Data Control Center
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-        Account & Data Deletion Request
-      </h1>
-      <p class="text-slate-300 max-w-2xl mx-auto text-sm">
-        Submit a verified request to permanently delete your <strong>Zoddir Rider</strong> or <strong>Zoddir Driver</strong> account and associated personal data without needing to open the mobile app.
-      </p>
+
+      <div class="lg:col-span-6 hidden lg:flex flex-col space-y-5 items-end">
+        <div class="glass-panel card-3d float-3d rounded-3xl p-6 max-w-md w-full">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+              <img src="rider-logo.png" class="w-12 h-12 rounded-2xl shadow-lg" alt="Zoddir Rider" />
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-zoddirTeal">E-ASIA GLOBAL LIMITED</span>
+                <h3 class="font-bold text-lg">Live Bangladesh Network</h3>
+              </div>
+            </div>
+            <span class="flex items-center space-x-1.5 text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>Live</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+            Access your Rider profile, check real-time trip history, or log in as a Driver to view earnings & upload KYC documents online.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="openAuthModal('login', 'RIDER')" class="bg-black/60 hover:bg-black border border-white/10 hover:border-zoddirTeal p-3.5 rounded-2xl text-left transition">
+              <i class="fa-solid fa-user-astronaut text-zoddirTeal text-lg mb-2"></i>
+              <p class="font-bold text-xs">Rider Portal</p>
+              <p class="text-[11px] text-slate-400">Profile & Trips →</p>
+            </button>
+            <button onclick="openAuthModal('login', 'DRIVER')" class="bg-black/60 hover:bg-black border border-white/10 hover:border-zoddirGreen p-3.5 rounded-2xl text-left transition">
+              <i class="fa-solid fa-id-card-clip text-zoddirGreen text-lg mb-2"></i>
+              <p class="font-bold text-xs">Driver Portal</p>
+              <p class="text-[11px] text-slate-400">Wallet & Documents →</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-
-    <!-- 3-Step Visual Process Boxes -->
-    <div class="grid sm:grid-cols-3 gap-4">
-      <div class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-5 text-center">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-zoddirTeal/15 border border-zoddirTeal/30 flex items-center justify-center mb-3">
-          <i class="fa-solid fa-file-signature text-xl text-zoddirTeal"></i>
-        </div>
-        <span class="text-[10px] font-bold uppercase text-zoddirTeal">Step 01</span>
-        <h3 class="font-bold text-white text-sm mt-0.5">Submit Request</h3>
-        <p class="text-xs text-slate-400 mt-1">Select your app and enter your registered phone number below.</p>
-      </div>
-
-      <div class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-5 text-center">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mb-3">
-          <i class="fa-solid fa-user-shield text-xl text-amber-400"></i>
-        </div>
-        <span class="text-[10px] font-bold uppercase text-amber-400">Step 02</span>
-        <h3 class="font-bold text-white text-sm mt-0.5">Ownership Verification</h3>
-        <p class="text-xs text-slate-400 mt-1">Our privacy team verifies ownership to protect against unauthorized deletion.</p>
-      </div>
-
-      <div class="bg-zoddirCard card-3d border border-white/10 rounded-3xl p-5 text-center">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-zoddirGreen/15 border border-zoddirGreen/30 flex items-center justify-center mb-3">
-          <i class="fa-solid fa-check-double text-xl text-zoddirGreen"></i>
-        </div>
-        <span class="text-[10px] font-bold uppercase text-zoddirGreen">Step 03</span>
-        <h3 class="font-bold text-white text-sm mt-0.5">Permanent Deletion</h3>
-        <p class="text-xs text-slate-400 mt-1">Account & personal data are erased within 7–14 business days.</p>
-      </div>
-    </div>
-
-    <!-- Deleted vs Retained Icon Cards (Required by Google Play) -->
-    <div class="grid md:grid-cols-2 gap-5">
-      <div class="bg-zoddirCard card-3d border border-red-500/30 rounded-3xl p-6 space-y-3">
-        <div class="flex items-center space-x-3">
-          <div class="w-11 h-11 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-trash-can text-lg text-red-400"></i>
-          </div>
-          <div>
-            <h2 class="font-bold text-white text-base">Permanently Deleted Data</h2>
-            <p class="text-[11px] text-red-300">Removed within 7–14 business days</p>
-          </div>
-        </div>
-        <ul class="space-y-2 text-xs text-slate-300 pt-1">
-          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Profile name, mobile number, email & profile photo</span></li>
-          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Saved home/work addresses & device push tokens</span></li>
-          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Driver KYC documents (NID, Driving License, Vehicle papers)</span></li>
-          <li class="flex items-start space-x-2"><i class="fa-solid fa-circle-check text-red-400 mt-0.5"></i><span>Login credentials & active authentication sessions</span></li>
-        </ul>
-      </div>
-
-      <div class="bg-zoddirCard card-3d border border-amber-500/30 rounded-3xl p-6 space-y-3">
-        <div class="flex items-center space-x-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-clock-rotate-left text-lg text-amber-400"></i>
-          </div>
-          <div>
-            <h2 class="font-bold text-white text-base">Temporarily Retained Records</h2>
-            <p class="text-[11px] text-amber-300">Retained up to 90 days, then purged</p>
-          </div>
-        </div>
-        <ul class="space-y-2 text-xs text-slate-300 pt-1">
-          <li class="flex items-start space-x-2"><i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i><span>Completed ride invoices & payment transaction IDs for tax/audit</span></li>
-          <li class="flex items-start space-x-2"><i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i><span>Driver wallet withdrawal & unpaid due settlement records</span></li>
-          <li class="flex items-start space-x-2"><i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i><span>Fraud prevention, dispute & legal compliance logs required by law</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Premium Deletion Form Card -->
-    <div class="bg-white text-black rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200">
-      <div class="flex items-center space-x-3 mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-black text-zoddirTeal flex items-center justify-center shrink-0 shadow">
-          <i class="fa-solid fa-paper-plane text-lg"></i>
-        </div>
+  <!-- ================= EXPLORE 3D SERVICES GRID ================= -->
+  <section id="explore" class="bg-zoddirDark py-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">Submit Deletion Request Form</h2>
-          <p class="text-xs text-slate-500">Applies to Zoddir Rider & Zoddir Driver accounts</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-zoddirTeal">Our Ecosystem</span>
+          <h2 class="text-3xl font-extrabold mt-1">Explore what you can do with Zoddir</h2>
         </div>
+        <p class="text-sm text-slate-400">One smart platform for riders, drivers & parcels</p>
       </div>
 
-      <form id="deleteForm" class="space-y-5">
-        <!-- Visual App Selection Cards -->
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">1. Select App Account *</label>
-          <div class="grid sm:grid-cols-3 gap-3">
-            <label class="cursor-pointer">
-              <input type="radio" name="appChoice" value="Zoddir Rider" checked class="peer hidden" />
-              <div class="border-2 border-slate-200 peer-checked:border-black peer-checked:bg-slate-50 rounded-2xl p-3.5 flex items-center space-x-3 transition">
-                <img src="rider-logo.png" class="w-9 h-9 rounded-xl" alt="Rider" />
-                <div>
-                  <p class="font-bold text-sm">Zoddir Rider</p>
-                  <p class="text-[11px] text-slate-500">Passenger App</p>
-                </div>
-              </div>
-            </label>
-
-            <label class="cursor-pointer">
-              <input type="radio" name="appChoice" value="Zoddir Driver" class="peer hidden" />
-              <div class="border-2 border-slate-200 peer-checked:border-black peer-checked:bg-slate-50 rounded-2xl p-3.5 flex items-center space-x-3 transition">
-                <img src="driver-logo.png" class="w-9 h-9 rounded-xl" alt="Driver" />
-                <div>
-                  <p class="font-bold text-sm">Zoddir Driver</p>
-                  <p class="text-[11px] text-slate-500">Captain App</p>
-                </div>
-              </div>
-            </label>
-
-            <label class="cursor-pointer">
-              <input type="radio" name="appChoice" value="Both Zoddir Rider & Driver" class="peer hidden" />
-              <div class="border-2 border-slate-200 peer-checked:border-black peer-checked:bg-slate-50 rounded-2xl p-3.5 flex items-center space-x-3 transition">
-                <div class="w-9 h-9 rounded-xl bg-black text-zoddirGreen flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div>
-                <div>
-                  <p class="font-bold text-sm">Both Apps</p>
-                  <p class="text-[11px] text-slate-500">Rider + Driver</p>
-                </div>
-              </div>
-            </label>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="#ride" class="bg-zoddirCard card-3d p-6 rounded-3xl border border-white/10 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-zoddirTeal/20 to-zoddirTeal/5 border border-zoddirTeal/30 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i class="fa-solid fa-motorcycle text-2xl text-zoddirTeal"></i>
           </div>
-        </div>
+          <h3 class="font-bold text-lg">Zoddir Bike</h3>
+          <p class="text-xs text-slate-400 mt-1">Zip past Dhaka traffic in minutes with safe helmeted riders.</p>
+        </a>
 
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">2. Registered Phone Number *</label>
-            <div class="relative">
-              <i class="fa-solid fa-phone absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-              <input id="phone" type="tel" required placeholder="+8801XXXXXXXXX" class="w-full border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black" />
-            </div>
+        <a href="#ride" class="bg-zoddirCard card-3d p-6 rounded-3xl border border-white/10 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-zoddirGreen/20 to-zoddirGreen/5 border border-zoddirGreen/30 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i class="fa-solid fa-car-side text-2xl text-zoddirGreen"></i>
           </div>
+          <h3 class="font-bold text-lg">Zoddir Car</h3>
+          <p class="text-xs text-slate-400 mt-1">Cool AC sedans for office, family, and airport rides.</p>
+        </a>
 
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">3. Registered Email (Optional)</label>
-            <div class="relative">
-              <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-              <input id="email" type="email" placeholder="you@example.com" class="w-full border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black" />
-            </div>
+        <button onclick="openAuthModal('login', 'DRIVER')" class="text-left bg-zoddirCard card-3d p-6 rounded-3xl border border-white/10 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-400/5 border border-amber-400/30 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i class="fa-solid fa-file-shield text-2xl text-amber-400"></i>
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">4. Reason for Leaving (Optional)</label>
-          <select id="reasonSelect" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm mb-2.5 focus:outline-none focus:ring-2 focus:ring-black">
-            <option value="No longer using the service">No longer using the service</option>
-            <option value="Created a duplicate account">Created a duplicate account</option>
-            <option value="Privacy or data concerns">Privacy or data concerns</option>
-            <option value="Switching phone number">Switching phone number</option>
-            <option value="Other">Other</option>
-          </select>
-          <textarea id="reasonNote" rows="2" placeholder="Additional details (optional)..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black"></textarea>
-        </div>
-
-        <label class="flex items-start space-x-3 bg-red-50 border border-red-200 rounded-2xl p-3.5 cursor-pointer">
-          <input id="confirmCheck" type="checkbox" required class="mt-0.5 w-4 h-4 accent-red-600" />
-          <span class="text-xs text-red-900 font-medium">
-            I confirm that I am the rightful owner of this account and understand that permanent deletion cannot be reversed once processed by <strong>E-ASIA GLOBAL LIMITED</strong>.
-          </span>
-        </label>
-
-        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2">
-          <i class="fa-solid fa-trash-can"></i>
-          <span>Submit Permanent Deletion Request</span>
+          <h3 class="font-bold text-lg">Driver KYC</h3>
+          <p class="text-xs text-slate-400 mt-1">Log in as Driver to upload NID, License & Vehicle papers.</p>
         </button>
-      </form>
 
-      <!-- Success Ticket Box with Copy Fallback -->
-      <div id="successBox" class="hidden mt-6 p-5 bg-emerald-50 border border-emerald-300 rounded-2xl space-y-3">
-        <div class="flex items-center space-x-2.5 text-emerald-900">
-          <i class="fa-solid fa-circle-check text-xl text-emerald-600"></i>
-          <div>
-            <p class="font-extrabold text-sm">Deletion Ticket Prepared: <span id="ticketId" class="font-mono"></span></p>
-            <p class="text-xs text-emerald-800">Your email app should open to send this request to <strong>admin@zoddir.com</strong>.</p>
+        <a href="#apps" class="bg-zoddirCard card-3d p-6 rounded-3xl border border-white/10 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400/20 to-sky-400/5 border border-sky-400/30 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <i class="fa-solid fa-box-open text-2xl text-sky-400"></i>
           </div>
-        </div>
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <a id="openMailLink" href="#" class="bg-black text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-neutral-800 transition">
-            <i class="fa-solid fa-envelope mr-1.5"></i>Open Email App
-          </a>
-          <button type="button" onclick="copyTicketText()" class="bg-white border border-emerald-400 text-emerald-900 text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-emerald-100 transition">
-            <i class="fa-regular fa-copy mr-1.5"></i>Copy Request Message
+          <h3 class="font-bold text-lg">Zoddir Express</h3>
+          <p class="text-xs text-slate-400 mt-1">Fast city-wide document & parcel delivery tracking.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DRIVE & DOCUMENT PORTAL ================= -->
+  <section id="drive" class="bg-white text-black py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+          For Bike & Car Captains
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-5">
+          Drive when you want, upload documents online
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg mb-7">
+          Join Bangladesh’s fastest-growing ride-sharing network under <strong>E-ASIA GLOBAL LIMITED</strong>. Log in with your Driver account to check your live wallet earnings, ride history, and upload verification documents.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openAuthModal('signup', 'DRIVER')" class="bg-black hover:bg-neutral-800 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-lg transition">
+            Register as Driver
+          </button>
+          <button onclick="openAuthModal('login', 'DRIVER')" class="bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black font-bold px-6 py-3.5 rounded-2xl shadow-md hover:opacity-90 transition">
+            Driver Login & Upload Docs
           </button>
         </div>
-        <p id="copyNotice" class="hidden text-[11px] font-bold text-emerald-700">Copied! Paste & email to admin@zoddir.com or info@zoddir.com</p>
+      </div>
+
+      <div class="bg-zoddirDark text-white p-8 rounded-3xl card-3d border border-slate-800">
+        <div class="flex items-center space-x-4 mb-6">
+          <img src="driver-logo.png" alt="Zoddir Driver" class="w-20 h-20 rounded-2xl border border-slate-700 shadow-lg" />
+          <div>
+            <h3 class="text-2xl font-bold">Zoddir Driver</h3>
+            <p class="text-sm text-zoddirGreen font-medium">Instant Matching • Low Commission</p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs text-slate-300">
+          <div class="bg-black/40 p-3.5 rounded-2xl border border-white/5 flex items-center space-x-3">
+            <i class="fa-solid fa-id-card text-zoddirTeal text-lg"></i>
+            <span>Online NID & License Upload</span>
+          </div>
+          <div class="bg-black/40 p-3.5 rounded-2xl border border-white/5 flex items-center space-x-3">
+            <i class="fa-solid fa-wallet text-zoddirGreen text-lg"></i>
+            <span>Live Wallet & Daily Earnings</span>
+          </div>
+          <div class="bg-black/40 p-3.5 rounded-2xl border border-white/5 flex items-center space-x-3">
+            <i class="fa-solid fa-location-crosshairs text-zoddirTeal text-lg"></i>
+            <span>Live GPS Heatmaps</span>
+          </div>
+          <div class="bg-black/40 p-3.5 rounded-2xl border border-white/5 flex items-center space-x-3">
+            <i class="fa-solid fa-headset text-zoddirGreen text-lg"></i>
+            <span>24/7 Captain Care</span>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Direct Support Contact Boxes -->
-    <div class="grid sm:grid-cols-2 gap-4">
-      <a href="mailto:admin@zoddir.com" class="bg-zoddirCard card-3d border border-white/10 hover:border-zoddirTeal rounded-3xl p-5 flex items-center space-x-4 transition">
-        <div class="w-12 h-12 rounded-2xl bg-zoddirTeal/15 border border-zoddirTeal/30 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-user-lock text-xl text-zoddirTeal"></i>
-        </div>
-        <div>
-          <p class="text-xs text-slate-400">Data Protection Team</p>
-          <p class="font-bold text-white">admin@zoddir.com</p>
-        </div>
-      </a>
+  <!-- ================= PLAY STORE APPS & PARENT COMPANY ================= -->
+  <section id="apps" class="bg-slate-100 text-black py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-extrabold mb-8">Download the Zoddir Apps</h2>
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        <a id="riderPlayLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition flex items-center justify-between border border-slate-200 group">
+          <div class="flex items-center space-x-4">
+            <img src="rider-logo.png" alt="Zoddir Rider" class="w-16 h-16 rounded-2xl shadow" />
+            <div>
+              <h3 class="font-bold text-lg">Zoddir Rider App</h3>
+              <p class="text-sm text-slate-500">Get it on Google Play Store</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 rounded-2xl bg-slate-100 group-hover:bg-black group-hover:text-zoddirTeal flex items-center justify-center transition">
+            <i class="fa-brands fa-google-play text-lg"></i>
+          </span>
+        </a>
 
-      <a href="mailto:info@zoddir.com" class="bg-zoddirCard card-3d border border-white/10 hover:border-zoddirGreen rounded-3xl p-5 flex items-center space-x-4 transition">
-        <div class="w-12 h-12 rounded-2xl bg-zoddirGreen/15 border border-zoddirGreen/30 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-headset text-xl text-zoddirGreen"></i>
-        </div>
+        <a id="driverPlayLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition flex items-center justify-between border border-slate-200 group">
+          <div class="flex items-center space-x-4">
+            <img src="driver-logo.png" alt="Zoddir Driver" class="w-16 h-16 rounded-2xl shadow" />
+            <div>
+              <h3 class="font-bold text-lg">Zoddir Driver App</h3>
+              <p class="text-sm text-slate-500">Get it on Google Play Store</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 rounded-2xl bg-slate-100 group-hover:bg-black group-hover:text-zoddirGreen flex items-center justify-center transition">
+            <i class="fa-brands fa-google-play text-lg"></i>
+          </span>
+        </a>
+      </div>
+
+      <div id="about" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <p class="text-xs text-slate-400">24/7 Rider & Driver Support</p>
-          <p class="font-bold text-white">info@zoddir.com</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Parent Company</span>
+          <h3 class="text-2xl font-extrabold mt-1">E-ASIA GLOBAL LIMITED</h3>
+          <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+            <strong>Zoddir</strong> is a sister concern of <strong>E-ASIA GLOBAL LIMITED</strong>, built to deliver safe, affordable, and reliable digital transportation across Bangladesh.
+          </p>
         </div>
-      </a>
+        <div class="text-sm shrink-0 space-y-1.5">
+          <p><i class="fa-solid fa-envelope text-teal-700 mr-2"></i><a data-social="email" href="mailto:info@zoddir.com" class="hover:underline font-semibold">info@zoddir.com</a></p>
+          <p><i class="fa-solid fa-shield-halved text-teal-700 mr-2"></i><a href="mailto:admin@zoddir.com" class="hover:underline font-semibold">admin@zoddir.com</a></p>
+        </div>
+      </div>
     </div>
+  </section>
 
-  </main>
+  <!-- ================= FAQ SECTION (FREQUENTLY ASKED QUESTIONS) ================= -->
+  <section id="faq" class="bg-zoddirDark text-white py-16 lg:py-20 border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="inline-block bg-zoddirTeal/15 border border-zoddirTeal/30 text-zoddirTeal text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+          Help Center
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Frequently Asked Questions</h2>
+        <p class="text-slate-400 text-sm mt-2">Quick answers for Zoddir Riders and Driver Partners</p>
+      </div>
 
-  <!-- Clean Footer -->
-  <footer class="border-t border-white/10 bg-zoddirBlack py-8 text-center text-xs text-slate-400 space-y-1.5 px-4">
-    <p>&copy; 2026 Zoddir. All rights reserved.</p>
-    <p>A Sister Concern of <strong class="text-white whitespace-nowrap">E-ASIA GLOBAL LIMITED</strong></p>
-    <div class="pt-2 flex justify-center space-x-5">
-      <a href="index.html" class="hover:text-white">Home</a>
-      <a href="privacy-policy.html" class="hover:text-zoddirTeal">Privacy Policy</a>
-      <a href="mailto:info@zoddir.com" class="hover:text-white">Support</a>
+      <div class="space-y-3.5">
+        <!-- FAQ 1 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirTeal transition">
+            <span><i class="fa-solid fa-motorcycle text-zoddirTeal mr-2.5"></i>How do I book a ride on Zoddir?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Check estimated Bike or Car fares right on <strong>zoddir.com</strong> using our live address search, or download the <strong>Zoddir Rider</strong> app on Google Play to request instant pickup with live driver GPS tracking.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirGreen transition">
+            <span><i class="fa-solid fa-id-card text-zoddirGreen mr-2.5"></i>How can I join as a Zoddir Driver & upload documents?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Click <strong>Sign up → Driver</strong> on our website or download the <strong>Zoddir Driver</strong> app. After registering with your vehicle type & plate number, open your Driver Portal on zoddir.com or the app to upload your NID, Driving License, and Vehicle Bluebook for quick verification.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirTeal transition">
+            <span><i class="fa-solid fa-wallet text-zoddirTeal mr-2.5"></i>What payment methods are accepted?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Riders can pay comfortably via Cash or supported digital wallets at trip completion. Drivers can track daily trip earnings and request wallet withdrawals directly inside the Zoddir Driver ecosystem.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-zoddirGreen transition">
+            <span><i class="fa-solid fa-shield-halved text-zoddirGreen mr-2.5"></i>Who operates Zoddir and how safe is it?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            Zoddir is a sister concern operated by <strong>E-ASIA GLOBAL LIMITED</strong>. Every Driver Captain undergoes NID and license verification before going online, and all rides feature live GPS tracking and 24/7 support at <strong>info@zoddir.com</strong>.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="bg-zoddirCard border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:text-red-400 transition">
+            <span><i class="fa-solid fa-user-slash text-red-400 mr-2.5"></i>How do I delete my Zoddir account or data?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3">
+            You can submit a permanent deletion request anytime without opening the mobile app by visiting <a href="delete-account.html" class="text-zoddirTeal underline font-semibold">zoddir.com/delete-account.html</a> or emailing <a href="mailto:admin@zoddir.com" class="text-zoddirGreen underline font-semibold">admin@zoddir.com</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-zoddirBlack text-white pt-14 pb-24 sm:pb-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-2xl font-extrabold bg-gradient-to-r from-zoddirTeal to-zoddirGreen bg-clip-text text-transparent">Zoddir</span>
+          <p class="text-xs text-slate-400 mt-1">A Sister Concern of <strong class="text-white whitespace-nowrap">E-ASIA GLOBAL LIMITED</strong></p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <a data-social="facebook" href="#" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-10 h-10 bg-white/10 hover:bg-blue-600 rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a data-social="linkedin" href="#" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-10 h-10 bg-white/10 hover:bg-sky-600 rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a data-social="instagram" href="#" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-10 h-10 bg-white/10 hover:bg-pink-600 rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+          <a data-social="youtube" href="#" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-10 h-10 bg-white/10 hover:bg-red-600 rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+          <a data-social="x" href="#" target="_blank" rel="noopener noreferrer" title="X (Twitter)" class="w-10 h-10 bg-white/10 hover:bg-neutral-700 rounded-xl flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+          <a data-social="email" href="mailto:info@zoddir.com" title="Email Us" class="w-10 h-10 bg-white/10 hover:bg-zoddirTeal hover:text-black rounded-xl flex items-center justify-center transition"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+        <div class="space-y-2.5">
+          <h4 class="font-semibold text-white">Company</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="#about" class="hover:text-white">About Parent Co.</a></li>
+            <li><a href="#ride" class="hover:text-white">Book a Ride</a></li>
+            <li><a href="#drive" class="hover:text-white">Drive with Zoddir</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2.5">
+          <h4 class="font-semibold text-white">Portals</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><button onclick="openAuthModal('login', 'RIDER')" class="hover:text-zoddirTeal">Rider Login</button></li>
+            <li><button onclick="openAuthModal('login', 'DRIVER')" class="hover:text-zoddirGreen">Driver Login & Docs</button></li>
+            <li><a href="#faq" class="hover:text-white">FAQ & Help</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2.5">
+          <h4 class="font-semibold text-white">Legal & Play Store</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="privacy-policy.html" class="hover:text-zoddirTeal">Privacy Policy</a></li>
+            <li><a href="delete-account.html" class="hover:text-zoddirGreen">Delete Account</a></li>
+            <li><a href="privacy-policy.html#terms" class="hover:text-white">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2.5">
+          <h4 class="font-semibold text-white">Contact</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="mailto:info@zoddir.com" class="hover:text-white">info@zoddir.com</a></li>
+            <li><a href="mailto:admin@zoddir.com" class="hover:text-white">admin@zoddir.com</a></li>
+            <li><span id="footerCityLabel" class="text-xs text-zoddirTeal">Dhaka, Bangladesh</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-400">
+        <div class="space-y-0.5">
+          <p>&copy; 2026 Zoddir. All rights reserved.</p>
+          <p class="text-slate-500">A Sister Concern of <strong class="text-slate-300 whitespace-nowrap">E-ASIA GLOBAL LIMITED</strong></p>
+        </div>
+        <div class="flex space-x-6">
+          <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
+          <a href="delete-account.html" class="hover:text-white">Account Deletion</a>
+          <a href="privacy-policy.html#terms" class="hover:text-white">Terms</a>
+        </div>
+      </div>
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Support Button -->
+  <a id="whatsappFloatBtn" href="#" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+    <span class="hidden sm:inline text-xs">WhatsApp Support</span>
+  </a>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 bg-zoddirBlack/95 backdrop-blur border-t border-white/10 px-4 py-3 z-40">
+    <a href="#ride" class="block w-full bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black text-center font-bold py-3 rounded-xl text-sm shadow-lg">
+      See prices & Ride
+    </a>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+  <div id="cityModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-black rounded-3xl max-w-md w-full p-6 shadow-2xl modal-anim">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold">Select your city</h3>
+        <button onclick="closeCityModal()" class="text-slate-500 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="space-y-2">
+        <button onclick="setCity('Dhaka, BD', 'Dhaka', 23.8103, 90.4125)" class="w-full text-left px-4 py-3 rounded-2xl hover:bg-slate-100 font-semibold flex justify-between"><span>Dhaka, Bangladesh</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+        <button onclick="setCity('Chattogram, BD', 'Chattogram', 22.3569, 91.7832)" class="w-full text-left px-4 py-3 rounded-2xl hover:bg-slate-100 font-semibold flex justify-between"><span>Chattogram, Bangladesh</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+        <button onclick="setCity('Sylhet, BD', 'Sylhet', 24.8949, 91.8687)" class="w-full text-left px-4 py-3 rounded-2xl hover:bg-slate-100 font-semibold flex justify-between"><span>Sylhet, Bangladesh</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+        <button onclick="setCity('Rajshahi, BD', 'Rajshahi', 24.3745, 88.6042)" class="w-full text-left px-4 py-3 rounded-2xl hover:bg-slate-100 font-semibold flex justify-between"><span>Rajshahi, Bangladesh</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+        <button onclick="setCity('Khulna, BD', 'Khulna', 22.8456, 89.5403)" class="w-full text-left px-4 py-3 rounded-2xl hover:bg-slate-100 font-semibold flex justify-between"><span>Khulna, Bangladesh</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-black rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-8 modal-anim">
+      <button onclick="closeAuthModal()" class="absolute right-5 top-5 text-slate-500 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
+
+      <div class="flex items-center space-x-3 mb-5">
+        <img id="authModalLogo" src="rider-logo.png" alt="Zoddir" class="w-11 h-11 rounded-2xl shadow" />
+        <div>
+          <h3 id="authTitle" class="text-xl font-extrabold">Log in to Zoddir</h3>
+          <p class="text-xs text-slate-500">E-ASIA GLOBAL LIMITED</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl mb-5 text-sm font-bold">
+        <button type="button" id="roleRiderBtn" onclick="switchAuthRole('RIDER')" class="py-2.5 rounded-xl bg-black text-white transition">
+          <i class="fa-solid fa-user mr-1.5"></i>Rider
+        </button>
+        <button type="button" id="roleDriverBtn" onclick="switchAuthRole('DRIVER')" class="py-2.5 rounded-xl text-slate-600 hover:text-black transition">
+          <i class="fa-solid fa-id-card mr-1.5"></i>Driver
+        </button>
+      </div>
+
+      <div id="authErrorBox" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+      <div id="multiVehicleBox" class="hidden mb-4 p-4 rounded-2xl bg-slate-100 border border-slate-200 space-y-2">
+        <p class="text-xs font-bold text-black">Select your vehicle to continue:</p>
+        <div id="multiVehicleList" class="space-y-2"></div>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="nameFieldWrap" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+          <input id="authName" type="text" placeholder="Enter your full name" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+        </div>
+        <div id="emailFieldWrap" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+          <input id="authEmail" type="email" placeholder="you@example.com" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number (+880) *</label>
+          <div class="flex">
+            <span class="inline-flex items-center px-3 bg-slate-100 border border-r-0 border-slate-300 rounded-l-xl text-xs font-bold text-slate-700">+880</span>
+            <input id="authPhone" type="tel" required placeholder="17XXXXXXXX" class="w-full border border-slate-300 rounded-r-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+          <input id="authPassword" type="password" required placeholder="••••••••" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+        </div>
+
+        <div id="driverRegFields" class="hidden space-y-3 pt-1">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Vehicle Type</label>
+              <select id="regVehicle" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black">
+                <option value="BIKE">BIKE</option>
+                <option value="CAR">CAR</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Plate Number *</label>
+              <input id="regPlate" type="text" placeholder="Dhaka Metro-La-..." class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Referral Phone (Optional)</label>
+            <input id="regReferral" type="tel" placeholder="Optional" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+          </div>
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center">
+          <span id="authBtnText">Continue</span>
+        </button>
+      </form>
+
+      <div class="mt-4 text-center text-xs text-slate-600">
+        <span id="authSwitchText">New to Zoddir?</span>
+        <button type="button" onclick="toggleAuthMode()" id="authSwitchBtn" class="font-bold text-black underline ml-1">Create an account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Modal -->
+  <div id="dashboardModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white text-black rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl relative my-6 modal-anim">
+      <button onclick="closeDashboardModal()" class="absolute right-5 top-5 text-slate-500 hover:text-black"><i class="fa-solid fa-xmark text-xl"></i></button>
+
+      <div class="flex items-center space-x-3.5 mb-4 pr-8">
+        <img id="dashLogo" src="rider-logo.png" class="w-14 h-14 rounded-2xl shadow" />
+        <div class="min-w-0">
+          <h3 id="dashTitle" class="text-xl font-extrabold truncate">Welcome</h3>
+          <p id="dashSubtitle" class="text-xs text-teal-700 font-bold"></p>
+        </div>
+      </div>
+
+      <div class="mb-4 px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-semibold flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span id="socketDot" class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+          <span id="socketStatusText">Connecting to Zoddir live server...</span>
+        </div>
+        <span class="text-[10px] text-slate-500 uppercase">E-ASIA GLOBAL</span>
+      </div>
+
+      <div class="flex space-x-2 border-b border-slate-200 mb-5 text-xs sm:text-sm font-bold overflow-x-auto">
+        <button onclick="switchDashTab('profile')" id="dtab-profile" class="px-4 py-2.5 border-b-2 border-black text-black shrink-0">
+          <i class="fa-solid fa-user mr-1.5"></i>Profile
+        </button>
+        <button onclick="switchDashTab('activity')" id="dtab-activity" class="px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0">
+          <i class="fa-solid fa-clock-rotate-left mr-1.5"></i><span id="activityTabLabel">Ride History</span>
+        </button>
+        <button onclick="switchDashTab('docs')" id="dtab-docs" class="hidden px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0">
+          <i class="fa-solid fa-file-arrow-up mr-1.5 text-teal-700"></i>Upload Documents
+        </button>
+      </div>
+
+      <div id="dpanel-profile" class="space-y-4">
+        <div id="dashBody" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm grid sm:grid-cols-2 gap-3"></div>
+
+        <div id="driverWalletCard" class="hidden bg-zoddirDark text-white rounded-2xl p-4 grid grid-cols-3 gap-3 text-center">
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase">Wallet Balance</p>
+            <p id="walletBalance" class="text-base font-extrabold text-zoddirTeal">৳0</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase">Today Earned</p>
+            <p id="walletToday" class="text-base font-extrabold text-zoddirGreen">৳0</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-slate-400 uppercase">Total Earned</p>
+            <p id="walletTotal" class="text-base font-extrabold text-white">৳0</p>
+          </div>
+        </div>
+
+        <form onsubmit="saveProfileUpdate(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Edit Profile Information</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Full Name</label>
+              <input id="editName" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Email Address</label>
+              <input id="editEmail" type="email" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
+            </div>
+          </div>
+          <div id="profileMsg" class="hidden text-xs font-semibold p-2.5 rounded-xl"></div>
+          <button type="submit" id="saveProfileBtn" class="bg-black hover:bg-neutral-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
+            Save Profile to Server
+          </button>
+        </form>
+      </div>
+
+      <div id="dpanel-activity" class="hidden space-y-3 max-h-80 overflow-y-auto suggestions-scroll">
+        <div id="activityContent" class="space-y-2.5 text-sm">
+          <p class="text-xs text-slate-500">Loading ride history...</p>
+        </div>
+      </div>
+
+      <div id="dpanel-docs" class="hidden space-y-4">
+        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3.5 text-xs text-teal-900">
+          <strong>Driver Verification (KYC):</strong> Select clear photos of your NID, Driving License, and Vehicle papers to submit to <strong>E-ASIA GLOBAL LIMITED</strong>.
+        </div>
+
+        <form onsubmit="uploadDriverDocuments(event)" class="space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold"><i class="fa-solid fa-id-card mr-1.5 text-teal-700"></i>NID (Front Side)</span>
+                <span id="status-nidFront" class="text-[10px] font-bold text-slate-400">Select photo</span>
+              </div>
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'nidFront')" class="hidden" />
+              <img id="prev-nidFront" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
+            </label>
+
+            <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold"><i class="fa-solid fa-id-card-clip mr-1.5 text-teal-700"></i>NID (Back Side)</span>
+                <span id="status-nidBack" class="text-[10px] font-bold text-slate-400">Select photo</span>
+              </div>
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'nidBack')" class="hidden" />
+              <img id="prev-nidBack" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
+            </label>
+
+            <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold"><i class="fa-solid fa-address-card mr-1.5 text-teal-700"></i>Driving License</span>
+                <span id="status-license" class="text-[10px] font-bold text-slate-400">Select photo</span>
+              </div>
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'license')" class="hidden" />
+              <img id="prev-license" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
+            </label>
+
+            <label class="block bg-slate-50 border border-dashed border-slate-300 hover:border-black rounded-2xl p-3.5 cursor-pointer transition">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-bold"><i class="fa-solid fa-car-side mr-1.5 text-teal-700"></i>Vehicle Paper / Bluebook</span>
+                <span id="status-vehicleDoc" class="text-[10px] font-bold text-slate-400">Select photo</span>
+              </div>
+              <input type="file" accept="image/*" onchange="previewDoc(this, 'vehicleDoc')" class="hidden" />
+              <img id="prev-vehicleDoc" class="hidden w-full h-24 object-cover rounded-xl mt-2 border" />
+            </label>
+          </div>
+
+          <div id="docUploadMsg" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+
+          <button type="submit" id="docUploadBtn" class="w-full bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black font-bold py-3 rounded-xl text-sm shadow hover:opacity-90 transition">
+            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Submit Driver Documents
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
+        <a href="delete-account.html" class="flex-1 text-center border border-slate-300 text-xs font-semibold py-2.5 rounded-xl hover:bg-slate-100">Delete Account</a>
+        <button onclick="logoutUser()" class="flex-1 bg-black text-white text-xs font-semibold py-2.5 rounded-xl hover:bg-neutral-800">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
-    let generatedBodyText = '';
+    // =========================================================================
+    // ১. এখানে এক জায়গায় Play Store, WhatsApp ও Social Media লিংক বসাবেন:
+    // =========================================================================
+    const ZODDIR_CONFIG = {
+      API: 'https://uber-bd-platform.onrender.com',
+      whatsappNumber: '8801XXXXXXXXX', // আপনার আসল WhatsApp নম্বর (+ ছাড়া, যেমন: 8801712345678)
+      apps: {
+        riderPlayStore: 'https://play.google.com/store/apps/details?id=com.zoddir.rider',   // Rider Play Store লিংক
+        driverPlayStore: 'https://play.google.com/store/apps/details?id=com.zoddir.driver'  // Driver Play Store লিংক
+      },
+      social: {
+        facebook: 'https://www.facebook.com/zoddir',
+        linkedin: 'https://www.linkedin.com/company/zoddir',
+        instagram: 'https://www.instagram.com/zoddir',
+        youtube: 'https://www.youtube.com/@zoddir',
+        x: 'https://x.com/zoddir',
+        email: 'mailto:info@zoddir.com'
+      }
+    };
 
-    document.getElementById('deleteForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const app = document.querySelector('input[name="appChoice"]:checked').value;
-      const phone = document.getElementById('phone').value.trim();
-      const email = document.getElementById('email').value.trim() || 'Not provided';
-      const reasonMain = document.getElementById('reasonSelect').value;
-      const reasonExtra = document.getElementById('reasonNote').value.trim();
-      const ticket = 'ZD-DEL-' + Math.floor(100000 + Math.random() * 900000);
-
-      generatedBodyText =
-        `Ticket ID: ${ticket}\n` +
-        `Company: E-ASIA GLOBAL LIMITED / Zoddir\n` +
-        `App Account: ${app}\n` +
-        `Registered Phone: ${phone}\n` +
-        `Registered Email: ${email}\n` +
-        `Reason: ${reasonMain}${reasonExtra ? ' - ' + reasonExtra : ''}\n\n` +
-        `Please permanently delete my account and associated personal data.`;
-
-      const subject = encodeURIComponent(`[${ticket}] Account Deletion Request - ${app} (${phone})`);
-      const mailtoUrl = `mailto:admin@zoddir.com?cc=info@zoddir.com&subject=${subject}&body=${encodeURIComponent(generatedBodyText)}`;
-
-      document.getElementById('ticketId').innerText = ticket;
-      document.getElementById('openMailLink').href = mailtoUrl;
-      document.getElementById('successBox').classList.remove('hidden');
-      document.getElementById('copyNotice').classList.add('hidden');
-      window.location.href = mailtoUrl;
+    // Auto-bind Play Store, WhatsApp & Social Links
+    document.getElementById('riderPlayLink').href = ZODDIR_CONFIG.apps.riderPlayStore;
+    document.getElementById('driverPlayLink').href = ZODDIR_CONFIG.apps.driverPlayStore;
+    document.getElementById('whatsappFloatBtn').href = `https://wa.me/${ZODDIR_CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello Zoddir Support, I need assistance.')}`;
+    document.querySelectorAll('[data-social]').forEach(el => {
+      const key = el.getAttribute('data-social');
+      if (ZODDIR_CONFIG.social[key]) el.href = ZODDIR_CONFIG.social[key];
     });
 
-    function copyTicketText() {
-      navigator.clipboard.writeText(generatedBodyText).then(() => {
-        document.getElementById('copyNotice').classList.remove('hidden');
+    // FAQ Accordion Toggle
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.fa-chevron-down');
+      content.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    const API = ZODDIR_CONFIG.API;
+    let socket = null;
+    fetch(API).catch(() => {});
+
+    // BRIGHT 3D LIVE ROAD CANVAS
+    (function initLiveRoadCanvas() {
+      const canvas = document.getElementById('liveRoadCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, horizonY;
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+        horizonY = w < 768 ? h * 0.24 : h * 0.34;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const buildings = Array.from({ length: 22 }, (_, i) => ({
+        x: (i / 22) * 1.05, w: 0.045 + (i % 3) * 0.015, h: 50 + ((i * 41) % 100), lit: i % 2 === 0
+      }));
+
+      const vehicles = [
+        { type: 'car', lane: 0.36, z: 0.12, speed: 0.0036, color: '#00D1B2' },
+        { type: 'bike', lane: 0.70, z: 0.42, speed: 0.0052, color: '#A4EA28' },
+        { type: 'car', lane: -0.36, z: 0.68, speed: -0.0040, color: '#f8fafc' },
+        { type: 'car', lane: 0.28, z: 0.86, speed: 0.0032, color: '#38bdf8' },
+        { type: 'bike', lane: -0.68, z: 0.28, speed: -0.0048, color: '#00D1B2' }
+      ];
+
+      const humans = [
+        { side: -1, z: 0.22, speed: 0.0014, phase: 0, color: '#00D1B2' },
+        { side: 1, z: 0.55, speed: -0.0013, phase: 2, color: '#A4EA28' },
+        { side: 1, z: 0.85, speed: 0.0011, phase: 4, color: '#ffffff' }
+      ];
+
+      let dashOffset = 0;
+
+      function project(laneOffset, z) {
+        const minScale = w < 768 ? 0.35 : 0.25;
+        const scale = minScale + z * 1.65;
+        const y = horizonY + z * (h - horizonY);
+        const roadCenter = w < 768 ? w * 0.50 : w * 0.56;
+        const roadHalf = (w < 768 ? w * 0.62 : w * 0.48) * scale;
+        return { x: roadCenter + laneOffset * roadHalf, y, scale };
+      }
+
+      function draw() {
+        const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+        sky.addColorStop(0, '#071124');
+        sky.addColorStop(1, '#12294A');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, horizonY);
+
+        buildings.forEach((b, idx) => {
+          const bx = b.x * w, bw = b.w * w, by = horizonY - b.h;
+          ctx.fillStyle = '#0B172E';
+          ctx.fillRect(bx, by, bw, b.h);
+          if (b.lit) {
+            ctx.fillStyle = idx % 3 === 0 ? 'rgba(0, 209, 178, 0.48)' : 'rgba(164, 234, 40, 0.38)';
+            for (let wy = by + 8; wy < horizonY - 8; wy += 12) {
+              ctx.fillRect(bx + 4, wy, bw * 0.3, 5);
+              ctx.fillRect(bx + bw * 0.55, wy, bw * 0.3, 5);
+            }
+          }
+        });
+
+        const glow = ctx.createRadialGradient(w * 0.5, horizonY, 10, w * 0.5, horizonY, w * 0.6);
+        glow.addColorStop(0, 'rgba(0, 209, 178, 0.32)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, horizonY - 90, w, 160);
+
+        ctx.fillStyle = '#090F1D';
+        ctx.fillRect(0, horizonY, w, h - horizonY);
+
+        const rc = w < 768 ? w * 0.50 : w * 0.56;
+        ctx.beginPath();
+        ctx.moveTo(rc - w * 0.14, horizonY);
+        ctx.lineTo(rc + w * 0.14, horizonY);
+        ctx.lineTo(rc + w * 0.95, h);
+        ctx.lineTo(rc - w * 0.95, h);
+        ctx.closePath();
+        const roadGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+        roadGrad.addColorStop(0, '#1B2840');
+        roadGrad.addColorStop(1, '#0F172A');
+        ctx.fillStyle = roadGrad;
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(0, 209, 178, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(rc - w * 0.14, horizonY);
+        ctx.lineTo(rc - w * 0.95, h);
+        ctx.moveTo(rc + w * 0.14, horizonY);
+        ctx.lineTo(rc + w * 0.95, h);
+        ctx.stroke();
+
+        dashOffset = (dashOffset + 0.014) % 0.14;
+        for (let z = dashOffset; z < 1; z += 0.14) {
+          const p1 = project(0, z);
+          const p2 = project(0, Math.min(1, z + 0.07));
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.lineWidth = Math.max(2, p1.scale * 4);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+
+        vehicles.sort((a, b) => a.z - b.z).forEach(v => {
+          v.z += v.speed;
+          if (v.z > 1.05) v.z = 0.04;
+          if (v.z < 0.03) v.z = 1.02;
+          const p = project(v.lane, v.z);
+          const s = p.scale;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          if (v.type === 'car') {
+            const cw = 54 * s, ch = 26 * s;
+            if (v.speed < 0) {
+              const beam = ctx.createLinearGradient(0, 0, 0, 45 * s);
+              beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+              beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+              ctx.fillStyle = beam;
+              ctx.beginPath();
+              ctx.moveTo(-cw * 0.45, 0);
+              ctx.lineTo(cw * 0.45, 0);
+              ctx.lineTo(cw * 0.9, 45 * s);
+              ctx.lineTo(-cw * 0.9, 45 * s);
+              ctx.fill();
+            }
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
+            ctx.beginPath();
+            ctx.ellipse(0, 2 * s, cw * 0.6, 5 * s, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = v.color;
+            ctx.beginPath();
+            ctx.roundRect(-cw / 2, -ch, cw, ch * 0.75, 6 * s);
+            ctx.fill();
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.roundRect(-cw * 0.35, -ch * 1.48, cw * 0.70, ch * 0.55, 5 * s);
+            ctx.fill();
+            ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
+            ctx.fillRect(-cw * 0.42, -ch * 0.65, cw * 0.18, 4.5 * s);
+            ctx.fillRect(cw * 0.24, -ch * 0.65, cw * 0.18, 4.5 * s);
+          } else {
+            const bw = 22 * s, bh = 32 * s;
+            ctx.fillStyle = 'rgba(0,0,0,0.6)';
+            ctx.beginPath();
+            ctx.ellipse(0, 2 * s, bw * 0.55, 4 * s, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-3.5 * s, -14 * s, 7 * s, 14 * s);
+            ctx.fillStyle = v.color;
+            ctx.beginPath();
+            ctx.roundRect(-bw * 0.45, -bh * 0.75, bw * 0.9, bh * 0.45, 4 * s);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, -bh * 0.92, 6 * s, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
+            ctx.beginPath();
+            ctx.arc(0, -9 * s, 3 * s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        humans.forEach(hm => {
+          hm.z += hm.speed;
+          hm.phase += 0.15;
+          if (hm.z > 1.02) hm.z = 0.08;
+          if (hm.z < 0.06) hm.z = 1.0;
+          const p = project(hm.side * 0.94, hm.z);
+          const s = p.scale * 1.1;
+          const stride = Math.sin(hm.phase) * 5 * s;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = Math.max(2, 3 * s);
+          ctx.beginPath();
+          ctx.moveTo(-2 * s, -12 * s);
+          ctx.lineTo(-2 * s + stride, 0);
+          ctx.moveTo(2 * s, -12 * s);
+          ctx.lineTo(2 * s - stride, 0);
+          ctx.stroke();
+          ctx.fillStyle = hm.color;
+          ctx.fillRect(-4.5 * s, -24 * s, 9 * s, 13 * s);
+          ctx.fillStyle = '#fde68a';
+          ctx.beginPath();
+          ctx.arc(0, -28 * s, 4 * s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // SOCKET & UI CONTROLS
+    function initSocket(user) {
+      if (!user || typeof io === 'undefined') return;
+      if (socket) socket.disconnect();
+      socket = io(API, { transports: ['websocket', 'polling'] });
+      socket.on('connect', () => {
+        socket.emit('join_room', { role: user.role, userId: user.id });
+        const dot = document.getElementById('socketDot');
+        const txt = document.getElementById('socketStatusText');
+        if (dot && txt) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block';
+          txt.innerText = `Live Connected (${user.role} #${user.id})`;
+        }
+      });
+      socket.on('disconnect', () => {
+        const dot = document.getElementById('socketDot');
+        const txt = document.getElementById('socketStatusText');
+        if (dot && txt) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 inline-block';
+          txt.innerText = 'Disconnected from live server';
+        }
       });
     }
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMenu() { mobileMenu.classList.toggle('hidden'); }
+    menuBtn.addEventListener('click', toggleMenu);
+
+    let activeRideTab = 'bike';
+    function setRideTab(tab) {
+      activeRideTab = tab;
+      ['bike', 'car', 'parcel'].forEach(t => {
+        const el = document.getElementById('pill-' + t);
+        el.className = t === tab
+          ? 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg transition'
+          : 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold glass-panel text-slate-200 hover:text-white transition';
+      });
+    }
+
+    let activeCity = { label: 'Dhaka, BD', short: 'Dhaka', lat: 23.8103, lon: 90.4125 };
+    function openCityModal() {
+      document.getElementById('pickupDropdown').classList.add('hidden');
+      document.getElementById('cityModal').classList.remove('hidden');
+    }
+    function closeCityModal() { document.getElementById('cityModal').classList.add('hidden'); }
+    function setCity(label, short, lat, lon) {
+      activeCity = { label, short, lat, lon };
+      document.getElementById('currentCityLabel').innerText = label;
+      document.getElementById('footerCityLabel').innerText = `${short}, Bangladesh`;
+      closeCityModal();
+    }
+
+    let selectedCoords = { pickup: null, dropoff: null };
+    let searchTimers = { pickup: null, dropoff: null };
+    const pickupInput = document.getElementById('pickupInput');
+    const dropoffInput = document.getElementById('dropoffInput');
+    const pickupDropdown = document.getElementById('pickupDropdown');
+    const dropoffDropdown = document.getElementById('dropoffDropdown');
+
+    pickupInput.addEventListener('focus', () => { pickupDropdown.classList.remove('hidden'); dropoffDropdown.classList.add('hidden'); });
+    dropoffInput.addEventListener('focus', () => { pickupDropdown.classList.add('hidden'); if (dropoffInput.value.trim().length >= 2) dropoffDropdown.classList.remove('hidden'); });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#pickupInput') && !e.target.closest('#pickupDropdown')) pickupDropdown.classList.add('hidden');
+      if (!e.target.closest('#dropoffInput') && !e.target.closest('#dropoffDropdown')) dropoffDropdown.classList.add('hidden');
+    });
+
+    pickupInput.addEventListener('input', () => handleAddressInput('pickup'));
+    dropoffInput.addEventListener('input', () => handleAddressInput('dropoff'));
+
+    function handleAddressInput(type) {
+      const input = type === 'pickup' ? pickupInput : dropoffInput;
+      const clearBtn = document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn');
+      const navBtn = document.getElementById('pickupNavBtn');
+      const query = input.value.trim();
+
+      if (query.length > 0) { clearBtn.classList.remove('hidden'); if (type === 'pickup') navBtn.classList.add('hidden'); }
+      else { clearBtn.classList.add('hidden'); if (type === 'pickup') navBtn.classList.remove('hidden'); selectedCoords[type] = null; }
+
+      if (type === 'pickup') document.getElementById('pickupQuickOptions').style.display = query.length > 0 ? 'none' : 'block';
+      clearTimeout(searchTimers[type]);
+      if (query.length < 2) { document.getElementById(type + 'Results').innerHTML = ''; if (type === 'dropoff') dropoffDropdown.classList.add('hidden'); return; }
+      searchTimers[type] = setTimeout(() => fetchLiveAddresses(type, query), 300);
+    }
+
+    async function fetchLiveAddresses(type, query) {
+      const resultsEl = document.getElementById(type + 'Results');
+      const dropdown = type === 'pickup' ? pickupDropdown : dropoffDropdown;
+      dropdown.classList.remove('hidden');
+      resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Searching "${query}"...</div>`;
+
+      try {
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query + ', ' + activeCity.short)}&limit=6&lat=${activeCity.lat}&lon=${activeCity.lon}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.features || data.features.length === 0) {
+          resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500">No places found in ${activeCity.short}.</div>`;
+          return;
+        }
+        resultsEl.innerHTML = '';
+        data.features.forEach(item => {
+          const props = item.properties;
+          const [lon, lat] = item.geometry.coordinates;
+          const title = props.name || props.street || query;
+          const subParts = [props.street, props.district || props.suburb, props.city || activeCity.short, 'Bangladesh'].filter(Boolean);
+          const subtitle = [...new Set(subParts)].join(', ');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full flex items-center space-x-3.5 px-4 py-3 hover:bg-slate-100 text-left border-b border-slate-100 transition';
+          btn.innerHTML = `<div class="w-9 h-9 rounded-full bg-slate-100 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot text-sm"></i></div><div class="min-w-0"><p class="font-semibold text-sm truncate">${title}</p><p class="text-xs text-slate-500 truncate">${subtitle}</p></div>`;
+          btn.onclick = () => selectAddress(type, title, lat, lon);
+          resultsEl.appendChild(btn);
+        });
+      } catch {
+        resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-red-600">Unable to load live map search.</div>`;
+      }
+    }
+
+    function selectAddress(type, name, lat, lon) {
+      const input = type === 'pickup' ? pickupInput : dropoffInput;
+      input.value = name;
+      selectedCoords[type] = { lat, lon, name };
+      document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn').classList.remove('hidden');
+      if (type === 'pickup') document.getElementById('pickupNavBtn').classList.add('hidden');
+      (type === 'pickup' ? pickupDropdown : dropoffDropdown).classList.add('hidden');
+    }
+
+    function clearLocation(type) {
+      const input = type === 'pickup' ? pickupInput : dropoffInput;
+      input.value = '';
+      selectedCoords[type] = null;
+      document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn').classList.add('hidden');
+      document.getElementById(type + 'Results').innerHTML = '';
+      if (type === 'pickup') { document.getElementById('pickupNavBtn').classList.remove('hidden'); document.getElementById('pickupQuickOptions').style.display = 'block'; }
+      input.focus();
+    }
+
+    function useCurrentLocation() {
+      if (!navigator.geolocation) return alert('Geolocation not supported.');
+      pickupInput.value = 'Detecting GPS location...';
+      pickupDropdown.classList.add('hidden');
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+            const data = await res.json();
+            const shortName = data.address?.suburb || data.address?.road || data.address?.neighbourhood || data.display_name.split(',')[0];
+            selectAddress('pickup', shortName, latitude, longitude);
+          } catch { selectAddress('pickup', 'Current GPS Location', latitude, longitude); }
+        },
+        () => { pickupInput.value = ''; alert('Location permission denied. Please type your pickup address.'); }
+      );
+    }
+
+    function getDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))) * 1.25;
+    }
+
+    function calculatePrices() {
+      const pVal = pickupInput.value.trim(), dVal = dropoffInput.value.trim();
+      if (!pVal || !dVal) return alert('Please enter both Pickup and Dropoff locations.');
+      let km = 5.5;
+      if (selectedCoords.pickup && selectedCoords.dropoff) {
+        km = Math.max(1.2, getDistanceKm(selectedCoords.pickup.lat, selectedCoords.pickup.lon, selectedCoords.dropoff.lat, selectedCoords.dropoff.lon));
+      }
+      document.getElementById('routeSummary').innerText = `${pVal} → ${dVal}`;
+      document.getElementById('distanceBadge').innerText = `${km.toFixed(1)} km`;
+      document.getElementById('bikePrice').innerText = `৳${Math.round(30 + km * 14)}`;
+      document.getElementById('carPrice').innerText = `৳${Math.round(60 + km * 32)}`;
+      document.getElementById('priceResultBox').classList.remove('hidden');
+    }
+
+    function handleActivityClick() {
+      const user = JSON.parse(localStorage.getItem('zoddir_user'));
+      if (user) openDashboardModal(); else openAuthModal('login', 'RIDER');
+    }
+
+    // AUTH & DASHBOARD
+    let authMode = 'login', authRole = 'RIDER', chosenVehicle = null;
+    const docBase64 = {};
+
+    function openAuthModal(mode = 'login', role = 'RIDER') {
+      authMode = mode; authRole = role.toUpperCase(); chosenVehicle = null;
+      document.getElementById('multiVehicleBox').classList.add('hidden');
+      document.getElementById('authErrorBox').classList.add('hidden');
+      updateAuthUI();
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+    function switchAuthRole(role) { authRole = role; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
+    function toggleAuthMode() { authMode = authMode === 'login' ? 'signup' : 'login'; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
+
+    function updateAuthUI() {
+      const isDriver = authRole === 'DRIVER', isSignup = authMode === 'signup';
+      document.getElementById('authModalLogo').src = isDriver ? 'driver-logo.png' : 'rider-logo.png';
+      document.getElementById('authTitle').innerText = isSignup ? (isDriver ? 'Register Zoddir Driver' : 'Sign up as Rider') : (isDriver ? 'Driver Log in' : 'Rider Log in');
+      document.getElementById('roleRiderBtn').className = !isDriver ? 'py-2.5 rounded-xl bg-black text-white transition' : 'py-2.5 rounded-xl text-slate-600 hover:text-black transition';
+      document.getElementById('roleDriverBtn').className = isDriver ? 'py-2.5 rounded-xl bg-black text-zoddirGreen transition' : 'py-2.5 rounded-xl text-slate-600 hover:text-black transition';
+      document.getElementById('nameFieldWrap').classList.toggle('hidden', !isSignup);
+      document.getElementById('emailFieldWrap').classList.toggle('hidden', !isSignup);
+      document.getElementById('driverRegFields').classList.toggle('hidden', !(isSignup && isDriver));
+      document.getElementById('authBtnText').innerText = isSignup ? (isDriver ? 'Register Driver Account' : 'Create Rider Account') : (isDriver ? 'Log in as Driver' : 'Log in as Rider');
+      document.getElementById('authSwitchText').innerText = isSignup ? 'Already have an account?' : 'New to Zoddir?';
+      document.getElementById('authSwitchBtn').innerText = isSignup ? 'Log in' : 'Create an account';
+    }
+
+    async function handleAuthSubmit(e) {
+      if (e) e.preventDefault();
+      const errBox = document.getElementById('authErrorBox'), btnText = document.getElementById('authBtnText'), submitBtn = document.getElementById('authSubmitBtn');
+      errBox.classList.add('hidden');
+
+      const rawPhone = document.getElementById('authPhone').value.trim(), password = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim();
+      if (!rawPhone || !password) { errBox.innerText = 'Please enter phone number and password.'; errBox.classList.remove('hidden'); return; }
+
+      const isRegister = authMode === 'signup';
+      const ep = isRegister ? '/api/auth/register' : '/api/auth/login';
+      const formattedPhone = rawPhone.startsWith('+') ? rawPhone : `+880${rawPhone.replace(/^0+/, '')}`;
+      const payload = isRegister
+        ? (authRole === 'DRIVER'
+            ? { name: name || 'Driver', email, phone: formattedPhone, password, role: 'DRIVER', vehicle_type: document.getElementById('regVehicle').value, plate_number: document.getElementById('regPlate').value.trim(), referral_phone: document.getElementById('regReferral').value.trim() }
+            : { name: name || 'Rider', email, phone: formattedPhone, password, role: 'RIDER' })
+        : { phone: rawPhone, dial_code: '+880', password, role: authRole, vehicle_type: chosenVehicle || undefined };
+
+      submitBtn.disabled = true;
+      btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Connecting...';
+
+      try {
+        const res = await fetch(`${API}${ep}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || data.message || 'Invalid phone or password.');
+
+        if (data.choose_vehicle && Array.isArray(data.vehicles)) {
+          const mvBox = document.getElementById('multiVehicleBox'), mvList = document.getElementById('multiVehicleList');
+          mvList.innerHTML = '';
+          data.vehicles.forEach(v => {
+            const vBtn = document.createElement('button');
+            vBtn.type = 'button';
+            vBtn.className = 'w-full text-left bg-white border border-slate-300 hover:border-black px-3 py-2 rounded-xl text-xs font-semibold flex justify-between items-center';
+            vBtn.innerHTML = `<span>${v.vehicle_type || v} ${v.plate_number ? '• ' + v.plate_number : ''}</span><i class="fa-solid fa-arrow-right"></i>`;
+            vBtn.onclick = () => { chosenVehicle = v.vehicle_type || v; handleAuthSubmit(null); };
+            mvList.appendChild(vBtn);
+          });
+          mvBox.classList.remove('hidden'); submitBtn.disabled = false; updateAuthUI(); return;
+        }
+
+        localStorage.setItem('zoddir_user', JSON.stringify(data.user));
+        localStorage.setItem('zoddir_token', data.token || '');
+        closeAuthModal(); renderUserHeader(data.user); initSocket(data.user); openDashboardModal();
+      } catch (err) {
+        errBox.innerText = err.message === 'Failed to fetch' ? 'Server waking up or network issue. Please try again.' : err.message;
+        errBox.classList.remove('hidden');
+      } finally { submitBtn.disabled = false; updateAuthUI(); }
+    }
+
+    function renderUserHeader(user) {
+      if (!user) return;
+      document.getElementById('headerLoginBtn').classList.add('hidden');
+      document.getElementById('headerSignupBtn').classList.add('hidden');
+      const badge = document.getElementById('userBadgeBtn');
+      badge.classList.remove('hidden'); badge.classList.add('flex');
+      document.getElementById('userBadgeName').innerText = `${user.name || user.phone} (${user.role})`;
+    }
+
+    function switchDashTab(tab) {
+      ['profile', 'activity', 'docs'].forEach(t => {
+        document.getElementById('dpanel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('dtab-' + t).className = t === tab ? 'px-4 py-2.5 border-b-2 border-black text-black shrink-0' : 'px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0';
+      });
+    }
+
+    async function openDashboardModal() {
+      const user = JSON.parse(localStorage.getItem('zoddir_user')), token = localStorage.getItem('zoddir_token');
+      if (!user) return;
+      const isDriver = user.role === 'DRIVER';
+
+      document.getElementById('dashLogo').src = isDriver ? 'driver-logo.png' : 'rider-logo.png';
+      document.getElementById('dashTitle').innerText = user.name || 'Zoddir Account';
+      document.getElementById('dashSubtitle').innerText = `${isDriver ? 'Driver' : 'Rider'} ID #${user.id} • E-ASIA GLOBAL LIMITED`;
+      document.getElementById('dtab-docs').classList.toggle('hidden', !isDriver);
+      document.getElementById('driverWalletCard').classList.toggle('hidden', !isDriver);
+
+      document.getElementById('dashBody').innerHTML = `
+        <div><span class="text-xs text-slate-500 block">Account Role</span><strong>${user.role}</strong></div>
+        <div><span class="text-xs text-slate-500 block">Phone Number</span><strong>${user.phone || 'N/A'}</strong></div>
+        <div><span class="text-xs text-slate-500 block">Email Address</span><strong>${user.email || 'Not set'}</strong></div>
+        <div><span class="text-xs text-slate-500 block">Account ID</span><strong>#${user.id}</strong></div>
+      `;
+      document.getElementById('editName').value = user.name || '';
+      document.getElementById('editEmail').value = user.email || '';
+
+      switchDashTab('profile');
+      document.getElementById('dashboardModal').classList.remove('hidden');
+
+      loadRealRideHistory(token);
+      if (isDriver) loadRealDriverWalletAndProfile(token);
+    }
+
+    async function loadRealDriverWalletAndProfile(token) {
+      try {
+        const [wRes, pRes] = await Promise.all([
+          fetch(`${API}/api/driver/wallet`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API}/api/driver/profile`, { headers: { Authorization: `Bearer ${token}` } })
+        ]);
+        if (wRes.ok) {
+          const wData = await wRes.json(); const w = wData.wallet || {};
+          document.getElementById('walletBalance').innerText = `৳${w.balance || 0}`;
+          document.getElementById('walletToday').innerText = `৳${w.today_earned || 0}`;
+          document.getElementById('walletTotal').innerText = `৳${w.total_earned || 0}`;
+        }
+        if (pRes.ok) {
+          const pData = await pRes.json(); const dp = pData.profile || pData;
+          if (dp && (dp.vehicle_type || dp.verification_status)) {
+            document.getElementById('dashBody').innerHTML += `
+              <div><span class="text-xs text-slate-500 block">Vehicle & Plate</span><strong>${dp.vehicle_type || ''} ${dp.plate_number ? '• ' + dp.plate_number : ''}</strong></div>
+              <div><span class="text-xs text-slate-500 block">KYC Status</span><strong class="text-teal-700">${dp.verification_status || (dp.is_approved ? 'APPROVED' : 'PENDING')}</strong></div>
+            `;
+          }
+        }
+      } catch {}
+    }
+
+    async function loadRealRideHistory(token) {
+      const box = document.getElementById('activityContent');
+      box.innerHTML = '<p class="text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading trips from server...</p>';
+      try {
+        const res = await fetch(`${API}/api/rides/history`, { headers: { Authorization: `Bearer ${token}` } });
+        const data = await res.json(); const rides = data.rides || [];
+        if (rides.length === 0) { box.innerHTML = '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600">No completed or cancelled rides yet.</div>'; return; }
+        box.innerHTML = rides.map(r => `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs space-y-1">
+            <div class="flex justify-between font-bold"><span>${r.ride_type || 'RIDE'} • #${r.id}</span><span class="${r.status === 'COMPLETED' ? 'text-emerald-600' : 'text-red-600'}">${r.status} • ৳${r.final_fare || 0}</span></div>
+            <p class="text-slate-700 truncate"><i class="fa-solid fa-circle-dot text-teal-600 mr-1"></i>${r.pickup_address || 'Pickup'}</p>
+            <p class="text-slate-700 truncate"><i class="fa-solid fa-location-dot text-red-500 mr-1"></i>${r.drop_address || 'Dropoff'}</p>
+            ${r.driver_name ? `<p class="text-[11px] text-slate-500">Captain: ${r.driver_name} ${r.plate_number ? '(' + r.plate_number + ')' : ''}</p>` : ''}
+          </div>
+        `).join('');
+      } catch { box.innerHTML = '<p class="text-xs text-red-600">Could not load ride history right now.</p>'; }
+    }
+
+    function closeDashboardModal() { document.getElementById('dashboardModal').classList.add('hidden'); }
+
+    async function saveProfileUpdate(e) {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem('zoddir_user')), token = localStorage.getItem('zoddir_token');
+      const newName = document.getElementById('editName').value.trim(), newEmail = document.getElementById('editEmail').value.trim(), msgEl = document.getElementById('profileMsg');
+      msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-slate-100 text-slate-700'; msgEl.innerText = 'Saving changes to server...'; msgEl.classList.remove('hidden');
+
+      try {
+        const res = await fetch(`${API}/api/auth/profile`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({ name: newName, email: newEmail })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to update profile');
+        const updated = { ...user, ...(data.user || {}), name: newName, email: newEmail };
+        localStorage.setItem('zoddir_user', JSON.stringify(updated)); renderUserHeader(updated);
+        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800'; msgEl.innerText = 'Profile updated successfully on Zoddir server!';
+      } catch (err) {
+        msgEl.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700'; msgEl.innerText = err.message;
+      }
+    }
+
+    function previewDoc(input, key) {
+      const file = input.files[0]; if (!file) return;
+      document.getElementById('status-' + key).innerText = 'Ready ✓';
+      document.getElementById('status-' + key).className = 'text-[10px] font-bold text-emerald-600';
+      const reader = new FileReader();
+      reader.onload = ev => { docBase64[key] = ev.target.result; const img = document.getElementById('prev-' + key); img.src = ev.target.result; img.classList.remove('hidden'); };
+      reader.readAsDataURL(file);
+    }
+
+    async function uploadDriverDocuments(e) {
+      e.preventDefault();
+      const msg = document.getElementById('docUploadMsg'), btn = document.getElementById('docUploadBtn'), token = localStorage.getItem('zoddir_token');
+      if (Object.keys(docBase64).length === 0) { msg.className = 'text-xs font-semibold p-3 rounded-xl bg-red-50 text-red-700'; msg.innerText = 'Please select at least one document photo first.'; msg.classList.remove('hidden'); return; }
+      btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Submitting...';
+      try {
+        const res = await fetch(`${API}/api/driver/profile`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({ nid_front: docBase64.nidFront, nid_back: docBase64.nidBack, license_photo: docBase64.license, vehicle_doc: docBase64.vehicleDoc })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Could not save documents.');
+        msg.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800'; msg.innerText = 'Documents submitted to server! Admin will verify soon.';
+      } catch (err) {
+        msg.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-50 text-amber-800'; msg.innerText = err.message;
+      } finally { msg.classList.remove('hidden'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Submit Driver Documents'; }
+    }
+
+    function logoutUser() { localStorage.removeItem('zoddir_user'); localStorage.removeItem('zoddir_token'); if (socket) socket.disconnect(); location.reload(); }
+    const savedUser = JSON.parse(localStorage.getItem('zoddir_user'));
+    if (savedUser) { renderUserHeader(savedUser); initSocket(savedUser); }
   </script>
 </body>
 </html>
