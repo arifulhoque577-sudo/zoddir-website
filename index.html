@@ -1164,7 +1164,6 @@
         : '<strong>User Identity Verification:</strong> Upload clear photos of your <strong>NID (Front & Back)</strong> only.';
 
       document.getElementById('dashBody').innerHTML = `<div><span class="text-xs text-slate-500 block">Role</span><strong>${user.role}</strong></div><div><span class="text-xs text-slate-500 block">Phone</span><strong class="break-all">${user.phone || 'N/A'}</strong></div><div><span class="text-xs text-slate-500 block">Email</span><strong class="break-all">${user.email || 'Not set'}</strong></div><div><span class="text-xs text-slate-500 block">ID</span><strong>#${user.id}</strong></div>`;
-      document.getElementById('editName').value = user.name || ''; document.getElementById('editEmail').value = user.email || '';
       switchDashTab('profile'); document.getElementById('dashboardModal').classList.remove('hidden');
       loadRealRideHistory(token); if (isDriver) loadRealDriverWalletAndProfile(token);
     }
