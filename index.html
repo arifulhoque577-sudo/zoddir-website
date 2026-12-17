@@ -699,23 +699,10 @@
           <div><p class="text-[10px] text-slate-400 uppercase">Today</p><p id="walletToday" class="text-base font-extrabold text-zoddirGreen">৳0</p></div>
           <div><p class="text-[10px] text-slate-400 uppercase">Total</p><p id="walletTotal" class="text-base font-extrabold text-white">৳0</p></div>
         </div>
-        <form onsubmit="saveProfileUpdate(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold mb-1">Full Name</label>
-              <input id="editName" type="text" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Email Address (Locked)</label>
-              <div class="flex gap-2">
-                <input id="editEmail" type="email" readonly class="w-full border rounded-xl px-3 py-2 text-sm bg-slate-200 text-slate-600 cursor-not-allowed" />
-                <button type="button" onclick="openChangeEmailModal()" class="shrink-0 bg-zoddirDark text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-black">Change</button>
-              </div>
-            </div>
-          </div>
-          <div id="profileMsg" class="hidden text-xs font-semibold p-2.5 rounded-xl"></div>
-          <button type="submit" class="bg-black text-white text-xs font-bold px-5 py-2.5 rounded-xl">Save Name</button>
-        </form>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 flex items-center space-x-2.5">
+          <i class="fa-solid fa-lock text-teal-700 text-sm"></i>
+          <span><strong>Verified Identity:</strong> Name, Phone &amp; Email are permanently locked.</span>
+        </div>
       </div>
 
       <div id="dpanel-activity" class="hidden space-y-3 max-h-80 overflow-y-auto suggestions-scroll">
