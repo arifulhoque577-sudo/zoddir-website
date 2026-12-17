@@ -9,7 +9,6 @@
   <link rel="shortcut icon" href="/rider-logo.png" type="image/png" />
   <link rel="apple-touch-icon" href="/rider-logo.png" />
 
-  <!-- SEO & Social Preview -->
   <meta name="keywords" content="Zoddir, Zoddir Rider, Zoddir Driver, ride sharing Bangladesh, Ambulance Dhaka, Truck Rental, Blood Donor Bangladesh, Bus QR Wallet, E-ASIA GLOBAL LIMITED" />
   <meta name="author" content="E-ASIA GLOBAL LIMITED" />
   <meta name="robots" content="index, follow" />
@@ -279,18 +278,18 @@
             </span>
           </div>
           <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-            Log in with Phone or Google Account to access Rides, 24/7 Ambulance, Cargo Trucks, Blood Directory, Bus QR Wallet & Captain KYC uploads.
+            Log in with Phone or Google Account to access Rides, 24/7 Ambulance, Cargo Trucks, Blood Directory, Bus QR Wallet & NID/KYC uploads.
           </p>
           <div class="grid grid-cols-2 gap-3">
             <button onclick="openAuthModal('login','RIDER')" class="bg-black/60 hover:bg-black border border-white/10 hover:border-zoddirTeal p-3.5 rounded-2xl text-left transition">
               <i class="fa-solid fa-user-astronaut text-zoddirTeal text-lg mb-2"></i>
               <p class="font-bold text-xs">User / Rider Portal</p>
-              <p class="text-[11px] text-slate-400">Google & Phone Login →</p>
+              <p class="text-[11px] text-slate-400">NID & Trips →</p>
             </button>
             <button onclick="openAuthModal('login','DRIVER')" class="bg-black/60 hover:bg-black border border-white/10 hover:border-zoddirGreen p-3.5 rounded-2xl text-left transition">
               <i class="fa-solid fa-id-card-clip text-zoddirGreen text-lg mb-2"></i>
               <p class="font-bold text-xs">Driver / Fleet Portal</p>
-              <p class="text-[11px] text-slate-400">Wallet & Documents →</p>
+              <p class="text-[11px] text-slate-400">Wallet & KYC Docs →</p>
             </button>
           </div>
         </div>
@@ -298,14 +297,14 @@
     </div>
   </section>
 
-  <!-- Branded Sliding Services Showcase -->
+  <!-- Branded Sliding Services Showcase (Real Vehicle PNG + ZODDIR Logo Overlay) -->
   <section id="explore" class="bg-zoddirDark py-16 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-zoddirTeal">Our 5-in-1 Super App Ecosystem</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Explore ZODDIR Branded Services</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Tap a category below & slide left/right to browse our branded fleet</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Tap a category below & slide left/right to view our real branded fleet</p>
         </div>
         <div class="flex items-center space-x-2 self-start md:self-end">
           <button onclick="slideCards(-1)" class="w-10 h-10 rounded-full bg-zoddirCard border border-white/15 hover:border-zoddirTeal flex items-center justify-center">
@@ -343,7 +342,7 @@
   <section id="drive" class="bg-white text-black py-16 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
       <div class="min-w-0">
-        <span class="inline-block bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+        <span class="inline-block bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
           For Bike, CNG, Car, Ambulance & Truck Captains
         </span>
         <h2 class="text-3xl sm:text-4xl font-extrabold mb-5">Drive when you want, upload KYC documents online</h2>
@@ -573,7 +572,7 @@
     </div>
   </div>
 
-  <!-- Auth Modal (Phone + Google Sign-In -> Signup Details) -->
+  <!-- Auth Modal -->
   <div id="authModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white text-black rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-8 modal-anim">
       <button onclick="closeAuthModal()" class="absolute right-5 top-5 text-slate-500"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -595,7 +594,7 @@
         <div class="min-w-0 flex-1">
           <p class="font-bold text-emerald-900 truncate" id="gNamePreview"></p>
           <p class="text-emerald-700 truncate" id="gEmailPreview"></p>
-          <p class="text-[10px] text-emerald-800 font-semibold mt-0.5">Complete remaining sign-up details below</p>
+          <p id="gBannerHint" class="text-[10px] text-emerald-800 font-semibold mt-0.5">Complete remaining sign-up details below</p>
         </div>
         <span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full shrink-0">Gmail Linked</span>
       </div>
@@ -689,8 +688,10 @@
       <div class="flex space-x-2 border-b border-slate-200 mb-5 text-xs sm:text-sm font-bold overflow-x-auto no-scrollbar">
         <button onclick="switchDashTab('profile')" id="dtab-profile" class="px-4 py-2.5 border-b-2 border-black text-black shrink-0">Profile</button>
         <button onclick="switchDashTab('activity')" id="dtab-activity" class="px-4 py-2.5 border-b-2 border-transparent text-slate-500 shrink-0">Ride History</button>
-        <button onclick="switchDashTab('docs')" id="dtab-docs" class="hidden px-4 py-2.5 border-b-2 border-transparent text-slate-500 shrink-0">Upload Documents</button>
+        <!-- Both Rider (2 NID docs) & Driver (4 docs) see Upload Documents tab -->
+        <button onclick="switchDashTab('docs')" id="dtab-docs" class="px-4 py-2.5 border-b-2 border-transparent text-slate-500 shrink-0">Upload Documents</button>
       </div>
+
       <div id="dpanel-profile" class="space-y-4">
         <div id="dashBody" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm grid sm:grid-cols-2 gap-3"></div>
         <div id="driverWalletCard" class="hidden bg-zoddirDark text-white rounded-2xl p-4 grid grid-cols-3 gap-3 text-center">
@@ -700,32 +701,93 @@
         </div>
         <form onsubmit="saveProfileUpdate(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
           <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold mb-1">Full Name</label><input id="editName" type="text" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" /></div>
-            <div><label class="block text-xs font-semibold mb-1">Email</label><input id="editEmail" type="email" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" /></div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Full Name</label>
+              <input id="editName" type="text" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Email Address (Locked)</label>
+              <div class="flex gap-2">
+                <input id="editEmail" type="email" readonly class="w-full border rounded-xl px-3 py-2 text-sm bg-slate-200 text-slate-600 cursor-not-allowed" />
+                <button type="button" onclick="openChangeEmailModal()" class="shrink-0 bg-zoddirDark text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-black">Change</button>
+              </div>
+            </div>
           </div>
           <div id="profileMsg" class="hidden text-xs font-semibold p-2.5 rounded-xl"></div>
-          <button type="submit" class="bg-black text-white text-xs font-bold px-5 py-2.5 rounded-xl">Save Profile</button>
+          <button type="submit" class="bg-black text-white text-xs font-bold px-5 py-2.5 rounded-xl">Save Name</button>
         </form>
       </div>
+
       <div id="dpanel-activity" class="hidden space-y-3 max-h-80 overflow-y-auto suggestions-scroll">
         <div id="activityContent" class="space-y-2.5 text-sm"></div>
       </div>
+
       <div id="dpanel-docs" class="hidden space-y-4">
+        <div id="docsNoticeBox" class="bg-teal-50 border border-teal-200 rounded-2xl p-3 text-xs text-teal-900"></div>
         <form onsubmit="uploadDriverDocuments(event)" class="space-y-3">
           <div class="grid sm:grid-cols-2 gap-3">
-            <label class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer"><span class="text-xs font-bold block">NID (Front)</span><span id="status-nidFront" class="text-[10px] text-slate-400">Select photo</span><input type="file" accept="image/*" onchange="previewDoc(this,'nidFront')" class="hidden" /><img id="prev-nidFront" class="hidden w-full h-24 object-cover rounded-xl mt-2" /></label>
-            <label class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer"><span class="text-xs font-bold block">NID (Back)</span><span id="status-nidBack" class="text-[10px] text-slate-400">Select photo</span><input type="file" accept="image/*" onchange="previewDoc(this,'nidBack')" class="hidden" /><img id="prev-nidBack" class="hidden w-full h-24 object-cover rounded-xl mt-2" /></label>
-            <label class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer"><span class="text-xs font-bold block">Driving License</span><span id="status-license" class="text-[10px] text-slate-400">Select photo</span><input type="file" accept="image/*" onchange="previewDoc(this,'license')" class="hidden" /><img id="prev-license" class="hidden w-full h-24 object-cover rounded-xl mt-2" /></label>
-            <label class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer"><span class="text-xs font-bold block">Vehicle Paper</span><span id="status-vehicleDoc" class="text-[10px] text-slate-400">Select photo</span><input type="file" accept="image/*" onchange="previewDoc(this,'vehicleDoc')" class="hidden" /><img id="prev-vehicleDoc" class="hidden w-full h-24 object-cover rounded-xl mt-2" /></label>
+            <label class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer">
+              <span class="text-xs font-bold block">NID (Front) *</span>
+              <span id="status-nidFront" class="text-[10px] text-slate-400">Select photo</span>
+              <input type="file" accept="image/*" onchange="previewDoc(this,'nidFront')" class="hidden" />
+              <img id="prev-nidFront" class="hidden w-full h-24 object-cover rounded-xl mt-2" />
+            </label>
+            <label class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer">
+              <span class="text-xs font-bold block">NID (Back) *</span>
+              <span id="status-nidBack" class="text-[10px] text-slate-400">Select photo</span>
+              <input type="file" accept="image/*" onchange="previewDoc(this,'nidBack')" class="hidden" />
+              <img id="prev-nidBack" class="hidden w-full h-24 object-cover rounded-xl mt-2" />
+            </label>
+            <!-- Driver-Only 2 Extra Boxes -->
+            <label id="docBox-license" class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer">
+              <span class="text-xs font-bold block">Driving License *</span>
+              <span id="status-license" class="text-[10px] text-slate-400">Select photo</span>
+              <input type="file" accept="image/*" onchange="previewDoc(this,'license')" class="hidden" />
+              <img id="prev-license" class="hidden w-full h-24 object-cover rounded-xl mt-2" />
+            </label>
+            <label id="docBox-vehicleDoc" class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer">
+              <span class="text-xs font-bold block">Vehicle Paper / Bluebook *</span>
+              <span id="status-vehicleDoc" class="text-[10px] text-slate-400">Select photo</span>
+              <input type="file" accept="image/*" onchange="previewDoc(this,'vehicleDoc')" class="hidden" />
+              <img id="prev-vehicleDoc" class="hidden w-full h-24 object-cover rounded-xl mt-2" />
+            </label>
           </div>
           <div id="docUploadMsg" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
-          <button type="submit" id="docUploadBtn" class="w-full bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black font-bold py-3 rounded-xl text-sm">Submit Driver Documents</button>
+          <button type="submit" id="docUploadBtn" class="w-full bg-gradient-to-r from-zoddirTeal to-zoddirGreen text-black font-bold py-3 rounded-xl text-sm">Submit Documents</button>
         </form>
       </div>
+
       <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
         <a href="delete-account.html" class="flex-1 text-center border text-xs font-semibold py-2.5 rounded-xl">Delete Account</a>
         <button onclick="logoutUser()" class="flex-1 bg-black text-white text-xs font-semibold py-2.5 rounded-xl">Log out</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Separate Verified Email Change Popup Modal -->
+  <div id="changeEmailModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+    <div class="bg-white text-black rounded-3xl max-w-sm w-full p-6 shadow-2xl modal-anim relative">
+      <button onclick="closeChangeEmailModal()" class="absolute right-4 top-4 text-slate-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="flex items-center space-x-2.5 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-zoddirDark text-zoddirTeal flex items-center justify-center"><i class="fa-solid fa-envelope-circle-check"></i></div>
+        <div><h3 class="font-extrabold text-base">Change Account Email</h3><p class="text-[11px] text-slate-500">Password verification required</p></div>
+      </div>
+      <form onsubmit="submitEmailChange(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">Current Email</label>
+          <input id="curEmailShow" type="text" readonly class="w-full border rounded-xl px-3 py-2 text-xs bg-slate-100 text-slate-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">New Email / Gmail Address *</label>
+          <input id="newEmailInput" type="email" required placeholder="newemail@gmail.com" class="w-full border rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Confirm Account Password *</label>
+          <input id="emailConfirmPass" type="password" required placeholder="Enter your Zoddir password" class="w-full border rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div id="changeEmailMsg" class="hidden text-xs font-semibold p-2.5 rounded-xl"></div>
+        <button type="submit" id="changeEmailBtn" class="w-full bg-black text-white font-bold py-2.5 rounded-xl text-xs">Verify & Update Email</button>
+      </form>
     </div>
   </div>
 
@@ -767,136 +829,52 @@
     }
 
     function getVectorArt(t) {
-      if (t === 'moto') {
-        return `<svg viewBox="0 0 220 110" class="w-full h-28">
-          <ellipse cx="110" cy="96" rx="80" ry="6" fill="rgba(0,0,0,0.45)"/>
-          <circle cx="58" cy="74" r="20" fill="#0f172a" stroke="#00D1B2" stroke-width="4"/>
-          <circle cx="164" cy="74" r="20" fill="#0f172a" stroke="#A4EA28" stroke-width="4"/>
-          <path d="M58 74 L95 45 L138 45 L164 74 M110 45 L128 24 L145 24" stroke="#00D1B2" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <rect x="85" y="34" width="54" height="22" rx="8" fill="#111D35" stroke="#A4EA28" stroke-width="2"/>
-          <polygon points="150,36 168,42 152,48" fill="#fef08a"/>
-          ${brandMark(84, 37, 0.72)}
-        </svg>`;
-      }
-      if (t === 'cng') {
-        return `<svg viewBox="0 0 220 110" class="w-full h-28">
-          <ellipse cx="110" cy="96" rx="82" ry="6" fill="rgba(0,0,0,0.45)"/>
-          <path d="M42 78 L42 38 Q42 18 75 18 L145 18 Q170 18 176 48 L182 78 Z" fill="#00A88F"/>
-          <path d="M55 24 L135 24 L145 48 L55 48 Z" fill="#091122" opacity="0.85"/>
-          <rect x="65" y="50" width="76" height="24" rx="5" fill="#091122"/>
-          <circle cx="62" cy="82" r="14" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/>
-          <circle cx="164" cy="82" r="14" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/>
-          <circle cx="182" cy="56" r="5" fill="#fef08a"/>
-          ${brandMark(70, 54, 0.85)}
-        </svg>`;
-      }
-      if (t === 'car' || t === 'premium') {
-        const b = t === 'premium' ? '#1e293b' : '#00D1B2';
-        const tr = t === 'premium' ? '#A4EA28' : '#091122';
-        return `<svg viewBox="0 0 220 110" class="w-full h-28">
-          <ellipse cx="110" cy="96" rx="88" ry="6" fill="rgba(0,0,0,0.45)"/>
-          <path d="M26 74 L34 52 L68 30 L146 30 L182 52 L196 58 L196 74 Z" fill="${b}" stroke="${tr}" stroke-width="2"/>
-          <path d="M72 35 L140 35 L168 52 L54 52 Z" fill="#091122"/>
-          <circle cx="64" cy="78" r="15" fill="#0f172a" stroke="#e2e8f0" stroke-width="3.5"/>
-          <circle cx="162" cy="78" r="15" fill="#0f172a" stroke="#e2e8f0" stroke-width="3.5"/>
-          <rect x="184" y="57" width="12" height="6" rx="2" fill="#fef08a"/>
-          ${brandMark(76, 56, 0.9)}
-        </svg>`;
-      }
-      if (t === 'xl') {
-        return `<svg viewBox="0 0 220 110" class="w-full h-28">
-          <ellipse cx="110" cy="96" rx="90" ry="6" fill="rgba(0,0,0,0.45)"/>
-          <path d="M24 76 L26 32 Q28 22 42 22 L160 22 L188 46 L194 76 Z" fill="#0F172A" stroke="#00D1B2" stroke-width="2.5"/>
-          <rect x="38" y="30" width="38" height="20" rx="3" fill="#38bdf8" opacity="0.55"/>
-          <rect x="84" y="30" width="42" height="20" rx="3" fill="#38bdf8" opacity="0.55"/>
-          <polygon points="134,30 156,30 176,50 134,50" fill="#38bdf8" opacity="0.65"/>
-          <circle cx="62" cy="80" r="15" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/>
-          <circle cx="164" cy="80" r="15" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/>
-          ${brandMark(66, 56, 0.95)}
-        </svg>`;
-      }
-      if (t === 'ambulance') {
-        return `<svg viewBox="0 0 220 110" class="w-full h-28">
-          <ellipse cx="110" cy="96" rx="90" ry="6" fill="rgba(0,0,0,0.45)"/>
-          <rect x="92" y="13" width="24" height="8" rx="3" fill="#ef4444"/>
-          <rect x="116" y="13" width="16" height="8" rx="3" fill="#38bdf8"/>
-          <path d="M22 76 L22 28 Q22 21 30 21 L156 21 L188 45 L194 76 Z" fill="#f8fafc"/>
-          <rect x="22" y="54" width="172" height="8" fill="#ef4444"/>
-          <rect x="36" y="28" width="22" height="22" rx="4" fill="#ef4444"/>
-          <path d="M47 32 v14 M40 39 h14" stroke="#fff" stroke-width="4"/>
-          <polygon points="148,28 158,28 178,46 148,46" fill="#091122"/>
-          <circle cx="60" cy="80" r="15" fill="#0f172a" stroke="#ef4444" stroke-width="3.5"/>
-          <circle cx="164" cy="80" r="15" fill="#0f172a" stroke="#ef4444" stroke-width="3.5"/>
-          <rect x="66" y="30" width="76" height="20" rx="5" fill="#091122"/>
-          ${brandMark(70, 32, 0.92)}
-        </svg>`;
-      }
-      if (t === 'truck') {
-        return `<svg viewBox="0 0 220 110" class="w-full h-28">
-          <ellipse cx="110" cy="96" rx="92" ry="6" fill="rgba(0,0,0,0.45)"/>
-          <rect x="20" y="22" width="122" height="54" rx="5" fill="#0B1222" stroke="#A4EA28" stroke-width="2.5"/>
-          <path d="M146 76 L146 36 L176 36 L194 56 L196 76 Z" fill="#f59e0b"/>
-          <polygon points="154,42 174,42 186,56 154,56" fill="#091122"/>
-          <circle cx="50" cy="80" r="15" fill="#0f172a" stroke="#00D1B2" stroke-width="3.5"/>
-          <circle cx="110" cy="80" r="15" fill="#0f172a" stroke="#00D1B2" stroke-width="3.5"/>
-          <circle cx="172" cy="80" r="15" fill="#0f172a" stroke="#00D1B2" stroke-width="3.5"/>
-          ${brandMark(36, 40, 1.15)}
-        </svg>`;
-      }
-      if (t === 'health') {
-        return `<svg viewBox="0 0 220 110" class="w-full h-28">
-          <rect x="40" y="22" width="140" height="72" rx="14" fill="#091122" stroke="#00D1B2" stroke-width="2.5"/>
-          <path d="M150 32 C150 32 134 50 134 62 A16 16 0 0 0 166 62 C166 50 150 32 150 32 Z" fill="#ef4444"/>
-          <polyline points="50,62 72,62 80,44 90,76 100,54 110,62 126,62" fill="none" stroke="#A4EA28" stroke-width="3" stroke-linecap="round"/>
-          ${brandMark(48, 30, 0.9)}
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 220 110" class="w-full h-28">
-        <ellipse cx="110" cy="96" rx="90" ry="6" fill="rgba(0,0,0,0.45)"/>
-        <rect x="24" y="20" width="170" height="58" rx="10" fill="#00D1B2" stroke="#A4EA28" stroke-width="2"/>
-        <rect x="34" y="28" width="110" height="22" rx="4" fill="#091122"/>
-        <rect x="152" y="28" width="32" height="36" rx="4" fill="#091122"/>
-        <circle cx="58" cy="82" r="14" fill="#0f172a" stroke="#fff" stroke-width="3.5"/>
-        <circle cx="164" cy="82" r="14" fill="#0f172a" stroke="#fff" stroke-width="3.5"/>
-        ${brandMark(38, 56, 0.95)}
-      </svg>`;
+      if (t === 'moto') return `<svg viewBox="0 0 220 110" class="w-full h-28"><ellipse cx="110" cy="96" rx="80" ry="6" fill="rgba(0,0,0,0.45)"/><circle cx="58" cy="74" r="20" fill="#0f172a" stroke="#00D1B2" stroke-width="4"/><circle cx="164" cy="74" r="20" fill="#0f172a" stroke="#A4EA28" stroke-width="4"/><path d="M58 74 L95 45 L138 45 L164 74 M110 45 L128 24 L145 24" stroke="#00D1B2" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="85" y="34" width="54" height="22" rx="8" fill="#111D35" stroke="#A4EA28" stroke-width="2"/>${brandMark(84,37,0.72)}</svg>`;
+      if (t === 'cng') return `<svg viewBox="0 0 220 110" class="w-full h-28"><ellipse cx="110" cy="96" rx="82" ry="6" fill="rgba(0,0,0,0.45)"/><path d="M42 78 L42 38 Q42 18 75 18 L145 18 Q170 18 176 48 L182 78 Z" fill="#00A88F"/><rect x="65" y="50" width="76" height="24" rx="5" fill="#091122"/><circle cx="62" cy="82" r="14" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/><circle cx="164" cy="82" r="14" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/>${brandMark(70,54,0.85)}</svg>`;
+      if (t === 'car' || t === 'premium') return `<svg viewBox="0 0 220 110" class="w-full h-28"><ellipse cx="110" cy="96" rx="88" ry="6" fill="rgba(0,0,0,0.45)"/><path d="M26 74 L34 52 L68 30 L146 30 L182 52 L196 58 L196 74 Z" fill="${t==='premium'?'#1e293b':'#00D1B2'}" stroke="#A4EA28" stroke-width="2"/><path d="M72 35 L140 35 L168 52 L54 52 Z" fill="#091122"/><circle cx="64" cy="78" r="15" fill="#0f172a" stroke="#e2e8f0" stroke-width="3.5"/><circle cx="162" cy="78" r="15" fill="#0f172a" stroke="#e2e8f0" stroke-width="3.5"/>${brandMark(76,56,0.9)}</svg>`;
+      if (t === 'xl') return `<svg viewBox="0 0 220 110" class="w-full h-28"><path d="M24 76 L26 32 Q28 22 42 22 L160 22 L188 46 L194 76 Z" fill="#0F172A" stroke="#00D1B2" stroke-width="2.5"/><circle cx="62" cy="80" r="15" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/><circle cx="164" cy="80" r="15" fill="#0f172a" stroke="#A4EA28" stroke-width="3.5"/>${brandMark(66,56,0.95)}</svg>`;
+      if (t === 'ambulance') return `<svg viewBox="0 0 220 110" class="w-full h-28"><rect x="92" y="13" width="24" height="8" rx="3" fill="#ef4444"/><path d="M22 76 L22 28 Q22 21 30 21 L156 21 L188 45 L194 76 Z" fill="#f8fafc"/><rect x="22" y="54" width="172" height="8" fill="#ef4444"/><circle cx="60" cy="80" r="15" fill="#0f172a" stroke="#ef4444" stroke-width="3.5"/><circle cx="164" cy="80" r="15" fill="#0f172a" stroke="#ef4444" stroke-width="3.5"/><rect x="66" y="30" width="76" height="20" rx="5" fill="#091122"/>${brandMark(70,32,0.92)}</svg>`;
+      if (t === 'truck') return `<svg viewBox="0 0 220 110" class="w-full h-28"><rect x="20" y="22" width="122" height="54" rx="5" fill="#0B1222" stroke="#A4EA28" stroke-width="2.5"/><path d="M146 76 L146 36 L176 36 L194 56 L196 76 Z" fill="#f59e0b"/><circle cx="50" cy="80" r="15" fill="#0f172a" stroke="#00D1B2" stroke-width="3.5"/><circle cx="172" cy="80" r="15" fill="#0f172a" stroke="#00D1B2" stroke-width="3.5"/>${brandMark(36,40,1.15)}</svg>`;
+      if (t === 'health') return `<svg viewBox="0 0 220 110" class="w-full h-28"><rect x="40" y="22" width="140" height="72" rx="14" fill="#091122" stroke="#00D1B2" stroke-width="2.5"/><path d="M150 32 C150 32 134 50 134 62 A16 16 0 0 0 166 62 C166 50 150 32 150 32 Z" fill="#ef4444"/>${brandMark(48,30,0.9)}</svg>`;
+      return `<svg viewBox="0 0 220 110" class="w-full h-28"><rect x="24" y="20" width="170" height="58" rx="10" fill="#00D1B2" stroke="#A4EA28" stroke-width="2"/><circle cx="58" cy="82" r="14" fill="#0f172a" stroke="#fff" stroke-width="3.5"/><circle cx="164" cy="82" r="14" fill="#0f172a" stroke="#fff" stroke-width="3.5"/>${brandMark(38,56,0.95)}</svg>`;
     }
 
+    // REAL IMAGE FILES (moto.png, car.png, etc.) + ZODDIR BRAND BADGE OVERLAY + VECTOR FALLBACK
     const CAROUSEL_DATA = {
       rides: [
-        { art:'moto', tag:'BIKE', title:'Zoddir Moto', desc:'Fast motorbike rides across Dhaka & city traffic with verified helmeted captains.' },
-        { art:'cng', tag:'CNG 3-WHEELER', title:'Zoddir Auto', desc:'Affordable CNG 3-wheeler rides for short & everyday neighborhood trips.' },
-        { art:'car', tag:'AC SEDAN', title:'Zoddir Go', desc:'Comfortable AC sedan cars for office, shopping & family travel.' },
-        { art:'premium', tag:'EXECUTIVE', title:'Zoddir Premium', desc:'Executive luxury sedans with top-rated captains for VIP journeys.' },
-        { art:'xl', tag:'NOAH / HIACE', title:'Zoddir XL', desc:'Spacious Microbus, Noah & HiAce vans for group trips & airport rides.' },
-        { art:'car', tag:'INTERCITY', title:'Intercity On-Demand', desc:'Book safe point-to-point inter-district rides anytime.' }
+        { img:'moto.png', art:'moto', tag:'BIKE', title:'Zoddir Moto', desc:'Fast motorbike rides across Dhaka & city traffic with verified helmeted captains.' },
+        { img:'cng.png', art:'cng', tag:'CNG 3-WHEELER', title:'Zoddir Auto', desc:'Affordable CNG 3-wheeler rides for short & everyday neighborhood trips.' },
+        { img:'car.png', art:'car', tag:'AC SEDAN', title:'Zoddir Go', desc:'Comfortable AC sedan cars for office, shopping & family travel.' },
+        { img:'car.png', art:'premium', tag:'EXECUTIVE', title:'Zoddir Premium', desc:'Executive luxury sedans with top-rated captains for VIP journeys.' },
+        { img:'xl.png', art:'xl', tag:'NOAH / HIACE', title:'Zoddir XL', desc:'Spacious Microbus, Noah & HiAce vans for group trips & airport rides.' },
+        { img:'car.png', art:'car', tag:'INTERCITY', title:'Intercity On-Demand', desc:'Book safe point-to-point inter-district rides anytime.' }
       ],
       ambulance: [
-        { art:'ambulance', tag:'24/7 PRIORITY', title:'Basic / Non-AC Ambulance', desc:'Fast non-AC emergency transport with standard stretcher support.' },
-        { art:'ambulance', tag:'OXYGEN READY', title:'AC Ambulance', desc:'Cool AC cabin equipped with Oxygen cylinder & emergency stretcher.' },
-        { art:'ambulance', tag:'LIFE SUPPORT', title:'ICU Ambulance', desc:'Mobile critical care with Ventilator, Cardiac Monitor & Life Support.' },
-        { art:'ambulance', tag:'INFANT / CARDIAC', title:'NICU / CCU Care Van', desc:'Specialized Infant (NICU) & Cardiac Care (CCU) transfer ambulance.' },
-        { art:'ambulance', tag:'FREEZER VAN', title:'Mortuary / Freezing Van', desc:'Hygienic deep-freezer van for dignified inter-district transfer.' },
-        { art:'ambulance', tag:'ADD-ON MEDICS', title:'VIP Transfer & Add-Ons', desc:'Hospital gate linking + Doctor, Paramedic Nurse, Extra Oxygen & Wheelchair.' }
+        { img:'ambulance.png', art:'ambulance', tag:'24/7 PRIORITY', title:'Basic / Non-AC Ambulance', desc:'Fast non-AC emergency transport with standard stretcher support.' },
+        { img:'ambulance.png', art:'ambulance', tag:'OXYGEN READY', title:'AC Ambulance', desc:'Cool AC cabin equipped with Oxygen cylinder & emergency stretcher.' },
+        { img:'ambulance.png', art:'ambulance', tag:'LIFE SUPPORT', title:'ICU Ambulance', desc:'Mobile critical care with Ventilator, Cardiac Monitor & Life Support.' },
+        { img:'ambulance.png', art:'ambulance', tag:'INFANT / CARDIAC', title:'NICU / CCU Care Van', desc:'Specialized Infant (NICU) & Cardiac Care (CCU) transfer ambulance.' },
+        { img:'ambulance.png', art:'ambulance', tag:'FREEZER VAN', title:'Mortuary / Freezing Van', desc:'Hygienic deep-freezer van for dignified inter-district transfer.' },
+        { img:'ambulance.png', art:'ambulance', tag:'ADD-ON MEDICS', title:'VIP Transfer & Add-Ons', desc:'Hospital gate linking + Doctor, Paramedic Nurse, Extra Oxygen & Wheelchair.' }
       ],
       truck: [
-        { art:'truck', tag:'SIZE 1–2', title:'Mini Pickup 7ft (1T)', desc:'Available in Open & Covered variants for house & shop shifting.' },
-        { art:'truck', tag:'SIZE 3', title:'Medium Pickup 9–12ft (2T)', desc:'Open 2-Ton pickup ideal for furniture & retail supplies.' },
-        { art:'truck', tag:'SIZE 4–5', title:'Covered Van (5T & 10T)', desc:'Weather-proof 12–16ft (5T) & 16–23ft (10T) closed cargo vans.' },
-        { art:'truck', tag:'SIZE 6–7', title:'Open Truck (5T & 15T)', desc:'Heavy 14–16ft (5T) & 18–23ft (15T) steel & bulk industrial trucks.' },
-        { art:'truck', tag:'SIZE 8–9', title:'Freezer & Dump/Drum Truck', desc:'Cold-chain Freezer Van & construction Dump/Drum Trucks.' },
-        { art:'truck', tag:'LABOR + RENT', title:'Porter & Daily/Monthly Rent', desc:'Ground vs Staircase labor calculator + Dhaka 10PM–6AM compliant.' }
+        { img:'truck.png', art:'truck', tag:'SIZE 1–2', title:'Mini Pickup 7ft (1T)', desc:'Available in Open & Covered variants for house & shop shifting.' },
+        { img:'truck.png', art:'truck', tag:'SIZE 3', title:'Medium Pickup 9–12ft (2T)', desc:'Open 2-Ton pickup ideal for furniture & retail supplies.' },
+        { img:'truck.png', art:'truck', tag:'SIZE 4–5', title:'Covered Van (5T & 10T)', desc:'Weather-proof 12–16ft (5T) & 16–23ft (10T) closed cargo vans.' },
+        { img:'truck.png', art:'truck', tag:'SIZE 6–7', title:'Open Truck (5T & 15T)', desc:'Heavy 14–16ft (5T) & 18–23ft (15T) steel & bulk industrial trucks.' },
+        { img:'truck.png', art:'truck', tag:'SIZE 8–9', title:'Freezer & Dump/Drum Truck', desc:'Cold-chain Freezer Van & construction Dump/Drum Trucks.' },
+        { img:'truck.png', art:'truck', tag:'LABOR + RENT', title:'Porter & Daily/Monthly Rent', desc:'Ground vs Staircase labor calculator + Dhaka 10PM–6AM compliant.' }
       ],
       health: [
-        { art:'health', tag:'4 PORTALS', title:'Hospital, Caregiver, NGO & Foundation', desc:'Four dedicated organization portals unified on one healthcare grid.' },
-        { art:'health', tag:'LIVE TRACKER', title:'Live ICU, CCU & General Beds', desc:'Check real-time hospital bed occupancy before dispatching emergencies.' },
-        { art:'health', tag:'DISCOUNTED', title:'Diagnostics & Operation Packages', desc:'Book lab tests & surgical operation packages with platform discounts.' },
-        { art:'health', tag:'100% FREE', title:'Public Blood Donor Directory', desc:'Find voluntary blood donors with our 1–200 km radius filter—100% free.' }
+        { img:'health.png', art:'health', tag:'4 PORTALS', title:'Hospital, Caregiver, NGO & Foundation', desc:'Four dedicated organization portals unified on one healthcare grid.' },
+        { img:'health.png', art:'health', tag:'LIVE TRACKER', title:'Live ICU, CCU & General Beds', desc:'Check real-time hospital bed occupancy before dispatching emergencies.' },
+        { img:'health.png', art:'health', tag:'DISCOUNTED', title:'Diagnostics & Operation Packages', desc:'Book lab tests & surgical operation packages with platform discounts.' },
+        { img:'health.png', art:'health', tag:'100% FREE', title:'Public Blood Donor Directory', desc:'Find voluntary blood donors with our 1–200 km radius filter—100% free.' }
       ],
       bus: [
-        { art:'bus', tag:'CITY TRANSIT', title:'Tap-In & Tap-Out Bus QR', desc:'Scan QR on city buses for exact GPS distance-based cashless fares.' },
-        { art:'bus', tag:'4-DIGIT PIN', title:'Zoddir Wallet (bKash/Nagad)', desc:'PIN-protected wallet supporting bKash, Nagad, Rocket & BanglaQR.' },
-        { art:'bus', tag:'PROTECTION', title:'Grace Exit & 2-Hr Auto-Settle', desc:'Free Exit Grace Distance + 2-hour max-route auto-settle protection.' }
+        { img:'bus.png', art:'bus', tag:'CITY TRANSIT', title:'Tap-In & Tap-Out Bus QR', desc:'Scan QR on city buses for exact GPS distance-based cashless fares.' },
+        { img:'bus.png', art:'bus', tag:'4-DIGIT PIN', title:'Zoddir Wallet (bKash/Nagad)', desc:'PIN-protected wallet supporting bKash, Nagad, Rocket & BanglaQR.' },
+        { img:'bus.png', art:'bus', tag:'PROTECTION', title:'Grace Exit & 2-Hr Auto-Settle', desc:'Free Exit Grace Distance + 2-hour max-route auto-settle protection.' }
       ]
     };
 
@@ -911,7 +889,15 @@
       track.innerHTML = CAROUSEL_DATA[tab].map(it => `
         <div class="snap-start shrink-0 w-[82vw] sm:w-[300px] bg-zoddirCard card-3d border border-white/10 rounded-3xl p-5 flex flex-col justify-between min-w-0 overflow-hidden">
           <div>
-            <div class="bg-[#070E1C] border border-white/5 rounded-2xl p-2 mb-4">${getVectorArt(it.art)}</div>
+            <div class="relative bg-gradient-to-br from-[#0B162C] via-[#132240] to-[#060C18] border border-white/10 rounded-2xl p-3 mb-4 overflow-hidden">
+              <img src="${it.img}" alt="${it.title}" class="w-full h-28 object-contain mx-auto drop-shadow-xl relative z-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div style="display:none">${getVectorArt(it.art)}</div>
+              <div class="absolute bottom-2 left-2 z-20 flex items-center space-x-1.5 bg-[#091122]/90 border border-zoddirTeal/60 px-2 py-0.5 rounded-lg shadow">
+                <img src="rider-logo.png" class="w-3.5 h-3.5 rounded" alt="Z" />
+                <span class="text-[9px] font-black tracking-wider text-white">ZODDIR</span>
+              </div>
+              <div class="absolute top-2 right-2 z-20 text-[9px] font-extrabold tracking-widest text-zoddirGreen/80">ZODDIR</div>
+            </div>
             <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-zoddirTeal bg-zoddirTeal/10 px-2.5 py-0.5 rounded-full mb-2">${it.tag}</span>
             <h3 class="font-bold text-lg text-white break-words">${it.title}</h3>
             <p class="text-xs text-slate-300 mt-1.5 leading-relaxed break-words">${it.desc}</p>
@@ -920,39 +906,34 @@
         </div>
       `).join('');
     }
-    function slideCards(dir) {
-      document.getElementById('serviceSlider').scrollBy({ left: dir * 315, behavior: 'smooth' });
-    }
+    function slideCards(dir) { document.getElementById('serviceSlider').scrollBy({ left: dir * 315, behavior: 'smooth' }); }
     renderCarousel('rides');
 
-    function toggleFaq(btn) {
-      btn.nextElementSibling.classList.toggle('hidden');
-      btn.querySelector('.fa-chevron-down').classList.toggle('rotate-180');
-    }
+    function toggleFaq(btn) { btn.nextElementSibling.classList.toggle('hidden'); btn.querySelector('.fa-chevron-down').classList.toggle('rotate-180'); }
 
     const API = ZODDIR_CONFIG.API;
     let socket = null, pendingGoogleUser = null;
     fetch(API).catch(() => {});
 
+    function getGoogleMap() { try { return JSON.parse(localStorage.getItem('zoddir_google_map') || '{}'); } catch { return {}; } }
+    function saveGoogleMap(email, phone, role) {
+      if (!email) return;
+      const m = getGoogleMap();
+      m[email.toLowerCase()] = { phone, role };
+      localStorage.setItem('zoddir_google_map', JSON.stringify(m));
+    }
+
     window.addEventListener('load', () => {
       if (ZODDIR_CONFIG.googleClientId && window.google?.accounts?.id) {
-        google.accounts.id.initialize({
-          client_id: ZODDIR_CONFIG.googleClientId,
-          callback: handleGoogleCredential
-        });
-        google.accounts.id.renderButton(
-          document.getElementById('g_id_signin_btn'),
-          { theme: 'outline', size: 'large', width: 320 }
-        );
+        google.accounts.id.initialize({ client_id: ZODDIR_CONFIG.googleClientId, callback: handleGoogleCredential });
+        google.accounts.id.renderButton(document.getElementById('g_id_signin_btn'), { theme: 'outline', size: 'large', width: 320 });
         document.getElementById('customGoogleBtn').classList.add('hidden');
       }
     });
-
     function triggerGoogleSignIn() {
-      if (!ZODDIR_CONFIG.googleClientId) { alert('Google Client ID missing.'); return; }
+      if (!ZODDIR_CONFIG.googleClientId) return alert('Google Client ID missing.');
       if (window.google?.accounts?.id) google.accounts.id.prompt();
     }
-
     function parseJwt(t) {
       const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
       return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
@@ -961,22 +942,43 @@
     async function handleGoogleCredential(resp) {
       const g = parseJwt(resp.credential);
       pendingGoogleUser = { google_id: g.sub, name: g.name, email: g.email, avatar: g.picture };
-      if (authMode === 'login') {
-        try {
-          const res = await fetch(`${API}/api/auth/google`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ idToken: resp.credential, email: g.email, name: g.name, google_id: g.sub, role: authRole })
-          });
-          const d = await res.json();
-          if (res.ok && d.token && d.user) {
-            localStorage.setItem('zoddir_user', JSON.stringify(d.user));
-            localStorage.setItem('zoddir_token', d.token);
-            closeAuthModal(); renderUserHeader(d.user); initSocket(d.user); openDashboardModal();
-            return;
-          }
-        } catch {}
+      const errBox = document.getElementById('authErrorBox');
+      errBox.classList.add('hidden');
+
+      // ১. প্রথমে Render backend-এ /api/auth/google দিয়ে সরাসরি লগইন চেষ্টা করবে
+      try {
+        const res = await fetch(`${API}/api/auth/google`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: resp.credential, email: g.email, name: g.name, google_id: g.sub, role: authRole })
+        });
+        const d = await res.json();
+        if (res.ok && d.token && d.user) {
+          saveGoogleMap(d.user.email, d.user.phone, d.user.role);
+          localStorage.setItem('zoddir_user', JSON.stringify(d.user));
+          localStorage.setItem('zoddir_token', d.token);
+          closeAuthModal(); renderUserHeader(d.user); initSocket(d.user); openDashboardModal();
+          return;
+        }
+      } catch {}
+
+      // ২. যদি আগের এই Gmail থেকে লগইন করা থাকে (অথবা Log in ট্যাব থেকে ক্লিক করে), তবে Sign-up না খুলে Login-এ রাখবে
+      const known = getGoogleMap()[String(g.email || '').toLowerCase()];
+      if (known || authMode === 'login') {
+        authMode = 'login';
+        if (known?.role) authRole = known.role;
+        updateAuthUI();
+        document.getElementById('gAvatar').src = g.picture || 'rider-logo.png';
+        document.getElementById('gNamePreview').innerText = g.name || 'Google User';
+        document.getElementById('gEmailPreview').innerText = g.email || '';
+        document.getElementById('gBannerHint').innerText = known ? 'Account found! Enter your Zoddir password to log in.' : 'Already registered? Enter phone & password to log in (or tap Create account below).';
+        document.getElementById('googleLinkedBanner').classList.remove('hidden');
+        if (known?.phone) document.getElementById('authPhone').value = known.phone.replace(/^\+880/, '');
+        document.getElementById('authPassword').focus();
+        return;
       }
+
+      // ৩. একদম নতুন ইউজার হলে Sign-up Details দেখাবে
       authMode = 'signup';
       updateAuthUI();
       document.getElementById('authName').value = g.name || '';
@@ -984,199 +986,46 @@
       document.getElementById('gAvatar').src = g.picture || 'rider-logo.png';
       document.getElementById('gNamePreview').innerText = g.name || 'Google User';
       document.getElementById('gEmailPreview').innerText = g.email || '';
+      document.getElementById('gBannerHint').innerText = 'Complete remaining sign-up details below';
       document.getElementById('googleLinkedBanner').classList.remove('hidden');
       document.getElementById('authPhone').focus();
     }
 
-    // LIVE 3D ROAD CANVAS
+    // BRIGHT 3D LIVE ROAD CANVAS
     (function initLiveRoadCanvas() {
-      const canvas = document.getElementById('liveRoadCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w, h, horizonY;
-
-      function resize() {
-        w = canvas.width = canvas.offsetWidth;
-        h = canvas.height = canvas.offsetHeight;
-        horizonY = w < 768 ? h * 0.24 : h * 0.34;
-      }
-      window.addEventListener('resize', resize);
-      resize();
-
-      const buildings = Array.from({ length: 22 }, (_, i) => ({
-        x: (i / 22) * 1.05, w: 0.045 + (i % 3) * 0.015, h: 50 + ((i * 41) % 100), lit: i % 2 === 0
-      }));
-      const vehicles = [
-        { type: 'car', lane: 0.36, z: 0.12, speed: 0.0036, color: '#00D1B2' },
-        { type: 'bike', lane: 0.70, z: 0.42, speed: 0.0052, color: '#A4EA28' },
-        { type: 'car', lane: -0.36, z: 0.68, speed: -0.0040, color: '#f8fafc' },
-        { type: 'car', lane: 0.28, z: 0.86, speed: 0.0032, color: '#38bdf8' },
-        { type: 'bike', lane: -0.68, z: 0.28, speed: -0.0048, color: '#00D1B2' }
-      ];
-      const humans = [
-        { side: -1, z: 0.22, speed: 0.0014, phase: 0, color: '#00D1B2' },
-        { side: 1, z: 0.55, speed: -0.0013, phase: 2, color: '#A4EA28' },
-        { side: 1, z: 0.85, speed: 0.0011, phase: 4, color: '#ffffff' }
-      ];
+      const canvas = document.getElementById('liveRoadCanvas'); if (!canvas) return;
+      const ctx = canvas.getContext('2d'); let w, h, horizonY;
+      function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; horizonY = w < 768 ? h * 0.24 : h * 0.34; }
+      window.addEventListener('resize', resize); resize();
+      const buildings = Array.from({ length: 22 }, (_, i) => ({ x: (i / 22) * 1.05, w: 0.045 + (i % 3) * 0.015, h: 50 + ((i * 41) % 100), lit: i % 2 === 0 }));
+      const vehicles = [{ type:'car', lane:.36, z:.12, speed:.0036, color:'#00D1B2' }, { type:'bike', lane:.70, z:.42, speed:.0052, color:'#A4EA28' }, { type:'car', lane:-.36, z:.68, speed:-.0040, color:'#f8fafc' }, { type:'car', lane:.28, z:.86, speed:.0032, color:'#38bdf8' }, { type:'bike', lane:-.68, z:.28, speed:-.0048, color:'#00D1B2' }];
+      const humans = [{ side:-1, z:.22, speed:.0014, phase:0, color:'#00D1B2' }, { side:1, z:.55, speed:-.0013, phase:2, color:'#A4EA28' }, { side:1, z:.85, speed:.0011, phase:4, color:'#ffffff' }];
       let dashOffset = 0;
-
-      function project(laneOffset, z) {
-        const minScale = w < 768 ? 0.35 : 0.25;
-        const scale = minScale + z * 1.65;
-        const y = horizonY + z * (h - horizonY);
-        const rc = w < 768 ? w * 0.50 : w * 0.56;
-        const rh = (w < 768 ? w * 0.62 : w * 0.48) * scale;
-        return { x: rc + laneOffset * rh, y, scale };
-      }
-
+      function project(l, z) { const ms = w < 768 ? 0.35 : 0.25, s = ms + z * 1.65, y = horizonY + z * (h - horizonY), rc = w < 768 ? w * 0.5 : w * 0.56, rh = (w < 768 ? w * 0.62 : w * 0.48) * s; return { x: rc + l * rh, y, scale: s }; }
       function draw() {
-        const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
-        sky.addColorStop(0, '#071124');
-        sky.addColorStop(1, '#12294A');
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, w, horizonY);
-
-        buildings.forEach((b, idx) => {
-          const bx = b.x * w, bw = b.w * w, by = horizonY - b.h;
-          ctx.fillStyle = '#0B172E';
-          ctx.fillRect(bx, by, bw, b.h);
-          if (b.lit) {
-            ctx.fillStyle = idx % 3 === 0 ? 'rgba(0, 209, 178, 0.48)' : 'rgba(164, 234, 40, 0.38)';
-            for (let wy = by + 8; wy < horizonY - 8; wy += 12) {
-              ctx.fillRect(bx + 4, wy, bw * 0.3, 5);
-              ctx.fillRect(bx + bw * 0.55, wy, bw * 0.3, 5);
-            }
-          }
-        });
-
-        const glow = ctx.createRadialGradient(w * 0.5, horizonY, 10, w * 0.5, horizonY, w * 0.6);
-        glow.addColorStop(0, 'rgba(0, 209, 178, 0.32)');
-        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, horizonY - 90, w, 160);
-
-        ctx.fillStyle = '#090F1D';
-        ctx.fillRect(0, horizonY, w, h - horizonY);
-
+        const sky = ctx.createLinearGradient(0,0,0,horizonY); sky.addColorStop(0,'#071124'); sky.addColorStop(1,'#12294A'); ctx.fillStyle = sky; ctx.fillRect(0,0,w,horizonY);
+        buildings.forEach((b, i) => { const bx=b.x*w, bw=b.w*w, by=horizonY-b.h; ctx.fillStyle='#0B172E'; ctx.fillRect(bx,by,bw,b.h); if(b.lit){ ctx.fillStyle=i%3===0?'rgba(0,209,178,.48)':'rgba(164,234,40,.38)'; for(let wy=by+8; wy<horizonY-8; wy+=12){ ctx.fillRect(bx+4,wy,bw*.3,5); ctx.fillRect(bx+bw*.55,wy,bw*.3,5); } } });
+        ctx.fillStyle = '#090F1D'; ctx.fillRect(0, horizonY, w, h - horizonY);
         const rc = w < 768 ? w * 0.50 : w * 0.56;
-        ctx.beginPath();
-        ctx.moveTo(rc - w * 0.14, horizonY);
-        ctx.lineTo(rc + w * 0.14, horizonY);
-        ctx.lineTo(rc + w * 0.95, h);
-        ctx.lineTo(rc - w * 0.95, h);
-        ctx.closePath();
-        const roadGrad = ctx.createLinearGradient(0, horizonY, 0, h);
-        roadGrad.addColorStop(0, '#1B2840');
-        roadGrad.addColorStop(1, '#0F172A');
-        ctx.fillStyle = roadGrad;
-        ctx.fill();
-
-        ctx.strokeStyle = 'rgba(0, 209, 178, 0.55)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(rc - w * 0.14, horizonY);
-        ctx.lineTo(rc - w * 0.95, h);
-        ctx.moveTo(rc + w * 0.14, horizonY);
-        ctx.lineTo(rc + w * 0.95, h);
-        ctx.stroke();
-
+        ctx.beginPath(); ctx.moveTo(rc-w*.14,horizonY); ctx.lineTo(rc+w*.14,horizonY); ctx.lineTo(rc+w*.95,h); ctx.lineTo(rc-w*.95,h); ctx.closePath();
+        ctx.fillStyle = '#162238'; ctx.fill();
+        ctx.strokeStyle = 'rgba(0,209,178,.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(rc-w*.14,horizonY); ctx.lineTo(rc-w*.95,h); ctx.moveTo(rc+w*.14,horizonY); ctx.lineTo(rc+w*.95,h); ctx.stroke();
         dashOffset = (dashOffset + 0.014) % 0.14;
-        for (let z = dashOffset; z < 1; z += 0.14) {
-          const p1 = project(0, z), p2 = project(0, Math.min(1, z + 0.07));
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-          ctx.lineWidth = Math.max(2, p1.scale * 4);
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-
-        vehicles.sort((a, b) => a.z - b.z).forEach(v => {
-          v.z += v.speed;
-          if (v.z > 1.05) v.z = 0.04;
-          if (v.z < 0.03) v.z = 1.02;
-          const p = project(v.lane, v.z), s = p.scale;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          if (v.type === 'car') {
-            const cw = 54 * s, ch = 26 * s;
-            if (v.speed < 0) {
-              const beam = ctx.createLinearGradient(0, 0, 0, 45 * s);
-              beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
-              beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
-              ctx.fillStyle = beam;
-              ctx.beginPath();
-              ctx.moveTo(-cw * 0.45, 0);
-              ctx.lineTo(cw * 0.45, 0);
-              ctx.lineTo(cw * 0.9, 45 * s);
-              ctx.lineTo(-cw * 0.9, 45 * s);
-              ctx.fill();
-            }
-            ctx.fillStyle = 'rgba(0,0,0,0.65)';
-            ctx.beginPath();
-            ctx.ellipse(0, 2 * s, cw * 0.6, 5 * s, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = v.color;
-            ctx.beginPath();
-            ctx.roundRect(-cw / 2, -ch, cw, ch * 0.75, 6 * s);
-            ctx.fill();
-            ctx.fillStyle = '#1e293b';
-            ctx.beginPath();
-            ctx.roundRect(-cw * 0.35, -ch * 1.48, cw * 0.70, ch * 0.55, 5 * s);
-            ctx.fill();
-            ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
-            ctx.fillRect(-cw * 0.42, -ch * 0.65, cw * 0.18, 4.5 * s);
-            ctx.fillRect(cw * 0.24, -ch * 0.65, cw * 0.18, 4.5 * s);
-          } else {
-            const bw = 22 * s, bh = 32 * s;
-            ctx.fillStyle = 'rgba(0,0,0,0.6)';
-            ctx.beginPath();
-            ctx.ellipse(0, 2 * s, bw * 0.55, 4 * s, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(-3.5 * s, -14 * s, 7 * s, 14 * s);
-            ctx.fillStyle = v.color;
-            ctx.beginPath();
-            ctx.roundRect(-bw * 0.45, -bh * 0.75, bw * 0.9, bh * 0.45, 4 * s);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(0, -bh * 0.92, 6 * s, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = v.speed > 0 ? '#ff3b3b' : '#fef08a';
-            ctx.beginPath();
-            ctx.arc(0, -9 * s, 3 * s, 0, Math.PI * 2);
-            ctx.fill();
-          }
+        for (let z = dashOffset; z < 1; z += 0.14) { const p1 = project(0, z), p2 = project(0, Math.min(1, z + 0.07)); ctx.strokeStyle = 'rgba(255,255,255,.72)'; ctx.lineWidth = Math.max(2, p1.scale * 4); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
+        vehicles.sort((a,b) => a.z - b.z).forEach(v => {
+          v.z += v.speed; if (v.z > 1.05) v.z = .04; if (v.z < .03) v.z = 1.02;
+          const p = project(v.lane, v.z), s = p.scale; ctx.save(); ctx.translate(p.x, p.y);
+          if (v.type === 'car') { const cw=54*s, ch=26*s; ctx.fillStyle=v.color; ctx.beginPath(); ctx.roundRect(-cw/2,-ch,cw,ch*.75,6*s); ctx.fill(); ctx.fillStyle='#1e293b'; ctx.beginPath(); ctx.roundRect(-cw*.35,-ch*1.48,cw*.7,ch*.55,5*s); ctx.fill(); ctx.fillStyle=v.speed>0?'#ff3b3b':'#fef08a'; ctx.fillRect(-cw*.42,-ch*.65,cw*.18,4.5*s); ctx.fillRect(cw*.24,-ch*.65,cw*.18,4.5*s); }
+          else { const bw=22*s, bh=32*s; ctx.fillStyle=v.color; ctx.beginPath(); ctx.roundRect(-bw*.45,-bh*.75,bw*.9,bh*.45,4*s); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,-bh*.92,6*s,0,Math.PI*2); ctx.fill(); }
           ctx.restore();
         });
-
         humans.forEach(hm => {
-          hm.z += hm.speed;
-          hm.phase += 0.15;
-          if (hm.z > 1.02) hm.z = 0.08;
-          if (hm.z < 0.06) hm.z = 1.0;
-          const p = project(hm.side * 0.94, hm.z), s = p.scale * 1.1, stride = Math.sin(hm.phase) * 5 * s;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.strokeStyle = '#e2e8f0';
-          ctx.lineWidth = Math.max(2, 3 * s);
-          ctx.beginPath();
-          ctx.moveTo(-2 * s, -12 * s);
-          ctx.lineTo(-2 * s + stride, 0);
-          ctx.moveTo(2 * s, -12 * s);
-          ctx.lineTo(2 * s - stride, 0);
-          ctx.stroke();
-          ctx.fillStyle = hm.color;
-          ctx.fillRect(-4.5 * s, -24 * s, 9 * s, 13 * s);
-          ctx.fillStyle = '#fde68a';
-          ctx.beginPath();
-          ctx.arc(0, -28 * s, 4 * s, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          hm.z += hm.speed; hm.phase += 0.15; if (hm.z > 1.02) hm.z = .08; if (hm.z < .06) hm.z = 1.0;
+          const p = project(hm.side * .94, hm.z), s = p.scale * 1.1, stride = Math.sin(hm.phase) * 5 * s;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = Math.max(2, 3*s);
+          ctx.beginPath(); ctx.moveTo(-2*s,-12*s); ctx.lineTo(-2*s+stride,0); ctx.moveTo(2*s,-12*s); ctx.lineTo(2*s-stride,0); ctx.stroke();
+          ctx.fillStyle = hm.color; ctx.fillRect(-4.5*s,-24*s,9*s,13*s); ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.arc(0,-28*s,4*s,0,Math.PI*2); ctx.fill(); ctx.restore();
         });
-
         requestAnimationFrame(draw);
       }
       draw();
@@ -1186,15 +1035,8 @@
       if (!user || typeof io === 'undefined') return;
       if (socket) socket.disconnect();
       socket = io(API, { transports: ['websocket', 'polling'] });
-      socket.on('connect', () => {
-        socket.emit('join_room', { role: user.role, userId: user.id });
-        document.getElementById('socketDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block';
-        document.getElementById('socketStatusText').innerText = `Live Connected (${user.role} #${user.id})`;
-      });
-      socket.on('disconnect', () => {
-        document.getElementById('socketDot').className = 'w-2.5 h-2.5 rounded-full bg-red-500 inline-block';
-        document.getElementById('socketStatusText').innerText = 'Disconnected';
-      });
+      socket.on('connect', () => { socket.emit('join_room', { role: user.role, userId: user.id }); document.getElementById('socketDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block'; document.getElementById('socketStatusText').innerText = `Live Connected (${user.role} #${user.id})`; });
+      socket.on('disconnect', () => { document.getElementById('socketDot').className = 'w-2.5 h-2.5 rounded-full bg-red-500 inline-block'; document.getElementById('socketStatusText').innerText = 'Disconnected'; });
     }
 
     const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
@@ -1202,344 +1044,232 @@
     menuBtn.addEventListener('click', toggleMenu);
 
     let activeRideTab = 'ride';
-    function setRideTab(tab) {
-      activeRideTab = tab;
-      ['ride', 'ambulance', 'truck'].forEach(t => {
-        document.getElementById('pill-' + t).className = t === tab
-          ? 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg transition'
-          : 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold glass-panel text-slate-200 hover:text-white transition';
-      });
-    }
+    function setRideTab(tab) { activeRideTab = tab; ['ride','ambulance','truck'].forEach(t => document.getElementById('pill-'+t).className = t === tab ? 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold bg-zoddirTeal text-black shadow-lg' : 'flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold glass-panel text-slate-200'); }
 
     let activeCity = { label: 'Dhaka, BD', short: 'Dhaka', lat: 23.8103, lon: 90.4125 };
     function openCityModal() { document.getElementById('pickupDropdown').classList.add('hidden'); document.getElementById('cityModal').classList.remove('hidden'); }
     function closeCityModal() { document.getElementById('cityModal').classList.add('hidden'); }
-    function setCity(l, s, lat, lon) {
-      activeCity = { label: l, short: s, lat, lon };
-      document.getElementById('currentCityLabel').innerText = l;
-      document.getElementById('footerCityLabel').innerText = `${s}, Bangladesh`;
-      closeCityModal();
-    }
+    function setCity(l, s, lat, lon) { activeCity = { label: l, short: s, lat, lon }; document.getElementById('currentCityLabel').innerText = l; document.getElementById('footerCityLabel').innerText = `${s}, Bangladesh`; closeCityModal(); }
 
     let selectedCoords = { pickup: null, dropoff: null }, searchTimers = { pickup: null, dropoff: null };
-    const pickupInput = document.getElementById('pickupInput'), dropoffInput = document.getElementById('dropoffInput');
-    const pickupDropdown = document.getElementById('pickupDropdown'), dropoffDropdown = document.getElementById('dropoffDropdown');
-
+    const pickupInput = document.getElementById('pickupInput'), dropoffInput = document.getElementById('dropoffInput'), pickupDropdown = document.getElementById('pickupDropdown'), dropoffDropdown = document.getElementById('dropoffDropdown');
     pickupInput.addEventListener('focus', () => { pickupDropdown.classList.remove('hidden'); dropoffDropdown.classList.add('hidden'); });
     dropoffInput.addEventListener('focus', () => { pickupDropdown.classList.add('hidden'); if (dropoffInput.value.trim().length >= 2) dropoffDropdown.classList.remove('hidden'); });
-    document.addEventListener('click', e => {
-      if (!e.target.closest('#pickupInput') && !e.target.closest('#pickupDropdown')) pickupDropdown.classList.add('hidden');
-      if (!e.target.closest('#dropoffInput') && !e.target.closest('#dropoffDropdown')) dropoffDropdown.classList.add('hidden');
-    });
-    pickupInput.addEventListener('input', () => handleAddressInput('pickup'));
-    dropoffInput.addEventListener('input', () => handleAddressInput('dropoff'));
+    document.addEventListener('click', e => { if (!e.target.closest('#pickupInput') && !e.target.closest('#pickupDropdown')) pickupDropdown.classList.add('hidden'); if (!e.target.closest('#dropoffInput') && !e.target.closest('#dropoffDropdown')) dropoffDropdown.classList.add('hidden'); });
+    pickupInput.addEventListener('input', () => handleAddressInput('pickup')); dropoffInput.addEventListener('input', () => handleAddressInput('dropoff'));
 
     function handleAddressInput(type) {
-      const input = type === 'pickup' ? pickupInput : dropoffInput;
-      const clearBtn = document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn');
-      const navBtn = document.getElementById('pickupNavBtn');
-      const query = input.value.trim();
-
-      if (query.length > 0) { clearBtn.classList.remove('hidden'); if (type === 'pickup') navBtn.classList.add('hidden'); }
-      else { clearBtn.classList.add('hidden'); if (type === 'pickup') navBtn.classList.remove('hidden'); selectedCoords[type] = null; }
+      const input = type === 'pickup' ? pickupInput : dropoffInput, clearBtn = document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn'), navBtn = document.getElementById('pickupNavBtn'), query = input.value.trim();
+      if (query.length > 0) { clearBtn.classList.remove('hidden'); if (type === 'pickup') navBtn.classList.add('hidden'); } else { clearBtn.classList.add('hidden'); if (type === 'pickup') navBtn.classList.remove('hidden'); selectedCoords[type] = null; }
       if (type === 'pickup') document.getElementById('pickupQuickOptions').style.display = query.length > 0 ? 'none' : 'block';
-
       clearTimeout(searchTimers[type]);
       if (query.length < 2) { document.getElementById(type + 'Results').innerHTML = ''; if (type === 'dropoff') dropoffDropdown.classList.add('hidden'); return; }
       searchTimers[type] = setTimeout(() => fetchLiveAddresses(type, query), 300);
     }
 
     async function fetchLiveAddresses(type, query) {
-      const resultsEl = document.getElementById(type + 'Results'), dropdown = type === 'pickup' ? pickupDropdown : dropoffDropdown;
-      dropdown.classList.remove('hidden');
-      resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Searching "${query}"...</div>`;
+      const resultsEl = document.getElementById(type + 'Results'), dropdown = type === 'pickup' ? pickupDropdown : dropoffDropdown; dropdown.classList.remove('hidden');
+      resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500">Searching "${query}"...</div>`;
       try {
-        const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query + ', ' + activeCity.short)}&limit=6&lat=${activeCity.lat}&lon=${activeCity.lon}`);
-        const data = await res.json();
-        if (!data.features?.length) { resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500">No places found in ${activeCity.short}.</div>`; return; }
+        const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query + ', ' + activeCity.short)}&limit=6&lat=${activeCity.lat}&lon=${activeCity.lon}`), data = await res.json();
+        if (!data.features?.length) { resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500">No places found.</div>`; return; }
         resultsEl.innerHTML = '';
         data.features.forEach(item => {
           const p = item.properties, [lon, lat] = item.geometry.coordinates, title = p.name || p.street || query;
           const subtitle = [...new Set([p.street, p.district || p.suburb, p.city || activeCity.short, 'Bangladesh'].filter(Boolean))].join(', ');
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'w-full flex items-center space-x-3.5 px-4 py-3 hover:bg-slate-100 text-left border-b border-slate-100 transition';
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'w-full flex items-center space-x-3.5 px-4 py-3 hover:bg-slate-100 text-left border-b border-slate-100';
           btn.innerHTML = `<div class="w-9 h-9 rounded-full bg-slate-100 text-black flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot text-sm"></i></div><div class="min-w-0"><p class="font-semibold text-sm truncate">${title}</p><p class="text-xs text-slate-500 truncate">${subtitle}</p></div>`;
-          btn.onclick = () => selectAddress(type, title, lat, lon);
-          resultsEl.appendChild(btn);
+          btn.onclick = () => selectAddress(type, title, lat, lon); resultsEl.appendChild(btn);
         });
-      } catch { resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-red-600">Unable to load live map search.</div>`; }
+      } catch { resultsEl.innerHTML = `<div class="px-4 py-3 text-xs text-red-600">Map search error.</div>`; }
     }
-
-    function selectAddress(type, name, lat, lon) {
-      (type === 'pickup' ? pickupInput : dropoffInput).value = name;
-      selectedCoords[type] = { lat, lon, name };
-      document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn').classList.remove('hidden');
-      if (type === 'pickup') document.getElementById('pickupNavBtn').classList.add('hidden');
-      (type === 'pickup' ? pickupDropdown : dropoffDropdown).classList.add('hidden');
-    }
-
-    function clearLocation(type) {
-      (type === 'pickup' ? pickupInput : dropoffInput).value = '';
-      selectedCoords[type] = null;
-      document.getElementById(type === 'pickup' ? 'pickupClearBtn' : 'dropoffClearBtn').classList.add('hidden');
-      document.getElementById(type + 'Results').innerHTML = '';
-      if (type === 'pickup') { document.getElementById('pickupNavBtn').classList.remove('hidden'); document.getElementById('pickupQuickOptions').style.display = 'block'; }
-    }
-
+    function selectAddress(t, n, lat, lon) { (t==='pickup'?pickupInput:dropoffInput).value = n; selectedCoords[t] = { lat, lon, name: n }; document.getElementById(t==='pickup'?'pickupClearBtn':'dropoffClearBtn').classList.remove('hidden'); if(t==='pickup') document.getElementById('pickupNavBtn').classList.add('hidden'); (t==='pickup'?pickupDropdown:dropoffDropdown).classList.add('hidden'); }
+    function clearLocation(t) { (t==='pickup'?pickupInput:dropoffInput).value = ''; selectedCoords[t] = null; document.getElementById(t==='pickup'?'pickupClearBtn':'dropoffClearBtn').classList.add('hidden'); document.getElementById(t+'Results').innerHTML=''; if(t==='pickup'){ document.getElementById('pickupNavBtn').classList.remove('hidden'); document.getElementById('pickupQuickOptions').style.display='block'; } }
     function useCurrentLocation() {
       if (!navigator.geolocation) return alert('Geolocation not supported.');
-      pickupInput.value = 'Detecting GPS...';
-      pickupDropdown.classList.add('hidden');
+      pickupInput.value = 'Detecting GPS...'; pickupDropdown.classList.add('hidden');
       navigator.geolocation.getCurrentPosition(async pos => {
-        try {
-          const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
-          const d = await r.json();
-          selectAddress('pickup', d.address?.suburb || d.address?.road || d.display_name.split(',')[0], pos.coords.latitude, pos.coords.longitude);
-        } catch {
-          selectAddress('pickup', 'Current GPS Location', pos.coords.latitude, pos.coords.longitude);
-        }
+        try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`); const d = await r.json(); selectAddress('pickup', d.address?.suburb || d.address?.road || d.display_name.split(',')[0], pos.coords.latitude, pos.coords.longitude); }
+        catch { selectAddress('pickup', 'Current GPS Location', pos.coords.latitude, pos.coords.longitude); }
       }, () => { pickupInput.value = ''; alert('Location permission denied.'); });
     }
-
     function calculatePrices() {
-      const pVal = pickupInput.value.trim(), dVal = dropoffInput.value.trim();
-      if (!pVal || !dVal) return alert('Enter Pickup & Dropoff.');
+      const pVal = pickupInput.value.trim(), dVal = dropoffInput.value.trim(); if (!pVal || !dVal) return alert('Enter Pickup & Dropoff.');
       let km = 5.5;
       if (selectedCoords.pickup && selectedCoords.dropoff) {
-        const R = 6371, dLat = (selectedCoords.dropoff.lat - selectedCoords.pickup.lat) * Math.PI / 180, dLon = (selectedCoords.dropoff.lon - selectedCoords.pickup.lon) * Math.PI / 180;
-        const a = Math.sin(dLat / 2) ** 2 + Math.cos(selectedCoords.pickup.lat * Math.PI / 180) * Math.cos(selectedCoords.dropoff.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+        const R = 6371, dLat = (selectedCoords.dropoff.lat - selectedCoords.pickup.lat)*Math.PI/180, dLon = (selectedCoords.dropoff.lon - selectedCoords.pickup.lon)*Math.PI/180;
+        const a = Math.sin(dLat/2)**2 + Math.cos(selectedCoords.pickup.lat*Math.PI/180)*Math.cos(selectedCoords.dropoff.lat*Math.PI/180)*Math.sin(dLon/2)**2;
         km = Math.max(1.2, R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25);
       }
       document.getElementById('routeSummary').innerText = `${pVal} → ${dVal}`;
       document.getElementById('distanceBadge').innerText = `${km.toFixed(1)} km`;
-      const items = activeRideTab === 'ride'
-        ? [{ i: 'fa-motorcycle text-zoddirTeal', n: 'Zoddir Moto', p: Math.round(30 + km * 14) }, { i: 'fa-taxi text-zoddirGreen', n: 'Zoddir Auto (CNG)', p: Math.round(45 + km * 20) }, { i: 'fa-car text-sky-400', n: 'Zoddir Go', p: Math.round(60 + km * 32) }, { i: 'fa-van-shuttle text-amber-400', n: 'Zoddir XL', p: Math.round(120 + km * 48) }]
-        : activeRideTab === 'ambulance'
-          ? [{ i: 'fa-ambulance text-red-400', n: 'Non-AC Ambulance', p: Math.round(800 + km * 55) }, { i: 'fa-snowflake text-sky-400', n: 'AC Ambulance', p: Math.round(1200 + km * 70) }, { i: 'fa-heart-pulse text-red-400', n: 'ICU Ambulance', p: Math.round(2500 + km * 110) }]
-          : [{ i: 'fa-truck-pickup text-amber-400', n: 'Mini Pickup 7ft (1T)', p: Math.round(900 + km * 45) }, { i: 'fa-truck-moving text-zoddirGreen', n: 'Covered Van (5T)', p: Math.round(2200 + km * 80) }, { i: 'fa-snowflake text-sky-400', n: 'Freezer Van', p: Math.round(2600 + km * 95) }];
+      const items = activeRideTab === 'ride' ? [{i:'fa-motorcycle text-zoddirTeal',n:'Zoddir Moto',p:Math.round(30+km*14)},{i:'fa-taxi text-zoddirGreen',n:'Zoddir Auto (CNG)',p:Math.round(45+km*20)},{i:'fa-car text-sky-400',n:'Zoddir Go',p:Math.round(60+km*32)},{i:'fa-van-shuttle text-amber-400',n:'Zoddir XL',p:Math.round(120+km*48)}] : activeRideTab === 'ambulance' ? [{i:'fa-ambulance text-red-400',n:'Non-AC Ambulance',p:Math.round(800+km*55)},{i:'fa-snowflake text-sky-400',n:'AC Ambulance',p:Math.round(1200+km*70)},{i:'fa-heart-pulse text-red-400',n:'ICU Ambulance',p:Math.round(2500+km*110)}] : [{i:'fa-truck-pickup text-amber-400',n:'Mini Pickup 7ft (1T)',p:Math.round(900+km*45)},{i:'fa-truck-moving text-zoddirGreen',n:'Covered Van (5T)',p:Math.round(2200+km*80)},{i:'fa-snowflake text-sky-400',n:'Freezer Van',p:Math.round(2600+km*95)}];
       document.getElementById('estimateList').innerHTML = items.map(x => `<div onclick="handleActivityClick()" class="cursor-pointer bg-black/50 hover:bg-black/80 border border-white/10 p-3 rounded-xl flex justify-between items-center text-xs"><span><i class="fa-solid ${x.i} mr-2"></i>${x.n}</span><strong class="text-zoddirTeal">৳${x.p}</strong></div>`).join('');
       document.getElementById('priceResultBox').classList.remove('hidden');
     }
+    function handleActivityClick() { JSON.parse(localStorage.getItem('zoddir_user')) ? openDashboardModal() : openAuthModal('login','RIDER'); }
 
-    function handleActivityClick() {
-      JSON.parse(localStorage.getItem('zoddir_user')) ? openDashboardModal() : openAuthModal('login', 'RIDER');
-    }
-
-    let authMode = 'login', authRole = 'RIDER', chosenVehicle = null;
-    const docBase64 = {};
-
-    function openAuthModal(m = 'login', r = 'RIDER') {
-      authMode = m; authRole = r.toUpperCase(); chosenVehicle = null; pendingGoogleUser = null;
-      document.getElementById('googleLinkedBanner').classList.add('hidden');
-      document.getElementById('multiVehicleBox').classList.add('hidden');
-      document.getElementById('authErrorBox').classList.add('hidden');
-      updateAuthUI();
-      document.getElementById('authModal').classList.remove('hidden');
-    }
+    let authMode = 'login', authRole = 'RIDER', chosenVehicle = null; const docBase64 = {};
+    function openAuthModal(m = 'login', r = 'RIDER') { authMode = m; authRole = r.toUpperCase(); chosenVehicle = null; pendingGoogleUser = null; document.getElementById('googleLinkedBanner').classList.add('hidden'); document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); document.getElementById('authModal').classList.remove('hidden'); }
     function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
     function switchAuthRole(r) { authRole = r; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
     function toggleAuthMode() { authMode = authMode === 'login' ? 'signup' : 'login'; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
-
     function updateAuthUI() {
       const d = authRole === 'DRIVER', s = authMode === 'signup';
       document.getElementById('authModalLogo').src = d ? 'driver-logo.png' : 'rider-logo.png';
       document.getElementById('authTitle').innerText = s ? (d ? 'Register Zoddir Driver' : 'Sign up on Zoddir') : (d ? 'Driver Log in' : 'User Log in');
-      document.getElementById('roleRiderBtn').className = !d ? 'py-2.5 rounded-xl bg-black text-white transition' : 'py-2.5 rounded-xl text-slate-600 hover:text-black transition';
-      document.getElementById('roleDriverBtn').className = d ? 'py-2.5 rounded-xl bg-black text-zoddirGreen transition' : 'py-2.5 rounded-xl text-slate-600 hover:text-black transition';
-      document.getElementById('nameFieldWrap').classList.toggle('hidden', !s);
-      document.getElementById('emailFieldWrap').classList.toggle('hidden', !s);
-      document.getElementById('driverRegFields').classList.toggle('hidden', !(s && d));
+      document.getElementById('roleRiderBtn').className = !d ? 'py-2.5 rounded-xl bg-black text-white' : 'py-2.5 rounded-xl text-slate-600';
+      document.getElementById('roleDriverBtn').className = d ? 'py-2.5 rounded-xl bg-black text-zoddirGreen' : 'py-2.5 rounded-xl text-slate-600';
+      document.getElementById('nameFieldWrap').classList.toggle('hidden', !s); document.getElementById('emailFieldWrap').classList.toggle('hidden', !s); document.getElementById('driverRegFields').classList.toggle('hidden', !(s && d));
       document.getElementById('authBtnText').innerText = s ? (d ? 'Register Driver Account' : 'Create User Account') : (d ? 'Log in as Driver' : 'Log in as User');
-      document.getElementById('authSwitchText').innerText = s ? 'Already have an account?' : 'New to Zoddir?';
-      document.getElementById('authSwitchBtn').innerText = s ? 'Log in' : 'Create an account';
+      document.getElementById('authSwitchText').innerText = s ? 'Already have an account?' : 'New to Zoddir?'; document.getElementById('authSwitchBtn').innerText = s ? 'Log in' : 'Create an account';
     }
 
     async function handleAuthSubmit(e) {
       if (e) e.preventDefault();
       const errBox = document.getElementById('authErrorBox'), btnText = document.getElementById('authBtnText'), submitBtn = document.getElementById('authSubmitBtn');
       errBox.classList.add('hidden');
-
-      const rawPhone = document.getElementById('authPhone').value.trim(), password = document.getElementById('authPassword').value;
-      const name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim();
+      const rawPhone = document.getElementById('authPhone').value.trim(), password = document.getElementById('authPassword').value, name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim();
       if (!rawPhone || !password) { errBox.innerText = 'Please enter phone number and password.'; errBox.classList.remove('hidden'); return; }
-
-      const isReg = authMode === 'signup', ep = isReg ? '/api/auth/register' : '/api/auth/login';
-      const fmtPhone = rawPhone.startsWith('+') ? rawPhone : `+880${rawPhone.replace(/^0+/, '')}`;
+      const isReg = authMode === 'signup', ep = isReg ? '/api/auth/register' : '/api/auth/login', fmtPhone = rawPhone.startsWith('+') ? rawPhone : `+880${rawPhone.replace(/^0+/, '')}`;
       const payload = isReg
-        ? { name: name || (authRole === 'DRIVER' ? 'Driver' : 'User'), email, phone: fmtPhone, password, role: authRole, ...(pendingGoogleUser || {}), ...(authRole === 'DRIVER' ? { vehicle_type: document.getElementById('regVehicle').value, plate_number: document.getElementById('regPlate').value.trim(), referral_phone: document.getElementById('regReferral').value.trim() } : {}) }
+        ? { name: name || (authRole==='DRIVER'?'Driver':'User'), email, phone: fmtPhone, password, role: authRole, ...(pendingGoogleUser || {}), ...(authRole === 'DRIVER' ? { vehicle_type: document.getElementById('regVehicle').value, plate_number: document.getElementById('regPlate').value.trim(), referral_phone: document.getElementById('regReferral').value.trim() } : {}) }
         : { phone: rawPhone, dial_code: '+880', password, role: authRole, vehicle_type: chosenVehicle || undefined };
-
-      submitBtn.disabled = true;
-      btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Connecting...';
-
+      submitBtn.disabled = true; btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Connecting...';
       try {
         const res = await fetch(`${API}${ep}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || data.message || 'Invalid phone or password.');
-
-        if (data.choose_vehicle && Array.isArray(data.vehicles)) {
-          const mvBox = document.getElementById('multiVehicleBox'), mvList = document.getElementById('multiVehicleList');
-          mvList.innerHTML = '';
-          data.vehicles.forEach(v => {
-            const vBtn = document.createElement('button');
-            vBtn.type = 'button';
-            vBtn.className = 'w-full text-left bg-white border border-slate-300 hover:border-black px-3 py-2 rounded-xl text-xs font-semibold flex justify-between items-center';
-            vBtn.innerHTML = `<span>${v.vehicle_type || v} ${v.plate_number ? '• ' + v.plate_number : ''}</span><i class="fa-solid fa-arrow-right"></i>`;
-            vBtn.onclick = () => { chosenVehicle = v.vehicle_type || v; handleAuthSubmit(null); };
-            mvList.appendChild(vBtn);
-          });
-          mvBox.classList.remove('hidden'); submitBtn.disabled = false; updateAuthUI();
-          return;
+        if (!res.ok) {
+          const msg = data.error || data.message || 'Authentication failed.';
+          if (isReg && /already|exists|registered/i.test(msg)) {
+            authMode = 'login'; updateAuthUI();
+            throw new Error('This Phone/Email is already registered! Enter your password and click Log in.');
+          }
+          throw new Error(msg);
         }
-
-        localStorage.setItem('zoddir_user', JSON.stringify(data.user));
-        localStorage.setItem('zoddir_token', data.token || '');
+        if (data.choose_vehicle && Array.isArray(data.vehicles)) {
+          const mvBox = document.getElementById('multiVehicleBox'), mvList = document.getElementById('multiVehicleList'); mvList.innerHTML = '';
+          data.vehicles.forEach(v => { const vBtn = document.createElement('button'); vBtn.type = 'button'; vBtn.className = 'w-full text-left bg-white border px-3 py-2 rounded-xl text-xs font-semibold flex justify-between'; vBtn.innerHTML = `<span>${v.vehicle_type || v} ${v.plate_number ? '• '+v.plate_number : ''}</span><i class="fa-solid fa-arrow-right"></i>`; vBtn.onclick = () => { chosenVehicle = v.vehicle_type || v; handleAuthSubmit(null); }; mvList.appendChild(vBtn); });
+          mvBox.classList.remove('hidden'); submitBtn.disabled = false; updateAuthUI(); return;
+        }
+        saveGoogleMap(data.user.email, data.user.phone, data.user.role);
+        localStorage.setItem('zoddir_user', JSON.stringify(data.user)); localStorage.setItem('zoddir_token', data.token || '');
         closeAuthModal(); renderUserHeader(data.user); initSocket(data.user); openDashboardModal();
-      } catch (err) {
-        errBox.innerText = err.message === 'Failed to fetch' ? 'Server waking up. Please try again.' : err.message;
-        errBox.classList.remove('hidden');
-      } finally {
-        submitBtn.disabled = false;
-        updateAuthUI();
-      }
+      } catch (err) { errBox.innerText = err.message === 'Failed to fetch' ? 'Server waking up. Try again.' : err.message; errBox.classList.remove('hidden'); }
+      finally { submitBtn.disabled = false; updateAuthUI(); }
     }
 
-    function renderUserHeader(user) {
-      if (!user) return;
-      document.getElementById('headerLoginBtn').classList.add('hidden');
-      document.getElementById('headerSignupBtn').classList.add('hidden');
-      const b = document.getElementById('userBadgeBtn');
-      b.classList.remove('hidden'); b.classList.add('flex');
-      document.getElementById('userBadgeName').innerText = `${user.name || user.phone} (${user.role})`;
-    }
-
-    function switchDashTab(tab) {
-      ['profile', 'activity', 'docs'].forEach(t => {
-        document.getElementById('dpanel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('dtab-' + t).className = t === tab ? 'px-4 py-2.5 border-b-2 border-black text-black shrink-0' : 'px-4 py-2.5 border-b-2 border-transparent text-slate-500 hover:text-black shrink-0';
-      });
-    }
+    function renderUserHeader(user) { if (!user) return; document.getElementById('headerLoginBtn').classList.add('hidden'); document.getElementById('headerSignupBtn').classList.add('hidden'); const b = document.getElementById('userBadgeBtn'); b.classList.remove('hidden'); b.classList.add('flex'); document.getElementById('userBadgeName').innerText = `${user.name || user.phone} (${user.role})`; }
+    function switchDashTab(tab) { ['profile','activity','docs'].forEach(t => { document.getElementById('dpanel-'+t).classList.toggle('hidden', t !== tab); document.getElementById('dtab-'+t).className = t === tab ? 'px-4 py-2.5 border-b-2 border-black text-black shrink-0' : 'px-4 py-2.5 border-b-2 border-transparent text-slate-500 shrink-0'; }); }
 
     async function openDashboardModal() {
-      const user = JSON.parse(localStorage.getItem('zoddir_user')), token = localStorage.getItem('zoddir_token');
-      if (!user) return;
+      const user = JSON.parse(localStorage.getItem('zoddir_user')), token = localStorage.getItem('zoddir_token'); if (!user) return;
       const isDriver = user.role === 'DRIVER';
       document.getElementById('dashLogo').src = isDriver ? 'driver-logo.png' : 'rider-logo.png';
-      document.getElementById('dashTitle').innerText = user.name || 'Zoddir Account';
-      document.getElementById('dashSubtitle').innerText = `${isDriver ? 'Driver' : 'User'} ID #${user.id} • E-ASIA GLOBAL LIMITED`;
-      document.getElementById('dtab-docs').classList.toggle('hidden', !isDriver);
+      document.getElementById('dashTitle').innerText = user.name || 'Zoddir Account'; document.getElementById('dashSubtitle').innerText = `${isDriver ? 'Driver' : 'User'} ID #${user.id} • E-ASIA GLOBAL LIMITED`;
       document.getElementById('driverWalletCard').classList.toggle('hidden', !isDriver);
-      document.getElementById('dashBody').innerHTML = `
-        <div><span class="text-xs text-slate-500 block">Role</span><strong>${user.role}</strong></div>
-        <div><span class="text-xs text-slate-500 block">Phone</span><strong class="break-all">${user.phone || 'N/A'}</strong></div>
-        <div><span class="text-xs text-slate-500 block">Email</span><strong class="break-all">${user.email || 'Not set'}</strong></div>
-        <div><span class="text-xs text-slate-500 block">ID</span><strong>#${user.id}</strong></div>
-      `;
-      document.getElementById('editName').value = user.name || '';
-      document.getElementById('editEmail').value = user.email || '';
-      switchDashTab('profile');
-      document.getElementById('dashboardModal').classList.remove('hidden');
-      loadRealRideHistory(token);
-      if (isDriver) loadRealDriverWalletAndProfile(token);
+
+      // RIDER sees ONLY NID Front & Back; DRIVER sees all 4 docs
+      document.getElementById('docBox-license').classList.toggle('hidden', !isDriver);
+      document.getElementById('docBox-vehicleDoc').classList.toggle('hidden', !isDriver);
+      document.getElementById('docsNoticeBox').innerHTML = isDriver
+        ? '<strong>Captain KYC Verification:</strong> Upload NID (Front & Back), Driving License & Vehicle Bluebook.'
+        : '<strong>User Identity Verification:</strong> Upload clear photos of your <strong>NID (Front & Back)</strong> only.';
+
+      document.getElementById('dashBody').innerHTML = `<div><span class="text-xs text-slate-500 block">Role</span><strong>${user.role}</strong></div><div><span class="text-xs text-slate-500 block">Phone</span><strong class="break-all">${user.phone || 'N/A'}</strong></div><div><span class="text-xs text-slate-500 block">Email</span><strong class="break-all">${user.email || 'Not set'}</strong></div><div><span class="text-xs text-slate-500 block">ID</span><strong>#${user.id}</strong></div>`;
+      document.getElementById('editName').value = user.name || ''; document.getElementById('editEmail').value = user.email || '';
+      switchDashTab('profile'); document.getElementById('dashboardModal').classList.remove('hidden');
+      loadRealRideHistory(token); if (isDriver) loadRealDriverWalletAndProfile(token);
     }
 
     async function loadRealDriverWalletAndProfile(token) {
       try {
-        const [wRes, pRes] = await Promise.all([
-          fetch(`${API}/api/driver/wallet`, { headers: { Authorization: `Bearer ${token}` } }),
-          fetch(`${API}/api/driver/profile`, { headers: { Authorization: `Bearer ${token}` } })
-        ]);
-        if (wRes.ok) {
-          const w = (await wRes.json()).wallet || {};
-          document.getElementById('walletBalance').innerText = `৳${w.balance || 0}`;
-          document.getElementById('walletToday').innerText = `৳${w.today_earned || 0}`;
-          document.getElementById('walletTotal').innerText = `৳${w.total_earned || 0}`;
-        }
-        if (pRes.ok) {
-          const dp = (await pRes.json()).profile;
-          if (dp && (dp.vehicle_type || dp.verification_status)) {
-            document.getElementById('dashBody').innerHTML += `
-              <div><span class="text-xs text-slate-500 block">Vehicle</span><strong>${dp.vehicle_type || ''} ${dp.plate_number ? '• ' + dp.plate_number : ''}</strong></div>
-              <div><span class="text-xs text-slate-500 block">KYC</span><strong class="text-teal-700">${dp.verification_status || 'PENDING'}</strong></div>
-            `;
-          }
-        }
+        const [wRes, pRes] = await Promise.all([fetch(`${API}/api/driver/wallet`, { headers:{Authorization:`Bearer ${token}`} }), fetch(`${API}/api/driver/profile`, { headers:{Authorization:`Bearer ${token}`} })]);
+        if (wRes.ok) { const w = (await wRes.json()).wallet || {}; document.getElementById('walletBalance').innerText = `৳${w.balance||0}`; document.getElementById('walletToday').innerText = `৳${w.today_earned||0}`; document.getElementById('walletTotal').innerText = `৳${w.total_earned||0}`; }
+        if (pRes.ok) { const dp = (await pRes.json()).profile; if (dp && (dp.vehicle_type || dp.verification_status)) document.getElementById('dashBody').innerHTML += `<div><span class="text-xs text-slate-500 block">Vehicle</span><strong>${dp.vehicle_type||''} ${dp.plate_number?'• '+dp.plate_number:''}</strong></div><div><span class="text-xs text-slate-500 block">KYC</span><strong class="text-teal-700">${dp.verification_status||'PENDING'}</strong></div>`; }
       } catch {}
     }
 
     async function loadRealRideHistory(token) {
-      const box = document.getElementById('activityContent');
-      box.innerHTML = '<p class="text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading trips...</p>';
+      const box = document.getElementById('activityContent'); box.innerHTML = '<p class="text-xs text-slate-500">Loading trips...</p>';
       try {
-        const res = await fetch(`${API}/api/rides/history`, { headers: { Authorization: `Bearer ${token}` } });
-        const rides = (await res.json()).rides || [];
-        box.innerHTML = rides.length
-          ? rides.map(r => `<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs space-y-1"><div class="flex justify-between font-bold"><span>${r.ride_type || 'TRIP'} • #${r.id}</span><span class="${r.status === 'COMPLETED' ? 'text-emerald-600' : 'text-red-600'}">${r.status} • ৳${r.final_fare || 0}</span></div><p class="text-slate-700 truncate">${r.pickup_address || 'Pickup'} → ${r.drop_address || 'Dropoff'}</p></div>`).join('')
-          : '<div class="bg-slate-50 border rounded-2xl p-4 text-xs text-slate-600">No trips yet.</div>';
-      } catch {
-        box.innerHTML = '<p class="text-xs text-red-600">Could not load trips.</p>';
-      }
+        const res = await fetch(`${API}/api/rides/history`, { headers:{Authorization:`Bearer ${token}`} }), rides = (await res.json()).rides || [];
+        box.innerHTML = rides.length ? rides.map(r => `<div class="bg-slate-50 border rounded-2xl p-3.5 text-xs space-y-1"><div class="flex justify-between font-bold"><span>${r.ride_type||'TRIP'} • #${r.id}</span><span>${r.status} • ৳${r.final_fare||0}</span></div><p class="text-slate-700 truncate">${r.pickup_address||'Pickup'} → ${r.drop_address||'Dropoff'}</p></div>`).join('') : '<div class="bg-slate-50 border rounded-2xl p-4 text-xs text-slate-600">No trips yet.</div>';
+      } catch { box.innerHTML = '<p class="text-xs text-red-600">Could not load trips.</p>'; }
     }
-
     function closeDashboardModal() { document.getElementById('dashboardModal').classList.add('hidden'); }
 
     async function saveProfileUpdate(e) {
       e.preventDefault();
       const u = JSON.parse(localStorage.getItem('zoddir_user')), t = localStorage.getItem('zoddir_token'), m = document.getElementById('profileMsg');
       try {
-        const res = await fetch(`${API}/api/auth/profile`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${t}` },
-          body: JSON.stringify({ name: document.getElementById('editName').value.trim(), email: document.getElementById('editEmail').value.trim() })
-        });
-        const d = await res.json();
-        if (!res.ok) throw new Error(d.error || 'Error');
-        const upd = { ...u, ...(d.user || {}), name: document.getElementById('editName').value.trim(), email: document.getElementById('editEmail').value.trim() };
-        localStorage.setItem('zoddir_user', JSON.stringify(upd));
-        renderUserHeader(upd);
-        m.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800';
-        m.innerText = 'Profile updated!';
-      } catch (err) {
-        m.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700';
-        m.innerText = err.message;
-      }
+        const res = await fetch(`${API}/api/auth/profile`, { method:'PUT', headers:{'Content-Type':'application/json', Authorization:`Bearer ${t}`}, body: JSON.stringify({ name: document.getElementById('editName').value.trim(), email: u.email }) });
+        const d = await res.json(); if (!res.ok) throw new Error(d.error || 'Error');
+        const upd = { ...u, ...(d.user || {}), name: document.getElementById('editName').value.trim() };
+        localStorage.setItem('zoddir_user', JSON.stringify(upd)); renderUserHeader(upd); document.getElementById('dashTitle').innerText = upd.name;
+        m.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800'; m.innerText = 'Name updated!';
+      } catch (err) { m.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700'; m.innerText = err.message; }
       m.classList.remove('hidden');
     }
 
-    function previewDoc(inp, k) {
-      const f = inp.files[0]; if (!f) return;
-      document.getElementById('status-' + k).innerText = 'Ready ✓';
-      const rd = new FileReader();
-      rd.onload = ev => { docBase64[k] = ev.target.result; const img = document.getElementById('prev-' + k); img.src = ev.target.result; img.classList.remove('hidden'); };
-      rd.readAsDataURL(f);
+    // VERIFIED EMAIL CHANGE POPUP FUNCTIONS
+    function openChangeEmailModal() {
+      const u = JSON.parse(localStorage.getItem('zoddir_user'));
+      document.getElementById('curEmailShow').value = u?.email || 'Not set';
+      document.getElementById('newEmailInput').value = '';
+      document.getElementById('emailConfirmPass').value = '';
+      document.getElementById('changeEmailMsg').classList.add('hidden');
+      document.getElementById('changeEmailModal').classList.remove('hidden');
     }
+    function closeChangeEmailModal() { document.getElementById('changeEmailModal').classList.add('hidden'); }
+
+    async function submitEmailChange(e) {
+      e.preventDefault();
+      const u = JSON.parse(localStorage.getItem('zoddir_user')), t = localStorage.getItem('zoddir_token');
+      const newEmail = document.getElementById('newEmailInput').value.trim(), pass = document.getElementById('emailConfirmPass').value;
+      const msg = document.getElementById('changeEmailMsg'), btn = document.getElementById('changeEmailBtn');
+      btn.disabled = true; btn.innerText = 'Verifying password...';
+      try {
+        // Verify password via login endpoint first
+        const vRes = await fetch(`${API}/api/auth/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ phone: u.phone, dial_code:'+880', password: pass, role: u.role }) });
+        if (!vRes.ok) throw new Error('Incorrect password. Email change denied.');
+        // Update email on profile
+        const uRes = await fetch(`${API}/api/auth/profile`, { method:'PUT', headers:{'Content-Type':'application/json', Authorization:`Bearer ${t}`}, body: JSON.stringify({ name: u.name, email: newEmail }) });
+        const uData = await uRes.json(); if (!uRes.ok) throw new Error(uData.error || 'Failed to update email.');
+        const upd = { ...u, ...(uData.user || {}), email: newEmail };
+        localStorage.setItem('zoddir_user', JSON.stringify(upd)); saveGoogleMap(newEmail, upd.phone, upd.role);
+        document.getElementById('editEmail').value = newEmail;
+        msg.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800'; msg.innerText = 'Email updated & verified!';
+        setTimeout(() => { closeChangeEmailModal(); openDashboardModal(); }, 900);
+      } catch (err) {
+        msg.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700'; msg.innerText = err.message;
+      } finally { msg.classList.remove('hidden'); btn.disabled = false; btn.innerText = 'Verify & Update Email'; }
+    }
+
+    function previewDoc(inp, k) { const f = inp.files[0]; if (!f) return; document.getElementById('status-' + k).innerText = 'Ready ✓'; const rd = new FileReader(); rd.onload = ev => { docBase64[k] = ev.target.result; const img = document.getElementById('prev-' + k); img.src = ev.target.result; img.classList.remove('hidden'); }; rd.readAsDataURL(f); }
 
     async function uploadDriverDocuments(e) {
       e.preventDefault();
-      const m = document.getElementById('docUploadMsg'), btn = document.getElementById('docUploadBtn'), t = localStorage.getItem('zoddir_token');
-      if (!Object.keys(docBase64).length) { m.className = 'text-xs p-3 rounded-xl bg-red-50 text-red-700'; m.innerText = 'Select a document first.'; m.classList.remove('hidden'); return; }
+      const u = JSON.parse(localStorage.getItem('zoddir_user')), t = localStorage.getItem('zoddir_token'), m = document.getElementById('docUploadMsg'), btn = document.getElementById('docUploadBtn');
+      const isDriver = u?.role === 'DRIVER';
+      if (!docBase64.nidFront && !docBase64.nidBack && !(isDriver && (docBase64.license || docBase64.vehicleDoc))) {
+        m.className='text-xs p-3 rounded-xl bg-red-50 text-red-700'; m.innerText='Please select required NID photos first.'; m.classList.remove('hidden'); return;
+      }
       btn.disabled = true; btn.innerText = 'Submitting...';
       try {
-        const res = await fetch(`${API}/api/driver/profile`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${t}` },
-          body: JSON.stringify({ nid_front: docBase64.nidFront, nid_back: docBase64.nidBack, license_photo: docBase64.license, vehicle_doc: docBase64.vehicleDoc })
-        });
+        const endpoint = isDriver ? '/api/driver/profile' : '/api/auth/profile';
+        const body = isDriver
+          ? { nid_front: docBase64.nidFront, nid_back: docBase64.nidBack, license_photo: docBase64.license, vehicle_doc: docBase64.vehicleDoc }
+          : { name: u.name, email: u.email, nid_front: docBase64.nidFront, nid_back: docBase64.nidBack };
+        const res = await fetch(`${API}${endpoint}`, { method:'PUT', headers:{'Content-Type':'application/json', Authorization:`Bearer ${t}`}, body: JSON.stringify(body) });
         if (!res.ok) throw new Error('Upload failed');
-        m.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800';
-        m.innerText = 'Documents submitted!';
-      } catch (err) {
-        m.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-50 text-amber-800';
-        m.innerText = err.message;
-      } finally {
-        m.classList.remove('hidden'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Submit Driver Documents';
-      }
+        m.className = 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 text-emerald-800'; m.innerText = isDriver ? 'All 4 Driver documents submitted!' : 'NID Front & Back submitted!';
+      } catch (err) { m.className = 'text-xs font-semibold p-3 rounded-xl bg-amber-50 text-amber-800'; m.innerText = err.message; }
+      finally { m.classList.remove('hidden'); btn.disabled = false; btn.innerText = 'Submit Documents'; }
     }
 
     function logoutUser() { localStorage.removeItem('zoddir_user'); localStorage.removeItem('zoddir_token'); if (socket) socket.disconnect(); location.reload(); }
-    const savedUser = JSON.parse(localStorage.getItem('zoddir_user'));
-    if (savedUser) { renderUserHeader(savedUser); initSocket(savedUser); }
+    const savedUser = JSON.parse(localStorage.getItem('zoddir_user')); if (savedUser) { renderUserHeader(savedUser); initSocket(savedUser); }
   </script>
 </body>
 </html>
