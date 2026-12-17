@@ -444,7 +444,7 @@
             <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
           </button>
           <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 border-t border-white/5 pt-3">
-            Book 6 ambulance types (Non-AC, AC, ICU, NICU/CCU, Mortuary, VIP) with Doctor/Nurse/Oxygen add-ons, check live ICU/CCU/General hospital beds, and access our 100% free Voluntary Blood Donor Directory (1–200 km).
+            Book 6 ambulance types (Non-AC, AC, ICU, CCU, Mortuary, VIP) with Doctor/Nurse/Oxygen add-ons, check live ICU/CCU/General hospital beds, and access our 100% free Voluntary Blood Donor Directory (1–200 km).
           </div>
         </div>
 
@@ -572,7 +572,7 @@
     </div>
   </div>
 
-  <!-- Auth Modal -->
+  <!-- Auth Modal (Phone + Google 1-Tap Login & Sign-Up) -->
   <div id="authModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white text-black rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-8 modal-anim">
       <button onclick="closeAuthModal()" class="absolute right-5 top-5 text-slate-500"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -629,7 +629,7 @@
             <input id="authPhone" type="tel" required placeholder="17XXXXXXXX" class="w-full border border-slate-300 rounded-r-xl px-4 py-2.5 text-sm" />
           </div>
         </div>
-        <div>
+        <div id="passwordFieldWrap">
           <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
           <input id="authPassword" type="password" required placeholder="••••••••" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm" />
         </div>
@@ -667,7 +667,7 @@
     </div>
   </div>
 
-  <!-- Dashboard Modal -->
+  <!-- Dashboard Modal (Locked Name/Phone/Email + Rider 2-NID / Driver 4-Doc Upload) -->
   <div id="dashboardModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white text-black rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl relative my-6 modal-anim">
       <button onclick="closeDashboardModal()" class="absolute right-5 top-5 text-slate-500"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -688,10 +688,10 @@
       <div class="flex space-x-2 border-b border-slate-200 mb-5 text-xs sm:text-sm font-bold overflow-x-auto no-scrollbar">
         <button onclick="switchDashTab('profile')" id="dtab-profile" class="px-4 py-2.5 border-b-2 border-black text-black shrink-0">Profile</button>
         <button onclick="switchDashTab('activity')" id="dtab-activity" class="px-4 py-2.5 border-b-2 border-transparent text-slate-500 shrink-0">Ride History</button>
-        <!-- Both Rider (2 NID docs) & Driver (4 docs) see Upload Documents tab -->
         <button onclick="switchDashTab('docs')" id="dtab-docs" class="px-4 py-2.5 border-b-2 border-transparent text-slate-500 shrink-0">Upload Documents</button>
       </div>
 
+      <!-- Locked Read-Only Profile -->
       <div id="dpanel-profile" class="space-y-4">
         <div id="dashBody" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm grid sm:grid-cols-2 gap-3"></div>
         <div id="driverWalletCard" class="hidden bg-zoddirDark text-white rounded-2xl p-4 grid grid-cols-3 gap-3 text-center">
@@ -700,8 +700,8 @@
           <div><p class="text-[10px] text-slate-400 uppercase">Total</p><p id="walletTotal" class="text-base font-extrabold text-white">৳0</p></div>
         </div>
         <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 flex items-center space-x-2.5">
-          <i class="fa-solid fa-lock text-teal-700 text-sm"></i>
-          <span><strong>Verified Identity:</strong> Name, Phone &amp; Email are permanently locked.</span>
+          <i class="fa-solid fa-lock text-teal-700 text-sm shrink-0"></i>
+          <span><strong>Verified Identity:</strong> Name, Phone &amp; Email are permanently locked and cannot be edited.</span>
         </div>
       </div>
 
@@ -725,7 +725,6 @@
               <input type="file" accept="image/*" onchange="previewDoc(this,'nidBack')" class="hidden" />
               <img id="prev-nidBack" class="hidden w-full h-24 object-cover rounded-xl mt-2" />
             </label>
-            <!-- Driver-Only 2 Extra Boxes -->
             <label id="docBox-license" class="block bg-slate-50 border border-dashed rounded-2xl p-3.5 cursor-pointer">
               <span class="text-xs font-bold block">Driving License *</span>
               <span id="status-license" class="text-[10px] text-slate-400">Select photo</span>
@@ -748,33 +747,6 @@
         <a href="delete-account.html" class="flex-1 text-center border text-xs font-semibold py-2.5 rounded-xl">Delete Account</a>
         <button onclick="logoutUser()" class="flex-1 bg-black text-white text-xs font-semibold py-2.5 rounded-xl">Log out</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Separate Verified Email Change Popup Modal -->
-  <div id="changeEmailModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-    <div class="bg-white text-black rounded-3xl max-w-sm w-full p-6 shadow-2xl modal-anim relative">
-      <button onclick="closeChangeEmailModal()" class="absolute right-4 top-4 text-slate-500"><i class="fa-solid fa-xmark text-lg"></i></button>
-      <div class="flex items-center space-x-2.5 mb-4">
-        <div class="w-10 h-10 rounded-xl bg-zoddirDark text-zoddirTeal flex items-center justify-center"><i class="fa-solid fa-envelope-circle-check"></i></div>
-        <div><h3 class="font-extrabold text-base">Change Account Email</h3><p class="text-[11px] text-slate-500">Password verification required</p></div>
-      </div>
-      <form onsubmit="submitEmailChange(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold mb-1">Current Email</label>
-          <input id="curEmailShow" type="text" readonly class="w-full border rounded-xl px-3 py-2 text-xs bg-slate-100 text-slate-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">New Email / Gmail Address *</label>
-          <input id="newEmailInput" type="email" required placeholder="newemail@gmail.com" class="w-full border rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Confirm Account Password *</label>
-          <input id="emailConfirmPass" type="password" required placeholder="Enter your Zoddir password" class="w-full border rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div id="changeEmailMsg" class="hidden text-xs font-semibold p-2.5 rounded-xl"></div>
-        <button type="submit" id="changeEmailBtn" class="w-full bg-black text-white font-bold py-2.5 rounded-xl text-xs">Verify & Update Email</button>
-      </form>
     </div>
   </div>
 
@@ -807,12 +779,7 @@
     });
 
     function brandMark(x, y, s = 1) {
-      return `
-        <g transform="translate(${x},${y}) scale(${s})">
-          <rect x="0" y="0" width="16" height="16" rx="4" fill="#091122" stroke="#00D1B2" stroke-width="1"/>
-          <path d="M4 4h8l-6 8h6" stroke="#A4EA28" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="20" y="12" font-family="sans-serif" font-weight="900" font-size="11" fill="#ffffff">ZODDIR</text>
-        </g>`;
+      return `<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="0" width="16" height="16" rx="4" fill="#091122" stroke="#00D1B2" stroke-width="1"/><path d="M4 4h8l-6 8h6" stroke="#A4EA28" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="12" font-family="sans-serif" font-weight="900" font-size="11" fill="#ffffff">ZODDIR</text></g>`;
     }
 
     function getVectorArt(t) {
@@ -826,7 +793,6 @@
       return `<svg viewBox="0 0 220 110" class="w-full h-28"><rect x="24" y="20" width="170" height="58" rx="10" fill="#00D1B2" stroke="#A4EA28" stroke-width="2"/><circle cx="58" cy="82" r="14" fill="#0f172a" stroke="#fff" stroke-width="3.5"/><circle cx="164" cy="82" r="14" fill="#0f172a" stroke="#fff" stroke-width="3.5"/>${brandMark(38,56,0.95)}</svg>`;
     }
 
-    // REAL IMAGE FILES (moto.png, car.png, etc.) + ZODDIR BRAND BADGE OVERLAY + VECTOR FALLBACK
     const CAROUSEL_DATA = {
       rides: [
         { img:'moto.png', art:'moto', tag:'BIKE', title:'Zoddir Moto', desc:'Fast motorbike rides across Dhaka & city traffic with verified helmeted captains.' },
@@ -899,16 +865,8 @@
     function toggleFaq(btn) { btn.nextElementSibling.classList.toggle('hidden'); btn.querySelector('.fa-chevron-down').classList.toggle('rotate-180'); }
 
     const API = ZODDIR_CONFIG.API;
-    let socket = null, pendingGoogleUser = null;
+    let socket = null, pendingGoogleUser = null, pendingGoogleToken = null;
     fetch(API).catch(() => {});
-
-    function getGoogleMap() { try { return JSON.parse(localStorage.getItem('zoddir_google_map') || '{}'); } catch { return {}; } }
-    function saveGoogleMap(email, phone, role) {
-      if (!email) return;
-      const m = getGoogleMap();
-      m[email.toLowerCase()] = { phone, role };
-      localStorage.setItem('zoddir_google_map', JSON.stringify(m));
-    }
 
     window.addEventListener('load', () => {
       if (ZODDIR_CONFIG.googleClientId && window.google?.accounts?.id) {
@@ -928,54 +886,60 @@
 
     async function handleGoogleCredential(resp) {
       const g = parseJwt(resp.credential);
+      pendingGoogleToken = resp.credential;
       pendingGoogleUser = { google_id: g.sub, name: g.name, email: g.email, avatar: g.picture };
       const errBox = document.getElementById('authErrorBox');
       errBox.classList.add('hidden');
 
-      // ১. প্রথমে Render backend-এ /api/auth/google দিয়ে সরাসরি লগইন চেষ্টা করবে
       try {
         const res = await fetch(`${API}/api/auth/google`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ idToken: resp.credential, email: g.email, name: g.name, google_id: g.sub, role: authRole })
+          body: JSON.stringify({
+            id_token: resp.credential,
+            role: authRole,
+            mode: authMode === 'signup' ? 'REGISTER' : 'LOGIN',
+            vehicle_type: chosenVehicle || undefined
+          })
         });
         const d = await res.json();
-        if (res.ok && d.token && d.user) {
-          saveGoogleMap(d.user.email, d.user.phone, d.user.role);
+        if (!res.ok) throw new Error(d.error || 'Google login failed');
+
+        if (d.choose_vehicle && Array.isArray(d.vehicles)) {
+          const mvBox = document.getElementById('multiVehicleBox'), mvList = document.getElementById('multiVehicleList'); mvList.innerHTML = '';
+          d.vehicles.forEach(v => {
+            const vBtn = document.createElement('button'); vBtn.type = 'button';
+            vBtn.className = 'w-full text-left bg-white border px-3 py-2 rounded-xl text-xs font-semibold flex justify-between';
+            vBtn.innerHTML = `<span>${v}</span><i class="fa-solid fa-arrow-right"></i>`;
+            vBtn.onclick = () => { chosenVehicle = v; handleGoogleCredential(resp); };
+            mvList.appendChild(vBtn);
+          });
+          mvBox.classList.remove('hidden'); return;
+        }
+
+        if (d.token && d.user) {
           localStorage.setItem('zoddir_user', JSON.stringify(d.user));
           localStorage.setItem('zoddir_token', d.token);
           closeAuthModal(); renderUserHeader(d.user); initSocket(d.user); openDashboardModal();
           return;
         }
-      } catch {}
 
-      // ২. যদি আগের এই Gmail থেকে লগইন করা থাকে (অথবা Log in ট্যাব থেকে ক্লিক করে), তবে Sign-up না খুলে Login-এ রাখবে
-      const known = getGoogleMap()[String(g.email || '').toLowerCase()];
-      if (known || authMode === 'login') {
-        authMode = 'login';
-        if (known?.role) authRole = known.role;
+        authMode = 'signup';
         updateAuthUI();
-        document.getElementById('gAvatar').src = g.picture || 'rider-logo.png';
-        document.getElementById('gNamePreview').innerText = g.name || 'Google User';
-        document.getElementById('gEmailPreview').innerText = g.email || '';
-        document.getElementById('gBannerHint').innerText = known ? 'Account found! Enter your Zoddir password to log in.' : 'Already registered? Enter phone & password to log in (or tap Create account below).';
+        document.getElementById('passwordFieldWrap').classList.add('hidden');
+        document.getElementById('authPassword').required = false;
+        document.getElementById('authName').value = d.google_profile?.name || g.name || '';
+        document.getElementById('authEmail').value = d.google_profile?.email || g.email || '';
+        document.getElementById('gAvatar').src = d.google_profile?.avatar_url || g.picture || 'rider-logo.png';
+        document.getElementById('gNamePreview').innerText = d.google_profile?.name || g.name || 'Google User';
+        document.getElementById('gEmailPreview').innerText = d.google_profile?.email || g.email || '';
+        document.getElementById('gBannerHint').innerText = 'Complete your phone & details below';
         document.getElementById('googleLinkedBanner').classList.remove('hidden');
-        if (known?.phone) document.getElementById('authPhone').value = known.phone.replace(/^\+880/, '');
-        document.getElementById('authPassword').focus();
-        return;
+        document.getElementById('authPhone').focus();
+      } catch (err) {
+        errBox.innerText = err.message;
+        errBox.classList.remove('hidden');
       }
-
-      // ৩. একদম নতুন ইউজার হলে Sign-up Details দেখাবে
-      authMode = 'signup';
-      updateAuthUI();
-      document.getElementById('authName').value = g.name || '';
-      document.getElementById('authEmail').value = g.email || '';
-      document.getElementById('gAvatar').src = g.picture || 'rider-logo.png';
-      document.getElementById('gNamePreview').innerText = g.name || 'Google User';
-      document.getElementById('gEmailPreview').innerText = g.email || '';
-      document.getElementById('gBannerHint').innerText = 'Complete remaining sign-up details below';
-      document.getElementById('googleLinkedBanner').classList.remove('hidden');
-      document.getElementById('authPhone').focus();
     }
 
     // BRIGHT 3D LIVE ROAD CANVAS
@@ -1090,17 +1054,34 @@
       }
       document.getElementById('routeSummary').innerText = `${pVal} → ${dVal}`;
       document.getElementById('distanceBadge').innerText = `${km.toFixed(1)} km`;
-      const items = activeRideTab === 'ride' ? [{i:'fa-motorcycle text-zoddirTeal',n:'Zoddir Moto',p:Math.round(30+km*14)},{i:'fa-taxi text-zoddirGreen',n:'Zoddir Auto (CNG)',p:Math.round(45+km*20)},{i:'fa-car text-sky-400',n:'Zoddir Go',p:Math.round(60+km*32)},{i:'fa-van-shuttle text-amber-400',n:'Zoddir XL',p:Math.round(120+km*48)}] : activeRideTab === 'ambulance' ? [{i:'fa-ambulance text-red-400',n:'Non-AC Ambulance',p:Math.round(800+km*55)},{i:'fa-snowflake text-sky-400',n:'AC Ambulance',p:Math.round(1200+km*70)},{i:'fa-heart-pulse text-red-400',n:'ICU Ambulance',p:Math.round(2500+km*110)}] : [{i:'fa-truck-pickup text-amber-400',n:'Mini Pickup 7ft (1T)',p:Math.round(900+km*45)},{i:'fa-truck-moving text-zoddirGreen',n:'Covered Van (5T)',p:Math.round(2200+km*80)},{i:'fa-snowflake text-sky-400',n:'Freezer Van',p:Math.round(2600+km*95)}];
+      const items = activeRideTab === 'ride' ? [{i:'fa-motorcycle text-zoddirTeal',n:'Zoddir Moto',p:Math.round(30+km*14)},{i:'fa-taxi text-zoddirGreen',n:'Zoddir CNG',p:Math.round(45+km*20)},{i:'fa-car text-sky-400',n:'Zoddir Go',p:Math.round(60+km*32)},{i:'fa-van-shuttle text-amber-400',n:'Zoddir XL',p:Math.round(120+km*48)}] : activeRideTab === 'ambulance' ? [{i:'fa-ambulance text-red-400',n:'Non-AC Ambulance',p:Math.round(800+km*55)},{i:'fa-snowflake text-sky-400',n:'AC Ambulance',p:Math.round(1200+km*70)},{i:'fa-heart-pulse text-red-400',n:'ICU Ambulance',p:Math.round(2500+km*110)}] : [{i:'fa-truck-pickup text-amber-400',n:'Mini Pickup 7ft (1T)',p:Math.round(900+km*45)},{i:'fa-truck-moving text-zoddirGreen',n:'Covered Van (5T)',p:Math.round(2200+km*80)},{i:'fa-snowflake text-sky-400',n:'Freezer Van',p:Math.round(2600+km*95)}];
       document.getElementById('estimateList').innerHTML = items.map(x => `<div onclick="handleActivityClick()" class="cursor-pointer bg-black/50 hover:bg-black/80 border border-white/10 p-3 rounded-xl flex justify-between items-center text-xs"><span><i class="fa-solid ${x.i} mr-2"></i>${x.n}</span><strong class="text-zoddirTeal">৳${x.p}</strong></div>`).join('');
       document.getElementById('priceResultBox').classList.remove('hidden');
     }
     function handleActivityClick() { JSON.parse(localStorage.getItem('zoddir_user')) ? openDashboardModal() : openAuthModal('login','RIDER'); }
 
     let authMode = 'login', authRole = 'RIDER', chosenVehicle = null; const docBase64 = {};
-    function openAuthModal(m = 'login', r = 'RIDER') { authMode = m; authRole = r.toUpperCase(); chosenVehicle = null; pendingGoogleUser = null; document.getElementById('googleLinkedBanner').classList.add('hidden'); document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); document.getElementById('authModal').classList.remove('hidden'); }
+    function openAuthModal(m = 'login', r = 'RIDER') {
+      authMode = m; authRole = r.toUpperCase(); chosenVehicle = null; pendingGoogleUser = null; pendingGoogleToken = null;
+      document.getElementById('passwordFieldWrap').classList.remove('hidden');
+      document.getElementById('authPassword').required = true;
+      document.getElementById('googleLinkedBanner').classList.add('hidden');
+      document.getElementById('multiVehicleBox').classList.add('hidden');
+      document.getElementById('authErrorBox').classList.add('hidden');
+      updateAuthUI();
+      document.getElementById('authModal').classList.remove('hidden');
+    }
     function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
     function switchAuthRole(r) { authRole = r; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
-    function toggleAuthMode() { authMode = authMode === 'login' ? 'signup' : 'login'; chosenVehicle = null; document.getElementById('multiVehicleBox').classList.add('hidden'); document.getElementById('authErrorBox').classList.add('hidden'); updateAuthUI(); }
+    function toggleAuthMode() {
+      authMode = authMode === 'login' ? 'signup' : 'login'; chosenVehicle = null; pendingGoogleToken = null;
+      document.getElementById('passwordFieldWrap').classList.remove('hidden');
+      document.getElementById('authPassword').required = true;
+      document.getElementById('googleLinkedBanner').classList.add('hidden');
+      document.getElementById('multiVehicleBox').classList.add('hidden');
+      document.getElementById('authErrorBox').classList.add('hidden');
+      updateAuthUI();
+    }
     function updateAuthUI() {
       const d = authRole === 'DRIVER', s = authMode === 'signup';
       document.getElementById('authModalLogo').src = d ? 'driver-logo.png' : 'rider-logo.png';
@@ -1117,29 +1098,31 @@
       const errBox = document.getElementById('authErrorBox'), btnText = document.getElementById('authBtnText'), submitBtn = document.getElementById('authSubmitBtn');
       errBox.classList.add('hidden');
       const rawPhone = document.getElementById('authPhone').value.trim(), password = document.getElementById('authPassword').value, name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim();
-      if (!rawPhone || !password) { errBox.innerText = 'Please enter phone number and password.'; errBox.classList.remove('hidden'); return; }
-      const isReg = authMode === 'signup', ep = isReg ? '/api/auth/register' : '/api/auth/login', fmtPhone = rawPhone.startsWith('+') ? rawPhone : `+880${rawPhone.replace(/^0+/, '')}`;
-      const payload = isReg
-        ? { name: name || (authRole==='DRIVER'?'Driver':'User'), email, phone: fmtPhone, password, role: authRole, ...(pendingGoogleUser || {}), ...(authRole === 'DRIVER' ? { vehicle_type: document.getElementById('regVehicle').value, plate_number: document.getElementById('regPlate').value.trim(), referral_phone: document.getElementById('regReferral').value.trim() } : {}) }
-        : { phone: rawPhone, dial_code: '+880', password, role: authRole, vehicle_type: chosenVehicle || undefined };
+      const isGoogleSignup = Boolean(pendingGoogleToken && authMode === 'signup');
+      if (!rawPhone || (!isGoogleSignup && !password)) { errBox.innerText = 'Please enter required fields.'; errBox.classList.remove('hidden'); return; }
+
+      const isReg = authMode === 'signup';
+      const ep = isGoogleSignup ? '/api/auth/google-complete' : (isReg ? '/api/auth/register' : '/api/auth/login');
+      const fmtPhone = rawPhone.startsWith('+') ? rawPhone : `+880${rawPhone.replace(/^0+/, '')}`;
+      let payload;
+      if (isGoogleSignup) {
+        payload = { id_token: pendingGoogleToken, role: authRole, name: name || (authRole==='DRIVER'?'Driver':'User'), phone: fmtPhone, vehicle_type: authRole==='DRIVER'?document.getElementById('regVehicle').value:undefined, plate_number: authRole==='DRIVER'?document.getElementById('regPlate').value.trim():undefined, referral_phone: authRole==='DRIVER'?document.getElementById('regReferral').value.trim():undefined };
+      } else if (isReg) {
+        payload = { name: name || (authRole==='DRIVER'?'Driver':'User'), email, phone: fmtPhone, password, role: authRole, ...(authRole==='DRIVER'?{vehicle_type:document.getElementById('regVehicle').value, plate_number:document.getElementById('regPlate').value.trim(), referral_phone:document.getElementById('regReferral').value.trim()}:{}) };
+      } else {
+        payload = { phone: rawPhone, dial_code: '+880', password, role: authRole, vehicle_type: chosenVehicle || undefined };
+      }
+
       submitBtn.disabled = true; btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Connecting...';
       try {
         const res = await fetch(`${API}${ep}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const data = await res.json();
-        if (!res.ok) {
-          const msg = data.error || data.message || 'Authentication failed.';
-          if (isReg && /already|exists|registered/i.test(msg)) {
-            authMode = 'login'; updateAuthUI();
-            throw new Error('This Phone/Email is already registered! Enter your password and click Log in.');
-          }
-          throw new Error(msg);
-        }
+        if (!res.ok) throw new Error(data.error || data.message || 'Authentication failed.');
         if (data.choose_vehicle && Array.isArray(data.vehicles)) {
           const mvBox = document.getElementById('multiVehicleBox'), mvList = document.getElementById('multiVehicleList'); mvList.innerHTML = '';
           data.vehicles.forEach(v => { const vBtn = document.createElement('button'); vBtn.type = 'button'; vBtn.className = 'w-full text-left bg-white border px-3 py-2 rounded-xl text-xs font-semibold flex justify-between'; vBtn.innerHTML = `<span>${v.vehicle_type || v} ${v.plate_number ? '• '+v.plate_number : ''}</span><i class="fa-solid fa-arrow-right"></i>`; vBtn.onclick = () => { chosenVehicle = v.vehicle_type || v; handleAuthSubmit(null); }; mvList.appendChild(vBtn); });
           mvBox.classList.remove('hidden'); submitBtn.disabled = false; updateAuthUI(); return;
         }
-        saveGoogleMap(data.user.email, data.user.phone, data.user.role);
         localStorage.setItem('zoddir_user', JSON.stringify(data.user)); localStorage.setItem('zoddir_token', data.token || '');
         closeAuthModal(); renderUserHeader(data.user); initSocket(data.user); openDashboardModal();
       } catch (err) { errBox.innerText = err.message === 'Failed to fetch' ? 'Server waking up. Try again.' : err.message; errBox.classList.remove('hidden'); }
@@ -1156,14 +1139,19 @@
       document.getElementById('dashTitle').innerText = user.name || 'Zoddir Account'; document.getElementById('dashSubtitle').innerText = `${isDriver ? 'Driver' : 'User'} ID #${user.id} • E-ASIA GLOBAL LIMITED`;
       document.getElementById('driverWalletCard').classList.toggle('hidden', !isDriver);
 
-      // RIDER sees ONLY NID Front & Back; DRIVER sees all 4 docs
       document.getElementById('docBox-license').classList.toggle('hidden', !isDriver);
       document.getElementById('docBox-vehicleDoc').classList.toggle('hidden', !isDriver);
       document.getElementById('docsNoticeBox').innerHTML = isDriver
-        ? '<strong>Captain KYC Verification:</strong> Upload NID (Front & Back), Driving License & Vehicle Bluebook.'
-        : '<strong>User Identity Verification:</strong> Upload clear photos of your <strong>NID (Front & Back)</strong> only.';
+        ? '<strong>Captain KYC Verification:</strong> Upload NID (Front &amp; Back), Driving License &amp; Vehicle Bluebook.'
+        : '<strong>User Identity Verification:</strong> Upload clear photos of your <strong>NID (Front &amp; Back)</strong> only.';
 
-      document.getElementById('dashBody').innerHTML = `<div><span class="text-xs text-slate-500 block">Role</span><strong>${user.role}</strong></div><div><span class="text-xs text-slate-500 block">Phone</span><strong class="break-all">${user.phone || 'N/A'}</strong></div><div><span class="text-xs text-slate-500 block">Email</span><strong class="break-all">${user.email || 'Not set'}</strong></div><div><span class="text-xs text-slate-500 block">ID</span><strong>#${user.id}</strong></div>`;
+      document.getElementById('dashBody').innerHTML = `
+        <div><span class="text-xs text-slate-500 block">Full Name</span><strong>${user.name || 'N/A'}</strong></div>
+        <div><span class="text-xs text-slate-500 block">Role</span><strong>${user.role}</strong></div>
+        <div><span class="text-xs text-slate-500 block">Phone</span><strong class="break-all">${user.phone || 'N/A'}</strong></div>
+        <div><span class="text-xs text-slate-500 block">Email</span><strong class="break-all">${user.email || 'Not set'}</strong></div>
+        <div><span class="text-xs text-slate-500 block">Account ID</span><strong>#${user.id}</strong></div>
+      `;
       switchDashTab('profile'); document.getElementById('dashboardModal').classList.remove('hidden');
       loadRealRideHistory(token); if (isDriver) loadRealDriverWalletAndProfile(token);
     }
@@ -1184,53 +1172,6 @@
       } catch { box.innerHTML = '<p class="text-xs text-red-600">Could not load trips.</p>'; }
     }
     function closeDashboardModal() { document.getElementById('dashboardModal').classList.add('hidden'); }
-
-    async function saveProfileUpdate(e) {
-      e.preventDefault();
-      const u = JSON.parse(localStorage.getItem('zoddir_user')), t = localStorage.getItem('zoddir_token'), m = document.getElementById('profileMsg');
-      try {
-        const res = await fetch(`${API}/api/auth/profile`, { method:'PUT', headers:{'Content-Type':'application/json', Authorization:`Bearer ${t}`}, body: JSON.stringify({ name: document.getElementById('editName').value.trim(), email: u.email }) });
-        const d = await res.json(); if (!res.ok) throw new Error(d.error || 'Error');
-        const upd = { ...u, ...(d.user || {}), name: document.getElementById('editName').value.trim() };
-        localStorage.setItem('zoddir_user', JSON.stringify(upd)); renderUserHeader(upd); document.getElementById('dashTitle').innerText = upd.name;
-        m.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800'; m.innerText = 'Name updated!';
-      } catch (err) { m.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700'; m.innerText = err.message; }
-      m.classList.remove('hidden');
-    }
-
-    // VERIFIED EMAIL CHANGE POPUP FUNCTIONS
-    function openChangeEmailModal() {
-      const u = JSON.parse(localStorage.getItem('zoddir_user'));
-      document.getElementById('curEmailShow').value = u?.email || 'Not set';
-      document.getElementById('newEmailInput').value = '';
-      document.getElementById('emailConfirmPass').value = '';
-      document.getElementById('changeEmailMsg').classList.add('hidden');
-      document.getElementById('changeEmailModal').classList.remove('hidden');
-    }
-    function closeChangeEmailModal() { document.getElementById('changeEmailModal').classList.add('hidden'); }
-
-    async function submitEmailChange(e) {
-      e.preventDefault();
-      const u = JSON.parse(localStorage.getItem('zoddir_user')), t = localStorage.getItem('zoddir_token');
-      const newEmail = document.getElementById('newEmailInput').value.trim(), pass = document.getElementById('emailConfirmPass').value;
-      const msg = document.getElementById('changeEmailMsg'), btn = document.getElementById('changeEmailBtn');
-      btn.disabled = true; btn.innerText = 'Verifying password...';
-      try {
-        // Verify password via login endpoint first
-        const vRes = await fetch(`${API}/api/auth/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ phone: u.phone, dial_code:'+880', password: pass, role: u.role }) });
-        if (!vRes.ok) throw new Error('Incorrect password. Email change denied.');
-        // Update email on profile
-        const uRes = await fetch(`${API}/api/auth/profile`, { method:'PUT', headers:{'Content-Type':'application/json', Authorization:`Bearer ${t}`}, body: JSON.stringify({ name: u.name, email: newEmail }) });
-        const uData = await uRes.json(); if (!uRes.ok) throw new Error(uData.error || 'Failed to update email.');
-        const upd = { ...u, ...(uData.user || {}), email: newEmail };
-        localStorage.setItem('zoddir_user', JSON.stringify(upd)); saveGoogleMap(newEmail, upd.phone, upd.role);
-        document.getElementById('editEmail').value = newEmail;
-        msg.className = 'text-xs font-semibold p-2.5 rounded-xl bg-emerald-50 text-emerald-800'; msg.innerText = 'Email updated & verified!';
-        setTimeout(() => { closeChangeEmailModal(); openDashboardModal(); }, 900);
-      } catch (err) {
-        msg.className = 'text-xs font-semibold p-2.5 rounded-xl bg-red-50 text-red-700'; msg.innerText = err.message;
-      } finally { msg.classList.remove('hidden'); btn.disabled = false; btn.innerText = 'Verify & Update Email'; }
-    }
 
     function previewDoc(inp, k) { const f = inp.files[0]; if (!f) return; document.getElementById('status-' + k).innerText = 'Ready ✓'; const rd = new FileReader(); rd.onload = ev => { docBase64[k] = ev.target.result; const img = document.getElementById('prev-' + k); img.src = ev.target.result; img.classList.remove('hidden'); }; rd.readAsDataURL(f); }
 
